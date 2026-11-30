@@ -49,7 +49,7 @@ install_snow() {
 
     local work_dir original_file patched_file style_file script_file
     work_dir="$(mktemp -d)"
-    trap 'rm -rf "$work_dir"' EXIT
+    trap "rm -rf -- '$work_dir'" EXIT
 
     original_file="$work_dir/index.html"
     patched_file="$work_dir/index.patched.html"
