@@ -1,163 +1,251 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-container="remnawave-subscription-page"
-assets_dir="frontend/assets"
-container_html_path="/opt/app/frontend/index.html"
+container="${SNOW_REMNAWAVE_CONTAINER:-remnawave-subscription-page}"
+index_path="/opt/app/frontend/index.html"
+backup_path="/opt/app/frontend/index.html.snow-remnawave.bak"
+expected_image="zakachkin/subscription-page"
+action="${1:-install}"
 
-js_file="$(docker exec -i "$container" sh -lc "ls -1 ${assets_dir} | grep -E '^index-.*\\.js$' | head -n 1")"
-css_file="$(docker exec -i "$container" sh -lc "ls -1 ${assets_dir} | grep -E '^index-.*\\.css$' | head -n 1")"
+die() {
+    echo "ERROR: $*" >&2
+    exit 1
+}
 
-if [[ -z "$js_file" || -z "$css_file" ]]; then
-  echo "Не найдены index-*.js или index-*.css в контейнере ${container}:${assets_dir}" >&2
-  exit 1
-fi
+require_container() {
+    command -v docker >/dev/null 2>&1 || die "docker не найден"
 
-js_path="/assets/${js_file}"
-css_path="/assets/${css_file}"
+    if ! docker inspect "$container" >/dev/null 2>&1; then
+        die "Контейнер '$container' не найден"
+    fi
 
-tmp_file="$(mktemp)"
+    if [[ "$(docker inspect -f '{{.State.Running}}' "$container" 2>/dev/null)" != "true" ]]; then
+        die "Контейнер '$container' не запущен"
+    fi
 
-cat > "$tmp_file" <<'HTML'
-<!doctype html>
-<html lang="en" dir="ltr">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="robots" content="noindex, nofollow" />
-        <meta name="color-scheme" content="dark only" />
-        <meta name="theme-color" content="#161B23" />
-        <meta
-            name="viewport"
-            content="minimum-scale=1, initial-scale=1, width=device-width, user-scalable=no"
-        />
-        <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-        <link rel="icon" sizes="32x32" type="image/png" href="/assets/favicon-32x32.png" />
-        <link rel="icon" sizes="16x16" type="image/png" href="/assets/favicon-16x16.png" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180x180.png" />
+    if ! docker exec "$container" sh -lc "test -f '$index_path'"; then
+        die "В контейнере нет $index_path"
+    fi
 
-        <link rel="preconnect" crossorigin="anonymous" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" crossorigin="anonymous" href="https://fonts.gstatic.com" />
+    local image
+    image="$(docker inspect -f '{{.Config.Image}}' "$container" 2>/dev/null || true)"
+    if [[ -n "$image" && "$image" != "$expected_image"* ]]; then
+        echo "WARN: контейнер использует образ '$image', ожидался '$expected_image:*'" >&2
+    fi
+}
 
-        <link
-            href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500;700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Unbounded:wght@200..900&display=swap"
-            rel="stylesheet"
-        />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap"
-            rel="stylesheet"
-        />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@100..900&display=swap"
-            rel="stylesheet"
-        />
-        <link rel="stylesheet" href="__CSS__" />
+restart_container() {
+    docker restart "$container" >/dev/null
+    echo "OK: контейнер '$container' перезапущен"
+}
 
-        <meta name="description" content="<%- metaDescription %>" />
-        <title><%- metaTitle %></title>
-        <style>
-            #snow {
+install_snow() {
+    require_container
+
+    if docker exec "$container" sh -lc "grep -q 'snow-remnawave:style:start' '$index_path'"; then
+        echo "OK: снег уже установлен"
+        exit 0
+    fi
+
+    local work_dir original_file patched_file style_file script_file
+    work_dir="$(mktemp -d)"
+    trap 'rm -rf "$work_dir"' EXIT
+
+    original_file="$work_dir/index.html"
+    patched_file="$work_dir/index.patched.html"
+    style_file="$work_dir/snow-style.html"
+    script_file="$work_dir/snow-script.html"
+
+    docker cp "$container:$index_path" "$original_file"
+
+    cat > "$style_file" <<'HTML'
+        <!-- snow-remnawave:style:start -->
+        <style id="snow-remnawave-style">
+            #snow-remnawave {
                 position: fixed;
                 inset: 0;
                 pointer-events: none;
                 overflow: hidden;
                 z-index: 9999;
             }
-            #snow .flake {
+
+            #snow-remnawave .snow-remnawave-flake {
                 position: absolute;
                 top: -10vh;
                 color: rgba(255, 255, 255, 0.9);
-                font-size: var(--size);
-                opacity: var(--opacity);
+                font-size: var(--snow-size);
+                line-height: 1;
+                opacity: var(--snow-opacity);
+                will-change: transform, margin-left;
                 animation:
-                    snow-fall var(--fall) linear infinite,
-                    snow-sway var(--sway) ease-in-out infinite;
+                    snow-remnawave-fall var(--snow-fall) linear infinite,
+                    snow-remnawave-sway var(--snow-sway) ease-in-out infinite;
             }
-            #snow .flake.dot {
-                background-color: rgba(255, 255, 255, 0.9);
-                border-radius: 50%;
+
+            #snow-remnawave .snow-remnawave-flake.dot {
+                width: var(--snow-size);
+                height: var(--snow-size);
                 color: transparent;
+                background: rgba(255, 255, 255, 0.9);
+                border-radius: 50%;
             }
-            @keyframes snow-fall {
+
+            @keyframes snow-remnawave-fall {
                 to {
                     transform: translateY(120vh);
                 }
             }
-            @keyframes snow-sway {
+
+            @keyframes snow-remnawave-sway {
                 0%,
                 100% {
                     margin-left: 0;
                 }
+
                 50% {
-                    margin-left: var(--drift);
+                    margin-left: var(--snow-drift);
                 }
             }
+
             @media (prefers-reduced-motion: reduce) {
-                #snow .flake {
+                #snow-remnawave .snow-remnawave-flake {
                     animation: none;
+                    display: none;
                 }
             }
         </style>
-    </head>
-    <body>
-        <div id="snow" aria-hidden="true"></div>
-        <div id="root"></div>
-        <script type="module" src="__JS__"></script>
+        <!-- snow-remnawave:style:end -->
+HTML
 
-        <div id="sbpg" data-panel="<%- panelData %>"></div>
-        <script>
+    cat > "$script_file" <<'HTML'
+        <!-- snow-remnawave:script:start -->
+        <div id="snow-remnawave" aria-hidden="true"></div>
+        <script id="snow-remnawave-script">
             (() => {
-                const container = document.getElementById('snow');
-                if (!container) return;
+                const container = document.getElementById('snow-remnawave');
+                if (!container || container.dataset.ready === '1') return;
+
+                container.dataset.ready = '1';
 
                 const count = Math.min(80, Math.max(30, Math.floor(window.innerWidth / 20)));
-
                 const shapes = ['❄', '❅', '✻', '✼'];
 
                 for (let i = 0; i < count; i += 1) {
-                    const flake = document.createElement('div');
+                    const flake = document.createElement('span');
                     const isDot = Math.random() < 0.45;
-                    flake.className = `flake ${isDot ? 'dot' : 'shape'}`;
+                    const size = (
+                        Math.random() * (isDot ? 6 : 14) + (isDot ? 3 : 8)
+                    ).toFixed(2);
+
+                    flake.className = `snow-remnawave-flake ${isDot ? 'dot' : 'shape'}`;
                     flake.textContent = isDot
                         ? ''
                         : shapes[Math.floor(Math.random() * shapes.length)];
 
-                    const size = (Math.random() * (isDot ? 6 : 14) + (isDot ? 3 : 8)).toFixed(2);
-                    const fall = (Math.random() * 10 + 8).toFixed(2);
-                    const sway = (Math.random() * 6 + 3).toFixed(2);
-                    const delay = (Math.random() * -20).toFixed(2);
-                    const opacity = (Math.random() * 0.5 + 0.3).toFixed(2);
-                    const drift = (Math.random() * 60 - 30).toFixed(2);
-
-                    flake.style.setProperty('--size', `${size}px`);
-                    flake.style.setProperty('--fall', `${fall}s`);
-                    flake.style.setProperty('--sway', `${sway}s`);
-                    flake.style.setProperty('--opacity', opacity);
-                    flake.style.setProperty('--drift', `${drift}px`);
+                    flake.style.setProperty('--snow-size', `${size}px`);
+                    flake.style.setProperty(
+                        '--snow-fall',
+                        `${(Math.random() * 10 + 8).toFixed(2)}s`
+                    );
+                    flake.style.setProperty(
+                        '--snow-sway',
+                        `${(Math.random() * 6 + 3).toFixed(2)}s`
+                    );
+                    flake.style.setProperty(
+                        '--snow-opacity',
+                        (Math.random() * 0.5 + 0.3).toFixed(2)
+                    );
+                    flake.style.setProperty(
+                        '--snow-drift',
+                        `${(Math.random() * 60 - 30).toFixed(2)}px`
+                    );
                     flake.style.left = `${Math.random() * 100}vw`;
-                    flake.style.animationDelay = `${delay}s`;
-                    if (isDot) {
-                        flake.style.width = `${size}px`;
-                        flake.style.height = `${size}px`;
-                    }
+                    flake.style.animationDelay = `${(Math.random() * -20).toFixed(2)}s`;
 
                     container.appendChild(flake);
                 }
             })();
         </script>
-    </body>
-</html>
+        <!-- snow-remnawave:script:end -->
 HTML
 
-sed -E -i \
-  -e "s|__CSS__|${css_path}|g" \
-  -e "s|__JS__|${js_path}|g" \
-  "$tmp_file"
+    if ! awk -v style_file="$style_file" -v script_file="$script_file" '
+        function emit(file, line) {
+            while ((getline line < file) > 0) print line
+            close(file)
+        }
 
-docker cp "$tmp_file" "${container}:${container_html_path}"
-rm -f "$tmp_file"
+        /<\/head>/ && !style_done {
+            emit(style_file)
+            style_done = 1
+        }
 
-docker restart ${container}
+        /<\/body>/ && !script_done {
+            emit(script_file)
+            script_done = 1
+        }
 
-echo "OK: ${container}:${container_html_path} обновлен"
+        { print }
 
+        END {
+            if (!style_done || !script_done) exit 42
+        }
+    ' "$original_file" > "$patched_file"; then
+        die "Не удалось найти </head> или </body> в текущем index.html"
+    fi
 
+    docker exec "$container" sh -lc "cp '$index_path' '$backup_path'"
+    docker cp "$patched_file" "$container:$index_path"
+
+    if ! docker exec "$container" sh -lc "grep -q 'snow-remnawave:style:start' '$index_path' && grep -q 'snow-remnawave:script:start' '$index_path'"; then
+        docker exec "$container" sh -lc "cp '$backup_path' '$index_path'"
+        die "Проверка установленного патча не прошла; исходный index.html восстановлен"
+    fi
+
+    restart_container
+    echo "OK: снег установлен поверх текущего шаблона $expected_image"
+}
+
+remove_snow() {
+    require_container
+
+    if docker exec "$container" sh -lc "test -f '$backup_path'"; then
+        docker exec "$container" sh -lc "cp '$backup_path' '$index_path' && rm -f '$backup_path'"
+        restart_container
+        echo "OK: исходный index.html восстановлен"
+        exit 0
+    fi
+
+    if ! docker exec "$container" sh -lc "grep -q 'snow-remnawave:' '$index_path'"; then
+        echo "OK: снег не установлен"
+        exit 0
+    fi
+
+    die "Найдены маркеры snow-remnawave, но резервная копия отсутствует. Пересоздай контейнер из образа и запусти установку заново."
+}
+
+show_status() {
+    require_container
+
+    if docker exec "$container" sh -lc "grep -q 'snow-remnawave:style:start' '$index_path' && grep -q 'snow-remnawave:script:start' '$index_path'"; then
+        echo "installed"
+    else
+        echo "not installed"
+    fi
+}
+
+case "$action" in
+    install)
+        install_snow
+        ;;
+    remove|uninstall)
+        remove_snow
+        ;;
+    status)
+        show_status
+        ;;
+    *)
+        echo "Использование: $0 [install|remove|status]" >&2
+        exit 2
+        ;;
+esac
