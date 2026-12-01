@@ -533,32 +533,32 @@ install_snow() {
 
             @keyframes dm-drink-arm {
                 0% { transform:translate(0,0) rotate(0deg); }
-                24% { transform:translate(-2px,-4px) rotate(7deg); }
-                46% { transform:translate(-5px,-10px) rotate(13deg); }
-                62% { transform:translate(-6px,-11px) rotate(15deg); }
-                80% { transform:translate(-6px,-11px) rotate(15deg); }
-                92% { transform:translate(-2px,-4px) rotate(6deg); }
+                24% { transform:translate(-3px,-5px) rotate(5deg); }
+                46% { transform:translate(-7px,-11px) rotate(9deg); }
+                62% { transform:translate(-10px,-15px) rotate(11deg); }
+                80% { transform:translate(-10px,-15px) rotate(11deg); }
+                92% { transform:translate(-3px,-5px) rotate(5deg); }
                 100% { transform:translate(0,0) rotate(0deg); }
             }
 
             @keyframes dm-forearm-drink {
                 0% { transform:translate(0,0) rotate(0deg); }
-                24% { transform:translate(-10px,-18px) rotate(6deg); }
-                46% { transform:translate(-29px,-43px) rotate(15deg); }
-                60% { transform:translate(-39px,-55px) rotate(21deg); }
-                72% { transform:translate(-41px,-57px) rotate(23deg); }
-                82% { transform:translate(-41px,-57px) rotate(23deg); }
-                92% { transform:translate(-12px,-20px) rotate(7deg); }
+                24% { transform:translate(-16px,-22px) rotate(5deg); }
+                46% { transform:translate(-45px,-48px) rotate(10deg); }
+                60% { transform:translate(-66px,-61px) rotate(14deg); }
+                72% { transform:translate(-74px,-66px) rotate(16deg); }
+                82% { transform:translate(-74px,-66px) rotate(16deg); }
+                92% { transform:translate(-20px,-25px) rotate(6deg); }
                 100% { transform:translate(0,0) rotate(0deg); }
             }
 
             @keyframes dm-head-drink {
-                0% { transform:translateY(0) rotate(0deg); }
-                44% { transform:translateY(-1px) rotate(-2deg); }
-                60% { transform:translateY(-3px) rotate(-5deg); }
-                80% { transform:translateY(-3px) rotate(-6deg); }
-                88% { transform:translateY(-2px) rotate(-3deg); }
-                100% { transform:translateY(0) rotate(0deg); }
+                0% { transform:translate(0,0) rotate(0deg); }
+                44% { transform:translate(-1px,-1px) rotate(-1deg); }
+                60% { transform:translate(-3px,-2px) rotate(-3deg); }
+                80% { transform:translate(-3px,-2px) rotate(-4deg); }
+                88% { transform:translate(-1px,-1px) rotate(-2deg); }
+                100% { transform:translate(0,0) rotate(0deg); }
             }
 
             @keyframes dm-launch-arm {
