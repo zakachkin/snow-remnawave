@@ -99,49 +99,13 @@ install_snow() {
 
             #snow-remnawave .snow-remnawave-snowbank {
                 position: absolute;
-                left: -4%;
-                right: -4%;
-                bottom: -10px;
+                left: -5%;
+                right: -5%;
+                bottom: -13px;
                 z-index: 5;
-                height: 54px;
-                background:
-                    radial-gradient(ellipse at 5% 100%, #ffffff 0 50%, transparent 51%),
-                    radial-gradient(ellipse at 20% 100%, #f8fbff 0 56%, transparent 57%),
-                    radial-gradient(ellipse at 37% 100%, #ffffff 0 52%, transparent 53%),
-                    radial-gradient(ellipse at 55% 100%, #f5f9ff 0 58%, transparent 59%),
-                    radial-gradient(ellipse at 73% 100%, #ffffff 0 51%, transparent 52%),
-                    radial-gradient(ellipse at 90% 100%, #f7fbff 0 57%, transparent 58%);
-                background-size:
-                    23% 46px,
-                    28% 52px,
-                    25% 45px,
-                    30% 54px,
-                    25% 46px,
-                    28% 52px;
-                background-position:
-                    0 9px,
-                    14% 3px,
-                    33% 10px,
-                    50% 0,
-                    69% 9px,
-                    86% 3px;
-                background-repeat: no-repeat;
-                filter: drop-shadow(0 -3px 4px rgba(173, 211, 238, 0.22));
-            }
-
-            #snow-remnawave .snow-remnawave-snowbank::before {
-                content: "";
-                position: absolute;
-                left: 3%;
-                right: 3%;
-                bottom: 2px;
-                height: 21px;
-                border-radius: 50%;
-                background:
-                    radial-gradient(ellipse at 18% 100%, rgba(207, 228, 244, 0.55) 0 27%, transparent 28%),
-                    radial-gradient(ellipse at 54% 100%, rgba(216, 235, 248, 0.55) 0 30%, transparent 31%),
-                    radial-gradient(ellipse at 84% 100%, rgba(204, 226, 242, 0.46) 0 25%, transparent 26%);
-                opacity: 0.72;
+                height: 64px;
+                overflow: hidden;
+                filter: drop-shadow(0 -2px 4px rgba(159, 198, 226, 0.18));
             }
 
             #snow-remnawave .snow-remnawave-snowbank::after {
@@ -149,9 +113,69 @@ install_snow() {
                 position: absolute;
                 left: 0;
                 right: 0;
-                bottom: -12px;
-                height: 30px;
-                background: linear-gradient(to bottom, #f8fbff, #edf5fb);
+                bottom: -1px;
+                height: 32px;
+                background: linear-gradient(
+                    to bottom,
+                    rgba(250, 253, 255, 0.98),
+                    rgba(235, 245, 252, 0.98)
+                );
+                box-shadow: inset 0 5px 10px rgba(207, 228, 242, 0.2);
+            }
+
+            #snow-remnawave .snow-remnawave-drift {
+                position: absolute;
+                bottom: 18px;
+                border-radius: 50% 50% 44% 46% / 78% 78% 28% 30%;
+                background:
+                    radial-gradient(
+                        ellipse at 34% 26%,
+                        rgba(255, 255, 255, 1) 0 34%,
+                        rgba(247, 251, 255, 0.99) 62%,
+                        rgba(226, 239, 248, 0.96) 100%
+                    );
+                box-shadow:
+                    inset 0 -7px 12px rgba(194, 219, 237, 0.2),
+                    0 -1px 2px rgba(255, 255, 255, 0.7);
+            }
+
+            #snow-remnawave .snow-remnawave-drift.d1 {
+                left: -3%;
+                width: 30%;
+                height: 34px;
+                transform: rotate(-1.5deg);
+            }
+
+            #snow-remnawave .snow-remnawave-drift.d2 {
+                left: 18%;
+                width: 31%;
+                height: 42px;
+                bottom: 15px;
+                transform: rotate(1deg);
+            }
+
+            #snow-remnawave .snow-remnawave-drift.d3 {
+                left: 42%;
+                width: 27%;
+                height: 31px;
+                bottom: 20px;
+                transform: rotate(-1deg);
+            }
+
+            #snow-remnawave .snow-remnawave-drift.d4 {
+                left: 61%;
+                width: 28%;
+                height: 45px;
+                bottom: 14px;
+                transform: rotate(1.6deg);
+            }
+
+            #snow-remnawave .snow-remnawave-drift.d5 {
+                left: 82%;
+                width: 24%;
+                height: 35px;
+                bottom: 18px;
+                transform: rotate(-1.2deg);
             }
 
             /* Kremlin-inspired chimes: clock face only, no tower/house. */
@@ -324,15 +348,31 @@ install_snow() {
 
             @media (max-width: 600px) {
                 #snow-remnawave .snow-remnawave-snowbank {
-                    height: 36px;
-                    bottom: -8px;
-                    background-size:
-                        23% 31px,
-                        28% 35px,
-                        25% 30px,
-                        30% 37px,
-                        25% 31px,
-                        28% 35px;
+                    height: 46px;
+                    bottom: -11px;
+                }
+
+                #snow-remnawave .snow-remnawave-drift.d1 {
+                    height: 24px;
+                }
+
+                #snow-remnawave .snow-remnawave-drift.d2 {
+                    height: 30px;
+                    bottom: 14px;
+                }
+
+                #snow-remnawave .snow-remnawave-drift.d3 {
+                    height: 22px;
+                    bottom: 18px;
+                }
+
+                #snow-remnawave .snow-remnawave-drift.d4 {
+                    height: 32px;
+                    bottom: 13px;
+                }
+
+                #snow-remnawave .snow-remnawave-drift.d5 {
+                    height: 25px;
                 }
 
                 #snow-remnawave .snow-remnawave-chimes {
@@ -355,7 +395,13 @@ HTML
     cat > "$script_file" <<'HTML'
         <!-- snow-remnawave:script:start -->
         <div id="snow-remnawave" aria-hidden="true">
-            <div class="snow-remnawave-snowbank"></div>
+            <div class="snow-remnawave-snowbank">
+                <span class="snow-remnawave-drift d1"></span>
+                <span class="snow-remnawave-drift d2"></span>
+                <span class="snow-remnawave-drift d3"></span>
+                <span class="snow-remnawave-drift d4"></span>
+                <span class="snow-remnawave-drift d5"></span>
+            </div>
 
             <div class="snow-remnawave-chimes">
                 <div class="snow-remnawave-clock">
