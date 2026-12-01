@@ -157,36 +157,12 @@ install_snow() {
             /* Kremlin-inspired chimes: clock face only, no tower/house. */
             #snow-remnawave .snow-remnawave-chimes {
                 position: absolute;
-                top: 16px;
-                right: 18px;
+                top: -6px;
+                right: -10px;
                 z-index: 7;
                 width: 164px;
                 text-align: center;
                 filter: drop-shadow(0 7px 8px rgba(0, 0, 0, 0.4));
-            }
-
-            #snow-remnawave .snow-remnawave-star {
-                position: relative;
-                z-index: 3;
-                width: 24px;
-                height: 24px;
-                margin: 0 auto -4px;
-                background: linear-gradient(135deg, #ff6464 0%, #c81f2b 48%, #7a0812 100%);
-                clip-path: polygon(
-                    50% 0%,
-                    61% 35%,
-                    98% 35%,
-                    68% 57%,
-                    79% 93%,
-                    50% 72%,
-                    21% 93%,
-                    32% 57%,
-                    2% 35%,
-                    39% 35%
-                );
-                filter:
-                    drop-shadow(0 0 3px rgba(255, 61, 72, 0.5))
-                    drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
             }
 
             #snow-remnawave .snow-remnawave-clock {
@@ -360,8 +336,8 @@ install_snow() {
                 }
 
                 #snow-remnawave .snow-remnawave-chimes {
-                    top: 10px;
-                    right: 7px;
+                    top: -8px;
+                    right: -12px;
                     transform: scale(0.82);
                     transform-origin: 100% 0;
                 }
@@ -382,7 +358,6 @@ HTML
             <div class="snow-remnawave-snowbank"></div>
 
             <div class="snow-remnawave-chimes">
-                <div class="snow-remnawave-star"></div>
                 <div class="snow-remnawave-clock">
                     <span class="snow-remnawave-numeral n12">XII</span>
                     <span class="snow-remnawave-numeral n1">I</span>
