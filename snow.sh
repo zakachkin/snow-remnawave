@@ -157,7 +157,7 @@ install_snow() {
             /* Kremlin-inspired chimes: clock face only, no tower/house. */
             #snow-remnawave .snow-remnawave-chimes {
                 position: absolute;
-                top: -6px;
+                top: 8px;
                 right: -10px;
                 z-index: 7;
                 width: 164px;
@@ -336,7 +336,7 @@ install_snow() {
                 }
 
                 #snow-remnawave .snow-remnawave-chimes {
-                    top: -8px;
+                    top: 4px;
                     right: -12px;
                     transform: scale(0.82);
                     transform-origin: 100% 0;
