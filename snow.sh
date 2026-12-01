@@ -2,9 +2,8 @@
 set -euo pipefail
 
 container="${SNOW_REMNAWAVE_CONTAINER:-remnawave-subscription-page}"
-index_path="/opt/app/frontend/index.html"
-backup_path="/opt/app/frontend/index.html.snow-remnawave.bak"
-expected_image="zakachkin/subscription-page"
+index_path="${SNOW_REMNAWAVE_INDEX_PATH:-/opt/app/frontend/index.html}"
+backup_path="${index_path}.snow-remnawave.bak"
 action="${1:-install}"
 
 die() {
@@ -27,11 +26,6 @@ require_container() {
         die "В контейнере нет $index_path"
     fi
 
-    local image
-    image="$(docker inspect -f '{{.Config.Image}}' "$container" 2>/dev/null || true)"
-    if [[ -n "$image" && "$image" != "$expected_image"* ]]; then
-        echo "WARN: контейнер использует образ '$image', ожидался '$expected_image:*'" >&2
-    fi
 }
 
 restart_container() {
@@ -1081,7 +1075,7 @@ HTML
     fi
 
     restart_container
-    echo "OK: снег установлен поверх текущего шаблона $expected_image"
+    echo "OK: праздничное оформление установлено в контейнер '$container'"
 }
 
 remove_snow() {
