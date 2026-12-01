@@ -182,7 +182,7 @@ install_snow() {
             #snow-remnawave .snow-remnawave-chimes {
                 position: absolute;
                 top: 8px;
-                right: -18px;
+                right: -10px;
                 z-index: 7;
                 width: 164px;
                 text-align: center;
@@ -293,7 +293,6 @@ install_snow() {
                 box-sizing: border-box;
                 margin: 8px auto 0;
                 padding: 8px 7px 9px;
-                transform: translateX(-8px);
                 border: 1px solid rgba(220, 183, 77, 0.42);
                 border-radius: 8px;
                 background: rgba(7, 11, 8, 0.78);
@@ -371,7 +370,7 @@ install_snow() {
 
                 #snow-remnawave .snow-remnawave-chimes {
                     top: 4px;
-                    right: -20px;
+                    right: -12px;
                     transform: scale(0.82);
                     transform-origin: 100% 0;
                 }
