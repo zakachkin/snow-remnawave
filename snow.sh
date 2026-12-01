@@ -43,8 +43,12 @@ install_snow() {
     require_container
 
     if docker exec "$container" sh -lc "grep -q 'snow-remnawave:style:start' '$index_path'"; then
-        echo "OK: снег уже установлен"
-        exit 0
+        if docker exec "$container" sh -lc "test -f '$backup_path'"; then
+            echo "INFO: найдена установленная версия, обновляю праздничное оформление"
+            docker exec "$container" sh -lc "cp '$backup_path' '$index_path'"
+        else
+            die "Снег уже установлен, но резервная копия отсутствует. Пересоздай контейнер из образа и запусти установку заново."
+        fi
     fi
 
     local work_dir original_file patched_file style_file script_file
@@ -72,6 +76,7 @@ install_snow() {
             #snow-remnawave .snow-remnawave-flake {
                 position: absolute;
                 top: -10vh;
+                z-index: 1;
                 color: rgba(255, 255, 255, 0.9);
                 font-size: var(--snow-size);
                 line-height: 1;
@@ -88,6 +93,181 @@ install_snow() {
                 color: transparent;
                 background: rgba(255, 255, 255, 0.9);
                 border-radius: 50%;
+            }
+
+            #snow-remnawave .snow-remnawave-tinsel {
+                position: absolute;
+                z-index: 4;
+                opacity: 0.96;
+                filter:
+                    drop-shadow(0 0 3px rgba(44, 255, 102, 0.75))
+                    drop-shadow(0 0 7px rgba(9, 97, 39, 0.55));
+            }
+
+            #snow-remnawave .snow-remnawave-tinsel.horizontal {
+                left: 0;
+                right: 0;
+                height: 12px;
+                background:
+                    radial-gradient(circle at 20% 20%, #d9ffe0 0 1px, transparent 1.8px)
+                        0 0 / 13px 8px,
+                    radial-gradient(circle at 70% 80%, #7dff9e 0 1px, transparent 2px)
+                        4px 2px / 17px 9px,
+                    repeating-linear-gradient(
+                        90deg,
+                        #063f1d 0 3px,
+                        #0c6b2b 3px 6px,
+                        #22b84e 6px 9px,
+                        #74e88d 9px 11px,
+                        #0b5927 11px 15px
+                    );
+                box-shadow:
+                    0 2px 6px rgba(0, 0, 0, 0.35),
+                    0 0 8px rgba(28, 207, 78, 0.45);
+            }
+
+            #snow-remnawave .snow-remnawave-tinsel.vertical {
+                top: 0;
+                bottom: 0;
+                width: 12px;
+                background:
+                    radial-gradient(circle at 25% 35%, #d9ffe0 0 1px, transparent 1.8px)
+                        0 0 / 8px 13px,
+                    radial-gradient(circle at 70% 75%, #7dff9e 0 1px, transparent 2px)
+                        2px 4px / 9px 17px,
+                    repeating-linear-gradient(
+                        0deg,
+                        #063f1d 0 3px,
+                        #0c6b2b 3px 6px,
+                        #22b84e 6px 9px,
+                        #74e88d 9px 11px,
+                        #0b5927 11px 15px
+                    );
+                box-shadow:
+                    2px 0 6px rgba(0, 0, 0, 0.35),
+                    0 0 8px rgba(28, 207, 78, 0.45);
+            }
+
+            #snow-remnawave .snow-remnawave-tinsel.top {
+                top: 0;
+            }
+
+            #snow-remnawave .snow-remnawave-tinsel.bottom {
+                bottom: 0;
+            }
+
+            #snow-remnawave .snow-remnawave-tinsel.left {
+                left: 0;
+            }
+
+            #snow-remnawave .snow-remnawave-tinsel.right {
+                right: 0;
+            }
+
+            #snow-remnawave .snow-remnawave-ornament {
+                position: absolute;
+                top: 7px;
+                right: 26px;
+                z-index: 6;
+                width: 76px;
+                height: 96px;
+                transform-origin: 50% 0;
+                animation: snow-remnawave-ornament-sway 4.8s ease-in-out infinite;
+                filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.35));
+            }
+
+            #snow-remnawave .snow-remnawave-string {
+                position: absolute;
+                top: 0;
+                left: 37px;
+                width: 2px;
+                height: 16px;
+                background: linear-gradient(#f7e6a1, #9b741b);
+            }
+
+            #snow-remnawave .snow-remnawave-cap {
+                position: absolute;
+                top: 13px;
+                left: 29px;
+                width: 18px;
+                height: 9px;
+                border-radius: 4px 4px 2px 2px;
+                background: linear-gradient(90deg, #8b6817, #ffe58a 45%, #9f761c);
+                box-shadow: inset 0 -2px 2px rgba(90, 53, 0, 0.35);
+            }
+
+            #snow-remnawave .snow-remnawave-ball {
+                position: absolute;
+                top: 20px;
+                left: 18px;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background:
+                    radial-gradient(circle at 31% 25%, rgba(255, 255, 255, 0.85) 0 3px, transparent 4px),
+                    radial-gradient(circle at 35% 30%, #ff7b82 0, #dc2331 37%, #9d0713 72%, #5d0007 100%);
+                border: 1px solid rgba(255, 205, 205, 0.45);
+                box-shadow:
+                    inset -5px -7px 10px rgba(67, 0, 5, 0.35),
+                    0 0 9px rgba(255, 58, 68, 0.45);
+            }
+
+            #snow-remnawave .snow-remnawave-bell {
+                position: absolute;
+                top: 61px;
+                width: 20px;
+                height: 18px;
+                border-radius: 10px 10px 7px 7px;
+                background: linear-gradient(105deg, #9e6d07 0, #ffd85b 34%, #fff1a7 49%, #c98d0d 75%, #745004 100%);
+                box-shadow: inset 0 -3px 3px rgba(89, 49, 0, 0.35);
+                transform-origin: 50% 0;
+            }
+
+            #snow-remnawave .snow-remnawave-bell::before {
+                content: "";
+                position: absolute;
+                left: 2px;
+                right: 2px;
+                bottom: -3px;
+                height: 5px;
+                border-radius: 50%;
+                background: #d29a1d;
+                box-shadow: 0 1px 2px rgba(70, 38, 0, 0.4);
+            }
+
+            #snow-remnawave .snow-remnawave-bell::after {
+                content: "";
+                position: absolute;
+                left: 8px;
+                bottom: -7px;
+                width: 5px;
+                height: 5px;
+                border-radius: 50%;
+                background: #ffdc65;
+                box-shadow: 0 1px 2px rgba(70, 38, 0, 0.45);
+            }
+
+            #snow-remnawave .snow-remnawave-bell.left {
+                left: 18px;
+                transform: rotate(12deg);
+            }
+
+            #snow-remnawave .snow-remnawave-bell.right {
+                right: 17px;
+                transform: rotate(-12deg);
+            }
+
+            #snow-remnawave .snow-remnawave-bow {
+                position: absolute;
+                top: 52px;
+                left: 32px;
+                width: 12px;
+                height: 9px;
+                border-radius: 50%;
+                background: #b10f1d;
+                box-shadow:
+                    -9px -1px 0 1px #d4212e,
+                    9px -1px 0 1px #d4212e;
             }
 
             @keyframes snow-remnawave-fall {
@@ -107,10 +287,43 @@ install_snow() {
                 }
             }
 
+            @keyframes snow-remnawave-ornament-sway {
+                0%,
+                100% {
+                    transform: rotate(-2.2deg);
+                }
+
+                50% {
+                    transform: rotate(2.2deg);
+                }
+            }
+
+            @media (max-width: 600px) {
+                #snow-remnawave .snow-remnawave-tinsel.horizontal {
+                    height: 9px;
+                }
+
+                #snow-remnawave .snow-remnawave-tinsel.vertical {
+                    width: 9px;
+                }
+
+                #snow-remnawave .snow-remnawave-ornament {
+                    top: 4px;
+                    right: 12px;
+                    transform: scale(0.82);
+                    transform-origin: 100% 0;
+                    animation: none;
+                }
+            }
+
             @media (prefers-reduced-motion: reduce) {
                 #snow-remnawave .snow-remnawave-flake {
                     animation: none;
                     display: none;
+                }
+
+                #snow-remnawave .snow-remnawave-ornament {
+                    animation: none;
                 }
             }
         </style>
@@ -119,7 +332,21 @@ HTML
 
     cat > "$script_file" <<'HTML'
         <!-- snow-remnawave:script:start -->
-        <div id="snow-remnawave" aria-hidden="true"></div>
+        <div id="snow-remnawave" aria-hidden="true">
+            <div class="snow-remnawave-tinsel horizontal top"></div>
+            <div class="snow-remnawave-tinsel horizontal bottom"></div>
+            <div class="snow-remnawave-tinsel vertical left"></div>
+            <div class="snow-remnawave-tinsel vertical right"></div>
+
+            <div class="snow-remnawave-ornament">
+                <span class="snow-remnawave-string"></span>
+                <span class="snow-remnawave-cap"></span>
+                <span class="snow-remnawave-ball"></span>
+                <span class="snow-remnawave-bow"></span>
+                <span class="snow-remnawave-bell left"></span>
+                <span class="snow-remnawave-bell right"></span>
+            </div>
+        </div>
         <script id="snow-remnawave-script">
             (() => {
                 const container = document.getElementById('snow-remnawave');
@@ -137,19 +364,19 @@ HTML
                         Math.random() * (isDot ? 6 : 14) + (isDot ? 3 : 8)
                     ).toFixed(2);
 
-                    flake.className = `snow-remnawave-flake ${isDot ? 'dot' : 'shape'}`;
+                    flake.className = \`snow-remnawave-flake \${isDot ? 'dot' : 'shape'}\`;
                     flake.textContent = isDot
                         ? ''
                         : shapes[Math.floor(Math.random() * shapes.length)];
 
-                    flake.style.setProperty('--snow-size', `${size}px`);
+                    flake.style.setProperty('--snow-size', \`\${size}px\`);
                     flake.style.setProperty(
                         '--snow-fall',
-                        `${(Math.random() * 10 + 8).toFixed(2)}s`
+                        \`\${(Math.random() * 10 + 8).toFixed(2)}s\`
                     );
                     flake.style.setProperty(
                         '--snow-sway',
-                        `${(Math.random() * 6 + 3).toFixed(2)}s`
+                        \`\${(Math.random() * 6 + 3).toFixed(2)}s\`
                     );
                     flake.style.setProperty(
                         '--snow-opacity',
@@ -157,10 +384,10 @@ HTML
                     );
                     flake.style.setProperty(
                         '--snow-drift',
-                        `${(Math.random() * 60 - 30).toFixed(2)}px`
+                        \`\${(Math.random() * 60 - 30).toFixed(2)}px\`
                     );
-                    flake.style.left = `${Math.random() * 100}vw`;
-                    flake.style.animationDelay = `${(Math.random() * -20).toFixed(2)}s`;
+                    flake.style.left = \`\${Math.random() * 100}vw\`;
+                    flake.style.animationDelay = \`\${(Math.random() * -20).toFixed(2)}s\`;
 
                     container.appendChild(flake);
                 }
