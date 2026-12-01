@@ -286,27 +286,36 @@ install_snow() {
                 position:absolute;
                 inset:0;
                 z-index:50;
-                pointer-events:auto;
+                pointer-events:none;
                 overflow:hidden;
                 background:rgba(4,8,12,.16);
                 backdrop-filter:blur(1px);
                 -webkit-backdrop-filter:blur(1px);
                 opacity:1;
+                visibility:visible;
+            }
+
+            #snow-remnawave .snow-remnawave-intro.is-playing {
+                pointer-events:auto;
                 animation:snow-remnawave-intro-out .45s ease 5.05s forwards;
             }
 
             #snow-remnawave .snow-remnawave-santa {
                 position:absolute;
-                left:0;
+                left:50%;
                 top:50%;
+                z-index:52;
                 width:190px;
                 height:220px;
-                transform:translate(-125%,-50%);
+                transform:translate(-50%,-50%);
                 transform-origin:50% 85%;
+                filter:drop-shadow(0 9px 10px rgba(0,0,0,.35));
+            }
+
+            #snow-remnawave .snow-remnawave-intro.is-playing .snow-remnawave-santa {
                 animation:
                     snow-remnawave-santa-enter 1.45s cubic-bezier(.2,.8,.2,1) forwards,
                     snow-remnawave-santa-bob .5s ease-in-out 1.45s 2 alternate;
-                filter:drop-shadow(0 9px 10px rgba(0,0,0,.35));
             }
 
             #snow-remnawave .snow-remnawave-santa-art {
@@ -322,12 +331,17 @@ install_snow() {
                 animation:snow-remnawave-drink 1.55s ease-in-out 1.75s forwards;
             }
 
-            #snow-remnawave .snow-remnawave-santa-bottle {
+            #snow-remnawave .snow-remnawave-santa-bottle,
+            #snow-remnawave .snow-remnawave-santa-glass {
+                opacity:1;
+            }
+
+            #snow-remnawave .snow-remnawave-intro.is-playing .snow-remnawave-santa-bottle {
                 opacity:0;
                 animation:snow-remnawave-prop-in .15s linear 1.45s forwards;
             }
 
-            #snow-remnawave .snow-remnawave-santa-glass {
+            #snow-remnawave .snow-remnawave-intro.is-playing .snow-remnawave-santa-glass {
                 opacity:0;
                 animation:
                     snow-remnawave-prop-in .15s linear 1.45s forwards,
@@ -341,6 +355,9 @@ install_snow() {
                 z-index:54;
                 font-size:36px;
                 opacity:0;
+            }
+
+            #snow-remnawave .snow-remnawave-intro.is-playing .snow-remnawave-pop {
                 animation:snow-remnawave-pop .5s ease-out 3.15s forwards;
             }
 
@@ -361,13 +378,26 @@ install_snow() {
                 background:var(--firework-color);
                 box-shadow:0 0 8px var(--firework-color);
                 opacity:0;
+                animation:none;
+            }
+
+            #snow-remnawave .snow-remnawave-intro.is-playing .snow-remnawave-firework-particle {
                 animation:snow-remnawave-firework 1.15s ease-out var(--firework-delay) forwards;
             }
 
             @keyframes snow-remnawave-santa-enter {
-                0% { transform:translate(-125%,-50%) rotate(-7deg); }
-                72% { transform:translate(calc(50vw - 105px),-50%) rotate(2deg); }
-                100% { transform:translate(calc(50vw - 95px),-50%) rotate(0deg); }
+                0% {
+                    left:0;
+                    transform:translate(-125%,-50%) rotate(-7deg);
+                }
+                72% {
+                    left:50%;
+                    transform:translate(-55%,-50%) rotate(2deg);
+                }
+                100% {
+                    left:50%;
+                    transform:translate(-50%,-50%) rotate(0deg);
+                }
             }
 
             @keyframes snow-remnawave-santa-bob {
@@ -439,9 +469,18 @@ install_snow() {
                 }
 
                 @keyframes snow-remnawave-santa-enter {
-                    0% { transform:translate(-125%,-50%) rotate(-7deg); }
-                    72% { transform:translate(calc(50vw - 88px),-50%) rotate(2deg); }
-                    100% { transform:translate(calc(50vw - 80px),-50%) rotate(0deg); }
+                    0% {
+                        left:0;
+                        transform:translate(-125%,-50%) rotate(-7deg);
+                    }
+                    72% {
+                        left:50%;
+                        transform:translate(-55%,-50%) rotate(2deg);
+                    }
+                    100% {
+                        left:50%;
+                        transform:translate(-50%,-50%) rotate(0deg);
+                    }
                 }
             }
 
@@ -456,7 +495,7 @@ HTML
 
     cat > "$script_file" <<'HTML'
         <!-- snow-remnawave:script:start -->
-        <div id="snow-remnawave" class="snow-remnawave-intro-active" aria-hidden="true">
+        <div id="snow-remnawave" aria-hidden="true">
             <div class="snow-remnawave-snowbank">
                 <span class="snow-remnawave-drift d1"></span>
                 <span class="snow-remnawave-drift d2"></span>
@@ -631,6 +670,7 @@ HTML
                 window.setInterval(updateCountdown, 60000);
 
                 const intro = document.getElementById('snow-remnawave-intro');
+                let introStarted = false;
 
                 const makeFirework = (left, top, delay, colors) => {
                     if (!intro) return;
@@ -656,16 +696,39 @@ HTML
                     intro.appendChild(burst);
                 };
 
-                makeFirework('24%','26%',3.35,['#ffd75a','#ff6b6b','#fff1a8']);
-                makeFirework('76%','24%',3.55,['#69d2ff','#ffffff','#9d8cff']);
-                makeFirework('52%','17%',3.75,['#ff89c7','#ffe56b','#ffffff']);
+                const startIntro = () => {
+                    if (introStarted || !intro) return;
+                    introStarted = true;
 
-                const finishIntro = () => {
-                    if (intro) intro.remove();
-                    container.classList.remove('snow-remnawave-intro-active');
+                    makeFirework('24%','26%',3.35,['#ffd75a','#ff6b6b','#fff1a8']);
+                    makeFirework('76%','24%',3.55,['#69d2ff','#ffffff','#9d8cff']);
+                    makeFirework('52%','17%',3.75,['#ff89c7','#ffe56b','#ffffff']);
+
+                    container.classList.add('snow-remnawave-intro-active');
+
+                    window.requestAnimationFrame(() => {
+                        window.requestAnimationFrame(() => {
+                            intro.classList.add('is-playing');
+                        });
+                    });
+
+                    window.setTimeout(() => {
+                        if (intro) intro.remove();
+                        container.classList.remove('snow-remnawave-intro-active');
+                    }, 5550);
                 };
 
-                window.setTimeout(finishIntro, 5550);
+                if (document.readyState === 'complete') {
+                    window.setTimeout(startIntro, 250);
+                } else {
+                    window.addEventListener('load', () => {
+                        window.setTimeout(startIntro, 250);
+                    }, { once:true });
+                }
+
+                window.addEventListener('pageshow', () => {
+                    window.setTimeout(startIntro, 250);
+                }, { once:true });
 
                 const syncModalState = () => {
                     const modalOpen = Boolean(
