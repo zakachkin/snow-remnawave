@@ -106,7 +106,7 @@ SNOW_REMNAWAVE_INDEX_PATH=/app/frontend/index.html \
 ## Пример
 
 <p align="left">
-  <img src="./demo.gif" alt="Snow Remnawave demo" width="300">
+  <img src="./docs/demo.gif" alt="Snow Remnawave demo" width="300">
 </p>
 
 ## Важно
