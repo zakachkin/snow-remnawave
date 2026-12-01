@@ -289,8 +289,8 @@ install_snow() {
             }
 
             #snow-remnawave .snow-remnawave-countdown {
-                margin-top: 8px;
-                padding: 8px 9px 9px;
+                margin: 8px 12px 0;
+                padding: 8px 7px 9px;
                 border: 1px solid rgba(220, 183, 77, 0.42);
                 border-radius: 8px;
                 background: rgba(7, 11, 8, 0.78);
@@ -311,15 +311,6 @@ install_snow() {
                 margin-top: 3px;
                 color: #e7c55e;
                 font-size: 16px;
-                line-height: 1.1;
-            }
-
-            #snow-remnawave .snow-remnawave-timezone {
-                display: block;
-                margin-top: 3px;
-                color: rgba(226, 229, 216, 0.62);
-                font-size: 8px;
-                font-weight: 500;
                 line-height: 1.1;
             }
 
@@ -426,7 +417,6 @@ HTML
                 <div class="snow-remnawave-countdown">
                     <span id="snow-remnawave-label">До Нового года осталось</span>
                     <strong id="snow-remnawave-days">—</strong>
-                    <span class="snow-remnawave-timezone" id="snow-remnawave-timezone"></span>
                 </div>
             </div>
         </div>
@@ -480,7 +470,6 @@ HTML
                 const secondHand = container.querySelector('.snow-remnawave-hand.second');
                 const daysLabel = document.getElementById('snow-remnawave-days');
                 const textLabel = document.getElementById('snow-remnawave-label');
-                const timezoneLabel = document.getElementById('snow-remnawave-timezone');
                 const userTimeZone =
                     Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
 
@@ -497,11 +486,6 @@ HTML
                     year: 'numeric',
                     month: '2-digit',
                     day: '2-digit'
-                });
-
-                const timeZoneNameFormatter = new Intl.DateTimeFormat('ru-RU', {
-                    timeZone: userTimeZone,
-                    timeZoneName: 'short'
                 });
 
                 const partsToObject = (parts) => {
@@ -564,14 +548,6 @@ HTML
                         }
                     }
 
-                    if (timezoneLabel) {
-                        const zoneParts = timeZoneNameFormatter.formatToParts(now);
-                        const shortZone = zoneParts.find(
-                            (part) => part.type === 'timeZoneName'
-                        );
-                        timezoneLabel.textContent =
-                            (shortZone ? shortZone.value + ' · ' : '') + userTimeZone;
-                    }
                 };
 
                 const syncModalState = () => {
