@@ -323,6 +323,54 @@ install_snow() {
                 height:100%;
                 display:block;
                 overflow:visible;
+                transform-box:fill-box;
+                transform-origin:50% 78%;
+            }
+
+            #snow-remnawave .snow-remnawave-intro.is-playing .snow-remnawave-santa-art {
+                animation:snow-remnawave-santa-life 3.9s ease-in-out 1.35s both;
+            }
+
+            #snow-remnawave .snow-remnawave-arm-left,
+            #snow-remnawave .snow-remnawave-arm-right,
+            #snow-remnawave .snow-remnawave-boot-left,
+            #snow-remnawave .snow-remnawave-boot-right,
+            #snow-remnawave .snow-remnawave-eye {
+                transform-box:fill-box;
+            }
+
+            #snow-remnawave .snow-remnawave-arm-left {
+                transform-origin:88% 12%;
+            }
+
+            #snow-remnawave .snow-remnawave-arm-right {
+                transform-origin:12% 12%;
+            }
+
+            #snow-remnawave .snow-remnawave-boot-left,
+            #snow-remnawave .snow-remnawave-boot-right,
+            #snow-remnawave .snow-remnawave-eye {
+                transform-origin:50% 50%;
+            }
+
+            #snow-remnawave .snow-remnawave-intro.is-playing .snow-remnawave-arm-left {
+                animation:snow-remnawave-arm-left .36s ease-in-out 0s 4 alternate;
+            }
+
+            #snow-remnawave .snow-remnawave-intro.is-playing .snow-remnawave-arm-right {
+                animation:snow-remnawave-arm-right .36s ease-in-out 0s 4 alternate;
+            }
+
+            #snow-remnawave .snow-remnawave-intro.is-playing .snow-remnawave-boot-left {
+                animation:snow-remnawave-step-left .36s ease-in-out 0s 4 alternate;
+            }
+
+            #snow-remnawave .snow-remnawave-intro.is-playing .snow-remnawave-boot-right {
+                animation:snow-remnawave-step-right .36s ease-in-out 0s 4 alternate;
+            }
+
+            #snow-remnawave .snow-remnawave-intro.is-playing .snow-remnawave-eye {
+                animation:snow-remnawave-blink 1.65s ease-in-out 1.25s 3;
             }
 
             #snow-remnawave .snow-remnawave-santa-glass {
@@ -402,7 +450,45 @@ install_snow() {
 
             @keyframes snow-remnawave-santa-bob {
                 from { margin-top:0; }
-                to { margin-top:-6px; }
+                to { margin-top:-8px; }
+            }
+
+            @keyframes snow-remnawave-arm-left {
+                from { transform:rotate(18deg); }
+                to { transform:rotate(-18deg); }
+            }
+
+            @keyframes snow-remnawave-arm-right {
+                from { transform:rotate(-18deg); }
+                to { transform:rotate(18deg); }
+            }
+
+            @keyframes snow-remnawave-step-left {
+                from { transform:translateY(0) rotate(0deg); }
+                to { transform:translateY(-8px) rotate(-7deg); }
+            }
+
+            @keyframes snow-remnawave-step-right {
+                from { transform:translateY(-8px) rotate(7deg); }
+                to { transform:translateY(0) rotate(0deg); }
+            }
+
+            @keyframes snow-remnawave-blink {
+                0%,42%,48%,100% { transform:scaleY(1); }
+                45% { transform:scaleY(.08); }
+            }
+
+            @keyframes snow-remnawave-santa-life {
+                0% { transform:translateY(0) rotate(0deg) scale(1); }
+                12% { transform:translateY(-3px) rotate(-1.5deg) scale(1.01); }
+                24% { transform:translateY(1px) rotate(.8deg) scale(1); }
+                38% { transform:translateY(-2px) rotate(-.8deg) scale(1.01); }
+                53% { transform:translateY(2px) rotate(1deg) scale(.995); }
+                68% { transform:translateY(0) rotate(0deg) scale(1); }
+                82% { transform:translateY(-7px) rotate(-3deg) scale(1.045); }
+                89% { transform:translateY(2px) rotate(2.5deg) scale(.985); }
+                95% { transform:translateY(-2px) rotate(-1deg) scale(1.015); }
+                100% { transform:translateY(0) rotate(0deg) scale(1); }
             }
 
             @keyframes snow-remnawave-prop-in {
@@ -411,8 +497,10 @@ install_snow() {
 
             @keyframes snow-remnawave-drink {
                 0% { transform:translate(0,0) rotate(0deg); }
-                35% { transform:translate(-26px,-34px) rotate(-30deg); }
-                62% { transform:translate(-30px,-40px) rotate(-40deg); }
+                24% { transform:translate(-18px,-25px) rotate(-18deg); }
+                46% { transform:translate(-31px,-44px) rotate(-38deg); }
+                64% { transform:translate(-34px,-47px) rotate(-48deg); }
+                78% { transform:translate(-25px,-34px) rotate(-28deg); }
                 100% { transform:translate(0,0) rotate(0deg); }
             }
 
@@ -538,17 +626,25 @@ HTML
                         <path d="M56 64 C63 30 88 20 119 35 L137 62 C122 55 107 52 91 53 C77 54 67 58 56 64 Z" fill="#c91f2d"/>
                         <path d="M58 62 C77 52 111 49 136 61 L132 72 C108 64 79 65 61 74 Z" fill="#fffaf0"/>
                         <circle cx="136" cy="44" r="11" fill="#fffaf0"/>
-                        <circle cx="82" cy="68" r="3" fill="#26221f"/>
-                        <circle cx="105" cy="68" r="3" fill="#26221f"/>
+                        <circle class="snow-remnawave-eye" cx="82" cy="68" r="3" fill="#26221f"/>
+                        <circle class="snow-remnawave-eye" cx="105" cy="68" r="3" fill="#26221f"/>
                         <path d="M88 79 Q94 84 100 79" fill="none" stroke="#9e4f43" stroke-width="2.5" stroke-linecap="round"/>
                         <path d="M63 84 C68 123 119 127 128 86 C119 95 108 99 95 99 C81 99 70 94 63 84 Z" fill="#fffdf8"/>
                         <path d="M70 87 C72 73 83 80 94 87 C105 79 117 74 120 88 C110 86 103 91 94 93 C85 91 79 86 70 87 Z" fill="#fffdf8"/>
-                        <path d="M51 114 C30 120 25 144 37 157 C42 162 48 158 51 152 L62 127 Z" fill="#c91f2d"/>
-                        <circle cx="35" cy="157" r="10" fill="#fffaf0"/>
-                        <path d="M133 114 C154 119 164 138 155 154 C151 161 143 159 139 153 L126 128 Z" fill="#c91f2d"/>
-                        <circle cx="157" cy="156" r="10" fill="#fffaf0"/>
-                        <rect x="61" y="184" width="25" height="17" rx="6" fill="#1e1e22"/>
-                        <rect x="104" y="184" width="25" height="17" rx="6" fill="#1e1e22"/>
+                        <g class="snow-remnawave-arm-left">
+                            <path d="M51 114 C30 120 25 144 37 157 C42 162 48 158 51 152 L62 127 Z" fill="#c91f2d"/>
+                            <circle cx="35" cy="157" r="10" fill="#fffaf0"/>
+                        </g>
+                        <g class="snow-remnawave-arm-right">
+                            <path d="M133 114 C154 119 164 138 155 154 C151 161 143 159 139 153 L126 128 Z" fill="#c91f2d"/>
+                            <circle cx="157" cy="156" r="10" fill="#fffaf0"/>
+                        </g>
+                        <g class="snow-remnawave-boot-left">
+                            <rect x="61" y="184" width="25" height="17" rx="6" fill="#1e1e22"/>
+                        </g>
+                        <g class="snow-remnawave-boot-right">
+                            <rect x="104" y="184" width="25" height="17" rx="6" fill="#1e1e22"/>
+                        </g>
                         <rect x="55" y="163" width="78" height="12" rx="6" fill="#26262b"/>
                         <rect x="89" y="161" width="14" height="16" rx="2" fill="#e0b84c"/>
 
@@ -711,6 +807,12 @@ HTML
                             intro.classList.add('is-playing');
                         });
                     });
+
+                    window.setTimeout(() => {
+                        const santa = intro.querySelector('.snow-remnawave-santa');
+                        if (santa) santa.style.filter =
+                            'drop-shadow(0 10px 12px rgba(0,0,0,.4)) brightness(1.08)';
+                    }, 3300);
 
                     window.setTimeout(() => {
                         if (intro) intro.remove();
