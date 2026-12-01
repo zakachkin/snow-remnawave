@@ -402,6 +402,21 @@ install_snow() {
 
             #snow-remnawave .dm-glass {
                 opacity:1;
+                transform-box:fill-box;
+                transform-origin:50% 88%;
+            }
+
+            #snow-remnawave .dm-glass-liquid {
+                transform-box:fill-box;
+                transform-origin:50% 100%;
+            }
+
+            #snow-remnawave .snow-remnawave-intro.is-playing .dm-glass {
+                animation:dm-glass-tip 2.3s ease-in-out 4.15s both;
+            }
+
+            #snow-remnawave .snow-remnawave-intro.is-playing .dm-glass-liquid {
+                animation:dm-glass-drain 2.3s ease-in-out 4.15s both;
             }
 
             #snow-remnawave .dm-snow-puff {
@@ -555,9 +570,11 @@ install_snow() {
             @keyframes dm-head-drink {
                 0% { transform:translate(0,0) rotate(0deg); }
                 44% { transform:translate(-1px,-1px) rotate(-1deg); }
-                60% { transform:translate(-3px,-2px) rotate(-3deg); }
-                80% { transform:translate(-3px,-2px) rotate(-4deg); }
-                88% { transform:translate(-1px,-1px) rotate(-2deg); }
+                58% { transform:translate(-2px,-3px) rotate(-5deg); }
+                68% { transform:translate(-2px,-5px) rotate(-8deg); }
+                76% { transform:translate(-2px,-4px) rotate(-6deg); }
+                82% { transform:translate(-2px,-5px) rotate(-8deg); }
+                90% { transform:translate(-1px,-2px) rotate(-3deg); }
                 100% { transform:translate(0,0) rotate(0deg); }
             }
 
@@ -576,6 +593,34 @@ install_snow() {
             @keyframes dm-blink {
                 0%,42%,48%,100% { transform:scaleY(1); }
                 45% { transform:scaleY(.08); }
+            }
+
+            @keyframes dm-glass-tip {
+                0%,38% { transform:rotate(0deg); }
+                56% { transform:rotate(-18deg); }
+                68% { transform:rotate(-28deg); }
+                82% { transform:rotate(-28deg); }
+                90% { transform:rotate(-12deg); }
+                100% { transform:rotate(0deg); }
+            }
+
+            @keyframes dm-glass-drain {
+                0%,54% {
+                    opacity:1;
+                    transform:scaleY(1);
+                }
+                68% {
+                    opacity:.82;
+                    transform:scaleY(.62);
+                }
+                82% {
+                    opacity:.25;
+                    transform:scaleY(.18);
+                }
+                100% {
+                    opacity:.18;
+                    transform:scaleY(.18);
+                }
             }
 
             @keyframes dm-snow-puff {
@@ -749,24 +794,36 @@ HTML
                         <g class="dm-arm-left">
                             <path d="M80 151 Q48 160 35 205 Q31 221 47 225 Q60 227 66 212 L92 170 Z" fill="url(#dm-coat)"/>
                             <path d="M35 205 Q25 216 36 228 Q46 236 56 226 L58 215 Z" fill="url(#dm-fur)"/>
-                            <g class="dm-bottle">
-                                <rect x="28" y="208" width="17" height="56" rx="7" fill="#24724a" transform="rotate(-16 36 236)"/>
-                                <rect x="33" y="194" width="8" height="20" rx="3" fill="#ceb15a" transform="rotate(-16 37 204)"/>
-                                <rect x="29" y="225" width="16" height="15" rx="2" fill="#eadb9d" transform="rotate(-16 37 232)"/>
-                            </g>
-                        </g>
-
-                        <g class="dm-arm-right">
-                            <path d="M179 151 Q199 158 207 181 Q211 192 202 198 Q192 202 186 190 L168 169 Z" fill="url(#dm-coat)"/>
-                            <g class="dm-forearm-right">
-                                <path d="M198 185 Q218 192 223 211 Q227 224 215 230 Q202 233 197 219 L188 194 Z" fill="url(#dm-coat)"/>
-                                <path d="M211 211 Q225 215 221 228 Q217 239 203 232 L199 221 Z" fill="url(#dm-fur)"/>
-                                <g class="dm-glass">
-                                    <path d="M210 180 H234 L230 202 Q222 215 214 202 Z" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="2"/>
-                                    <path d="M215 192 H229 L227 201 Q222 207 217 201 Z" fill="#f3cf55"/>
-                                    <path d="M222 208 V224" stroke="#fff" stroke-width="2"/>
-                                    <path d="M214 226 H230" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-                                </g>
+                            <g class="dm-bottle" transform="rotate(-16 43 232)">
+                                <path d="M37 193
+                                         Q43 190 49 193
+                                         L49 210
+                                         Q50 216 55 223
+                                         Q61 232 61 249
+                                         Q61 267 54 275
+                                         Q43 282 32 275
+                                         Q25 267 25 249
+                                         Q25 232 31 223
+                                         Q36 216 37 210 Z"
+                                      fill="#1f6b46"
+                                      stroke="#174d35"
+                                      stroke-width="2"/>
+                                <path d="M37 193 H49 V209 H37 Z" fill="#d2af56"/>
+                                <path d="M36 197 H50" stroke="#f4e3a8" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M31 227
+                                         Q43 221 55 227
+                                         L55 247
+                                         Q43 253 31 247 Z"
+                                      fill="#efe3b5"
+                                      stroke="#d7c58c"
+                                      stroke-width="1.5"/>
+                                <path d="M33 251
+                                         Q43 256 53 251"
+                                      fill="none"
+                                      stroke="rgba(255,255,255,.25)"
+                                      stroke-width="2"
+                                      stroke-linecap="round"/>
+                                <ellipse cx="43" cy="274" rx="11" ry="3" fill="#174d35" opacity=".7"/>
                             </g>
                         </g>
 
@@ -787,6 +844,20 @@ HTML
                             <path d="M88 91 Q91 45 131 38 Q168 40 185 78 Q163 69 137 70 Q112 72 88 91 Z" fill="url(#dm-coat)"/>
                             <path d="M88 85 Q129 68 180 82 L176 96 Q130 83 92 99 Z" fill="url(#dm-fur)"/>
                             <circle cx="184" cy="66" r="15" fill="url(#dm-fur)"/>
+                        </g>
+
+                        <g class="dm-arm-right">
+                            <path d="M179 151 Q199 158 207 181 Q211 192 202 198 Q192 202 186 190 L168 169 Z" fill="url(#dm-coat)"/>
+                            <g class="dm-forearm-right">
+                                <path d="M198 185 Q218 192 223 211 Q227 224 215 230 Q202 233 197 219 L188 194 Z" fill="url(#dm-coat)"/>
+                                <path d="M211 211 Q225 215 221 228 Q217 239 203 232 L199 221 Z" fill="url(#dm-fur)"/>
+                                <g class="dm-glass">
+                                    <path d="M210 180 H234 L230 202 Q222 215 214 202 Z" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="2"/>
+                                    <path class="dm-glass-liquid" d="M215 192 H229 L227 201 Q222 207 217 201 Z" fill="#f3cf55"/>
+                                    <path d="M222 208 V224" stroke="#fff" stroke-width="2"/>
+                                    <path d="M214 226 H230" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                                </g>
+                            </g>
                         </g>
                     </svg>
                 </div>
