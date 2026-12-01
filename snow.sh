@@ -281,137 +281,172 @@ install_snow() {
                 opacity:0;
             }
 
-            /* Blocking five-second intro */
+            /* Blocking Ded Moroz scene */
             #snow-remnawave .snow-remnawave-intro {
                 position:absolute;
                 inset:0;
                 z-index:50;
                 pointer-events:none;
                 overflow:hidden;
-                background:rgba(4,8,12,.16);
-                backdrop-filter:blur(1px);
-                -webkit-backdrop-filter:blur(1px);
+                background:rgba(4,8,12,.12);
+                backdrop-filter:blur(.6px);
+                -webkit-backdrop-filter:blur(.6px);
                 opacity:1;
                 visibility:visible;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing {
                 pointer-events:auto;
-                animation:snow-remnawave-intro-out .45s ease 5.05s forwards;
+                animation:snow-remnawave-intro-out .45s ease 6s forwards;
             }
 
-            #snow-remnawave .snow-remnawave-santa {
+            #snow-remnawave .dm-santa {
                 position:absolute;
-                left:50%;
-                top:50%;
-                z-index:52;
-                width:190px;
-                height:220px;
-                transform:translate(-50%,-50%);
-                transform-origin:50% 85%;
-                filter:drop-shadow(0 9px 10px rgba(0,0,0,.35));
+                left:-290px;
+                bottom:22px;
+                z-index:53;
+                width:260px;
+                height:360px;
+                filter:drop-shadow(0 10px 12px rgba(0,0,0,.36));
             }
 
-            #snow-remnawave .snow-remnawave-intro.is-playing .snow-remnawave-santa {
-                animation:
-                    snow-remnawave-santa-enter 1.45s cubic-bezier(.2,.8,.2,1) forwards,
-                    snow-remnawave-santa-bob .5s ease-in-out 1.45s 2 alternate;
+            #snow-remnawave .snow-remnawave-intro:not(.is-playing) .dm-santa {
+                left:calc(50% - 130px);
             }
 
-            #snow-remnawave .snow-remnawave-santa-art {
+            #snow-remnawave .snow-remnawave-intro.is-playing .dm-santa {
+                animation:dm-walk-in 2.2s linear forwards;
+            }
+
+            #snow-remnawave .dm-art {
                 width:100%;
                 height:100%;
                 display:block;
                 overflow:visible;
                 transform-box:fill-box;
-                transform-origin:50% 78%;
+                transform-origin:50% 88%;
             }
 
-            #snow-remnawave .snow-remnawave-intro.is-playing .snow-remnawave-santa-art {
-                animation:snow-remnawave-santa-life 3.9s ease-in-out 1.35s both;
+            #snow-remnawave .snow-remnawave-intro.is-playing .dm-art {
+                animation:
+                    dm-body-walk .42s ease-in-out 0s 5 alternate,
+                    dm-tipsy-sway .72s ease-in-out 2.2s 2 alternate,
+                    dm-drink-body 1.55s ease-in-out 3s both,
+                    dm-cheer .6s ease-out 4.6s both;
             }
 
-            #snow-remnawave .snow-remnawave-arm-left,
-            #snow-remnawave .snow-remnawave-arm-right,
-            #snow-remnawave .snow-remnawave-boot-left,
-            #snow-remnawave .snow-remnawave-boot-right,
-            #snow-remnawave .snow-remnawave-eye {
+            #snow-remnawave .dm-leg-left,
+            #snow-remnawave .dm-leg-right,
+            #snow-remnawave .dm-arm-left,
+            #snow-remnawave .dm-arm-right,
+            #snow-remnawave .dm-head,
+            #snow-remnawave .dm-eye {
                 transform-box:fill-box;
             }
 
-            #snow-remnawave .snow-remnawave-arm-left {
-                transform-origin:88% 12%;
+            #snow-remnawave .dm-leg-left,
+            #snow-remnawave .dm-leg-right {
+                transform-origin:50% 0%;
             }
 
-            #snow-remnawave .snow-remnawave-arm-right {
-                transform-origin:12% 12%;
+            #snow-remnawave .dm-arm-left {
+                transform-origin:86% 12%;
             }
 
-            #snow-remnawave .snow-remnawave-boot-left,
-            #snow-remnawave .snow-remnawave-boot-right,
-            #snow-remnawave .snow-remnawave-eye {
+            #snow-remnawave .dm-arm-right {
+                transform-origin:14% 12%;
+            }
+
+            #snow-remnawave .dm-head {
+                transform-origin:50% 80%;
+            }
+
+            #snow-remnawave .dm-eye {
                 transform-origin:50% 50%;
             }
 
-            #snow-remnawave .snow-remnawave-intro.is-playing .snow-remnawave-arm-left {
-                animation:snow-remnawave-arm-left .36s ease-in-out 0s 4 alternate;
+            #snow-remnawave .snow-remnawave-intro.is-playing .dm-leg-left {
+                animation:dm-step-left .42s ease-in-out 0s 5 alternate;
             }
 
-            #snow-remnawave .snow-remnawave-intro.is-playing .snow-remnawave-arm-right {
-                animation:snow-remnawave-arm-right .36s ease-in-out 0s 4 alternate;
+            #snow-remnawave .snow-remnawave-intro.is-playing .dm-leg-right {
+                animation:dm-step-right .42s ease-in-out 0s 5 alternate;
             }
 
-            #snow-remnawave .snow-remnawave-intro.is-playing .snow-remnawave-boot-left {
-                animation:snow-remnawave-step-left .36s ease-in-out 0s 4 alternate;
-            }
-
-            #snow-remnawave .snow-remnawave-intro.is-playing .snow-remnawave-boot-right {
-                animation:snow-remnawave-step-right .36s ease-in-out 0s 4 alternate;
-            }
-
-            #snow-remnawave .snow-remnawave-intro.is-playing .snow-remnawave-eye {
-                animation:snow-remnawave-blink 1.65s ease-in-out 1.25s 3;
-            }
-
-            #snow-remnawave .snow-remnawave-santa-glass {
-                transform-box:fill-box;
-                transform-origin:50% 100%;
-                animation:snow-remnawave-drink 1.55s ease-in-out 1.75s forwards;
-            }
-
-            #snow-remnawave .snow-remnawave-santa-bottle,
-            #snow-remnawave .snow-remnawave-santa-glass {
-                opacity:1;
-            }
-
-            #snow-remnawave .snow-remnawave-intro.is-playing .snow-remnawave-santa-bottle {
-                opacity:0;
-                animation:snow-remnawave-prop-in .15s linear 1.45s forwards;
-            }
-
-            #snow-remnawave .snow-remnawave-intro.is-playing .snow-remnawave-santa-glass {
-                opacity:0;
+            #snow-remnawave .snow-remnawave-intro.is-playing .dm-arm-left {
                 animation:
-                    snow-remnawave-prop-in .15s linear 1.45s forwards,
-                    snow-remnawave-drink 1.55s ease-in-out 1.75s forwards;
+                    dm-arm-left-walk .42s ease-in-out 0s 5 alternate,
+                    dm-launch-arm .7s ease-out 4.15s both;
             }
 
-            #snow-remnawave .snow-remnawave-pop {
-                position:absolute;
-                left:calc(50% + 50px);
-                top:calc(50% - 86px);
-                z-index:54;
-                font-size:36px;
+            #snow-remnawave .snow-remnawave-intro.is-playing .dm-arm-right {
+                animation:
+                    dm-arm-right-walk .42s ease-in-out 0s 5 alternate,
+                    dm-drink-arm 1.55s ease-in-out 3s both;
+            }
+
+            #snow-remnawave .snow-remnawave-intro.is-playing .dm-head {
+                animation:
+                    dm-head-walk .42s ease-in-out 0s 5 alternate,
+                    dm-head-drink 1.55s ease-in-out 3s both;
+            }
+
+            #snow-remnawave .snow-remnawave-intro.is-playing .dm-eye {
+                animation:dm-blink 1.35s ease-in-out .75s 4;
+            }
+
+            #snow-remnawave .dm-glass {
                 opacity:0;
             }
 
-            #snow-remnawave .snow-remnawave-intro.is-playing .snow-remnawave-pop {
-                animation:snow-remnawave-pop .5s ease-out 3.15s forwards;
+            #snow-remnawave .snow-remnawave-intro.is-playing .dm-glass {
+                animation:dm-glass-in .15s linear 2.65s forwards;
+            }
+
+            #snow-remnawave .dm-rocket {
+                position:absolute;
+                left:calc(50% + 34px);
+                bottom:118px;
+                z-index:55;
+                width:13px;
+                height:30px;
+                border-radius:8px 8px 4px 4px;
+                background:linear-gradient(to bottom,#f5f5f5 0 42%,#c92b35 43% 100%);
+                box-shadow:0 0 5px rgba(255,255,255,.55);
+                opacity:0;
+                transform:rotate(8deg);
+            }
+
+            #snow-remnawave .dm-rocket::before {
+                content:"";
+                position:absolute;
+                left:-5px;
+                bottom:3px;
+                width:23px;
+                height:9px;
+                background:#c92b35;
+                clip-path:polygon(0 100%,28% 0,72% 0,100% 100%);
+            }
+
+            #snow-remnawave .dm-rocket::after {
+                content:"";
+                position:absolute;
+                left:3px;
+                bottom:-18px;
+                width:7px;
+                height:20px;
+                border-radius:50%;
+                background:linear-gradient(to bottom,#fff3a1,#ff9a2f 48%,rgba(255,65,20,0));
+                filter:drop-shadow(0 0 5px rgba(255,166,45,.8));
+            }
+
+            #snow-remnawave .snow-remnawave-intro.is-playing .dm-rocket {
+                animation:dm-rocket-launch .72s cubic-bezier(.35,.05,.75,.45) 4.32s forwards;
             }
 
             #snow-remnawave .snow-remnawave-firework {
                 position:absolute;
-                z-index:55;
+                z-index:56;
                 width:6px;
                 height:6px;
             }
@@ -424,7 +459,7 @@ install_snow() {
                 height:5px;
                 border-radius:50%;
                 background:var(--firework-color);
-                box-shadow:0 0 8px var(--firework-color);
+                box-shadow:0 0 9px var(--firework-color);
                 opacity:0;
                 animation:none;
             }
@@ -433,90 +468,110 @@ install_snow() {
                 animation:snow-remnawave-firework 1.15s ease-out var(--firework-delay) forwards;
             }
 
-            @keyframes snow-remnawave-santa-enter {
-                0% {
-                    left:0;
-                    transform:translate(-125%,-50%) rotate(-7deg);
-                }
-                72% {
-                    left:50%;
-                    transform:translate(-55%,-50%) rotate(2deg);
-                }
-                100% {
-                    left:50%;
-                    transform:translate(-50%,-50%) rotate(0deg);
-                }
+            @keyframes dm-walk-in {
+                0% { left:-290px; }
+                100% { left:calc(50% - 130px); }
             }
 
-            @keyframes snow-remnawave-santa-bob {
-                from { margin-top:0; }
-                to { margin-top:-8px; }
+            @keyframes dm-body-walk {
+                from { transform:translateY(0) rotate(-2.2deg); }
+                to { transform:translateY(-8px) rotate(2.2deg); }
             }
 
-            @keyframes snow-remnawave-arm-left {
-                from { transform:rotate(18deg); }
-                to { transform:rotate(-18deg); }
+            @keyframes dm-step-left {
+                from { transform:rotate(18deg) translateY(0); }
+                to { transform:rotate(-18deg) translateY(-4px); }
             }
 
-            @keyframes snow-remnawave-arm-right {
-                from { transform:rotate(-18deg); }
-                to { transform:rotate(18deg); }
+            @keyframes dm-step-right {
+                from { transform:rotate(-18deg) translateY(-4px); }
+                to { transform:rotate(18deg) translateY(0); }
             }
 
-            @keyframes snow-remnawave-step-left {
-                from { transform:translateY(0) rotate(0deg); }
-                to { transform:translateY(-8px) rotate(-7deg); }
+            @keyframes dm-arm-left-walk {
+                from { transform:rotate(-12deg); }
+                to { transform:rotate(10deg); }
             }
 
-            @keyframes snow-remnawave-step-right {
-                from { transform:translateY(-8px) rotate(7deg); }
-                to { transform:translateY(0) rotate(0deg); }
+            @keyframes dm-arm-right-walk {
+                from { transform:rotate(10deg); }
+                to { transform:rotate(-12deg); }
             }
 
-            @keyframes snow-remnawave-blink {
+            @keyframes dm-head-walk {
+                from { transform:rotate(-3deg) translateY(1px); }
+                to { transform:rotate(3deg) translateY(-1px); }
+            }
+
+            @keyframes dm-tipsy-sway {
+                from { transform:translateY(0) rotate(-3.5deg); }
+                to { transform:translateY(-2px) rotate(4deg); }
+            }
+
+            @keyframes dm-drink-body {
+                0% { transform:rotate(-1deg); }
+                30% { transform:rotate(3deg); }
+                58% { transform:rotate(6deg) translateY(2px); }
+                78% { transform:rotate(3deg); }
+                100% { transform:rotate(-1deg); }
+            }
+
+            @keyframes dm-drink-arm {
+                0% { transform:rotate(0deg); }
+                30% { transform:rotate(-32deg); }
+                55% { transform:rotate(-58deg); }
+                72% { transform:rotate(-61deg); }
+                100% { transform:rotate(-8deg); }
+            }
+
+            @keyframes dm-head-drink {
+                0% { transform:rotate(0deg); }
+                38% { transform:rotate(4deg); }
+                58% { transform:rotate(11deg) translateY(-2px); }
+                75% { transform:rotate(9deg); }
+                100% { transform:rotate(-2deg); }
+            }
+
+            @keyframes dm-launch-arm {
+                0% { transform:rotate(0deg); }
+                55% { transform:rotate(42deg); }
+                100% { transform:rotate(25deg); }
+            }
+
+            @keyframes dm-cheer {
+                0% { transform:rotate(-1deg) scale(1); }
+                45% { transform:translateY(-8px) rotate(-4deg) scale(1.035); }
+                100% { transform:translateY(0) rotate(2deg) scale(1); }
+            }
+
+            @keyframes dm-blink {
                 0%,42%,48%,100% { transform:scaleY(1); }
                 45% { transform:scaleY(.08); }
             }
 
-            @keyframes snow-remnawave-santa-life {
-                0% { transform:translateY(0) rotate(0deg) scale(1); }
-                12% { transform:translateY(-3px) rotate(-1.5deg) scale(1.01); }
-                24% { transform:translateY(1px) rotate(.8deg) scale(1); }
-                38% { transform:translateY(-2px) rotate(-.8deg) scale(1.01); }
-                53% { transform:translateY(2px) rotate(1deg) scale(.995); }
-                68% { transform:translateY(0) rotate(0deg) scale(1); }
-                82% { transform:translateY(-7px) rotate(-3deg) scale(1.045); }
-                89% { transform:translateY(2px) rotate(2.5deg) scale(.985); }
-                95% { transform:translateY(-2px) rotate(-1deg) scale(1.015); }
-                100% { transform:translateY(0) rotate(0deg) scale(1); }
-            }
-
-            @keyframes snow-remnawave-prop-in {
+            @keyframes dm-glass-in {
                 to { opacity:1; }
             }
 
-            @keyframes snow-remnawave-drink {
-                0% { transform:translate(0,0) rotate(0deg); }
-                24% { transform:translate(-18px,-25px) rotate(-18deg); }
-                46% { transform:translate(-31px,-44px) rotate(-38deg); }
-                64% { transform:translate(-34px,-47px) rotate(-48deg); }
-                78% { transform:translate(-25px,-34px) rotate(-28deg); }
-                100% { transform:translate(0,0) rotate(0deg); }
-            }
-
-            @keyframes snow-remnawave-pop {
-                0% { opacity:0; transform:scale(.4) rotate(-12deg); }
-                35% { opacity:1; transform:scale(1.2) rotate(7deg); }
-                100% { opacity:0; transform:translate(22px,-18px) scale(.85) rotate(18deg); }
+            @keyframes dm-rocket-launch {
+                0% {
+                    opacity:0;
+                    transform:translate(0,0) rotate(8deg);
+                }
+                10% { opacity:1; }
+                100% {
+                    opacity:1;
+                    transform:translate(24px,-58vh) rotate(2deg);
+                }
             }
 
             @keyframes snow-remnawave-firework {
-                0% { opacity:0; transform:translate(0,0) scale(.4); }
+                0% { opacity:0; transform:translate(0,0) scale(.35); }
                 12% { opacity:1; }
-                75% { opacity:1; }
+                72% { opacity:1; }
                 100% {
                     opacity:0;
-                    transform:translate(var(--firework-x),var(--firework-y)) scale(.8);
+                    transform:translate(var(--firework-x),var(--firework-y)) scale(.78);
                 }
             }
 
@@ -617,53 +672,82 @@ HTML
             </div>
 
             <div class="snow-remnawave-intro" id="snow-remnawave-intro">
-                <div class="snow-remnawave-santa">
-                    <svg class="snow-remnawave-santa-art" viewBox="0 0 190 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <ellipse cx="92" cy="204" rx="58" ry="10" fill="rgba(0,0,0,.18)"/>
-                        <path d="M56 96 C55 72 69 55 94 55 C119 55 135 73 133 98 L144 170 C145 191 127 203 94 203 C61 203 43 191 45 170 Z" fill="#c91f2d"/>
-                        <path d="M54 102 C70 91 118 91 136 102 L132 116 C111 107 78 107 58 116 Z" fill="#fffaf0"/>
-                        <circle cx="94" cy="70" r="32" fill="#f3c9a7"/>
-                        <path d="M56 64 C63 30 88 20 119 35 L137 62 C122 55 107 52 91 53 C77 54 67 58 56 64 Z" fill="#c91f2d"/>
-                        <path d="M58 62 C77 52 111 49 136 61 L132 72 C108 64 79 65 61 74 Z" fill="#fffaf0"/>
-                        <circle cx="136" cy="44" r="11" fill="#fffaf0"/>
-                        <circle class="snow-remnawave-eye" cx="82" cy="68" r="3" fill="#26221f"/>
-                        <circle class="snow-remnawave-eye" cx="105" cy="68" r="3" fill="#26221f"/>
-                        <path d="M88 79 Q94 84 100 79" fill="none" stroke="#9e4f43" stroke-width="2.5" stroke-linecap="round"/>
-                        <path d="M63 84 C68 123 119 127 128 86 C119 95 108 99 95 99 C81 99 70 94 63 84 Z" fill="#fffdf8"/>
-                        <path d="M70 87 C72 73 83 80 94 87 C105 79 117 74 120 88 C110 86 103 91 94 93 C85 91 79 86 70 87 Z" fill="#fffdf8"/>
-                        <g class="snow-remnawave-arm-left">
-                            <path d="M51 114 C30 120 25 144 37 157 C42 162 48 158 51 152 L62 127 Z" fill="#c91f2d"/>
-                            <circle cx="35" cy="157" r="10" fill="#fffaf0"/>
-                        </g>
-                        <g class="snow-remnawave-arm-right">
-                            <path d="M133 114 C154 119 164 138 155 154 C151 161 143 159 139 153 L126 128 Z" fill="#c91f2d"/>
-                            <circle cx="157" cy="156" r="10" fill="#fffaf0"/>
-                        </g>
-                        <g class="snow-remnawave-boot-left">
-                            <rect x="61" y="184" width="25" height="17" rx="6" fill="#1e1e22"/>
-                        </g>
-                        <g class="snow-remnawave-boot-right">
-                            <rect x="104" y="184" width="25" height="17" rx="6" fill="#1e1e22"/>
-                        </g>
-                        <rect x="55" y="163" width="78" height="12" rx="6" fill="#26262b"/>
-                        <rect x="89" y="161" width="14" height="16" rx="2" fill="#e0b84c"/>
+                <div class="dm-santa">
+                    <svg class="dm-art" viewBox="0 0 260 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="dm-coat" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#b61322"/>
+                                <stop offset=".55" stop-color="#d22935"/>
+                                <stop offset="1" stop-color="#8f0d19"/>
+                            </linearGradient>
+                            <linearGradient id="dm-fur" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#ffffff"/>
+                                <stop offset="1" stop-color="#dfeaf2"/>
+                            </linearGradient>
+                        </defs>
 
-                        <g class="snow-remnawave-santa-bottle">
-                            <rect x="22" y="112" width="18" height="52" rx="7" fill="#1f7c45" transform="rotate(-18 31 138)"/>
-                            <rect x="27" y="101" width="9" height="18" rx="3" fill="#d8b45a" transform="rotate(-18 31 110)"/>
-                            <rect x="23" y="131" width="16" height="13" rx="2" fill="#efe0a5" transform="rotate(-18 31 138)"/>
+                        <ellipse cx="130" cy="340" rx="72" ry="12" fill="rgba(0,0,0,.22)"/>
+
+                        <g class="dm-leg-left">
+                            <rect x="91" y="278" width="27" height="46" rx="10" fill="#6f1119"/>
+                            <path d="M82 316 H119 Q124 334 104 339 H79 Q70 331 82 316 Z" fill="#24252a"/>
+                        </g>
+                        <g class="dm-leg-right">
+                            <rect x="143" y="278" width="27" height="46" rx="10" fill="#6f1119"/>
+                            <path d="M141 316 H180 Q190 331 175 339 H146 Q134 331 141 316 Z" fill="#24252a"/>
                         </g>
 
-                        <g class="snow-remnawave-santa-glass">
-                            <path d="M145 108 L171 108 L166 130 Q158 142 150 130 Z" fill="rgba(255,255,255,.35)" stroke="#fff" stroke-width="2"/>
-                            <path d="M151 119 L165 119 L163 129 Q158 135 153 129 Z" fill="#f4d45f"/>
-                            <path d="M158 136 L158 151" stroke="#fff" stroke-width="2"/>
-                            <path d="M151 153 L165 153" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M82 139 Q130 116 180 139 L205 293 Q165 313 130 313 Q94 313 55 293 Z" fill="url(#dm-coat)"/>
+                        <path d="M119 137 H141 V301 H119 Z" fill="url(#dm-fur)"/>
+                        <path d="M59 282 Q130 300 201 282 L204 305 Q130 329 56 305 Z" fill="url(#dm-fur)"/>
+                        <path d="M74 194 Q130 211 187 194" fill="none" stroke="#741019" stroke-width="15" stroke-linecap="round"/>
+                        <rect x="122" y="184" width="17" height="24" rx="3" fill="#d9b84b"/>
+                        <path d="M83 171 Q94 160 105 170" fill="none" stroke="#f3d87a" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M156 171 Q167 160 178 170" fill="none" stroke="#f3d87a" stroke-width="4" stroke-linecap="round"/>
+
+                        <g class="dm-arm-left">
+                            <path d="M80 151 Q48 160 35 205 Q31 221 47 225 Q60 227 66 212 L92 170 Z" fill="url(#dm-coat)"/>
+                            <path d="M35 205 Q25 216 36 228 Q46 236 56 226 L58 215 Z" fill="url(#dm-fur)"/>
+                            <g class="dm-bottle">
+                                <rect x="28" y="208" width="17" height="56" rx="7" fill="#24724a" transform="rotate(-16 36 236)"/>
+                                <rect x="33" y="194" width="8" height="20" rx="3" fill="#ceb15a" transform="rotate(-16 37 204)"/>
+                                <rect x="29" y="225" width="16" height="15" rx="2" fill="#eadb9d" transform="rotate(-16 37 232)"/>
+                            </g>
+                        </g>
+
+                        <g class="dm-arm-right">
+                            <path d="M179 151 Q212 159 226 201 Q231 218 215 224 Q201 228 194 211 L168 169 Z" fill="url(#dm-coat)"/>
+                            <path d="M215 202 Q226 211 217 224 Q208 235 197 225 L196 214 Z" fill="url(#dm-fur)"/>
+                            <g class="dm-glass">
+                                <path d="M215 180 H239 L235 202 Q227 215 219 202 Z" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="2"/>
+                                <path d="M220 192 H234 L232 201 Q227 207 222 201 Z" fill="#f3cf55"/>
+                                <path d="M227 208 V224" stroke="#fff" stroke-width="2"/>
+                                <path d="M219 226 H235" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                            </g>
+                        </g>
+
+                        <g class="dm-head">
+                            <ellipse cx="130" cy="113" rx="47" ry="48" fill="#f0c19e"/>
+                            <circle cx="102" cy="119" r="9" fill="#e9837e" opacity=".58"/>
+                            <circle cx="158" cy="119" r="9" fill="#e9837e" opacity=".58"/>
+                            <ellipse cx="130" cy="119" rx="7" ry="9" fill="#d9786f"/>
+                            <path d="M111 111 Q118 106 124 111" fill="none" stroke="#5b443b" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M137 111 Q144 106 150 111" fill="none" stroke="#5b443b" stroke-width="3" stroke-linecap="round"/>
+                            <path class="dm-eye" d="M111 116 Q118 119 124 116" fill="none" stroke="#2d2826" stroke-width="3" stroke-linecap="round"/>
+                            <path class="dm-eye" d="M137 116 Q144 119 150 116" fill="none" stroke="#2d2826" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M122 132 Q130 138 139 131" fill="none" stroke="#9e4e48" stroke-width="3" stroke-linecap="round"/>
+
+                            <path d="M86 133 Q92 190 130 196 Q171 187 176 132 Q158 147 130 147 Q102 147 86 133 Z" fill="url(#dm-fur)"/>
+                            <path d="M102 135 Q108 119 130 133 Q152 118 159 136 Q145 136 130 145 Q115 136 102 135 Z" fill="#fff"/>
+
+                            <path d="M88 91 Q91 45 131 38 Q168 40 185 78 Q163 69 137 70 Q112 72 88 91 Z" fill="url(#dm-coat)"/>
+                            <path d="M88 85 Q129 68 180 82 L176 96 Q130 83 92 99 Z" fill="url(#dm-fur)"/>
+                            <circle cx="184" cy="66" r="15" fill="url(#dm-fur)"/>
                         </g>
                     </svg>
                 </div>
-                <span class="snow-remnawave-pop">✨</span>
-            </div>
+
+                <div class="dm-rocket"></div>
         </div>
 
         <script id="snow-remnawave-script">
@@ -796,9 +880,9 @@ HTML
                     if (introStarted || !intro) return;
                     introStarted = true;
 
-                    makeFirework('24%','26%',3.35,['#ffd75a','#ff6b6b','#fff1a8']);
-                    makeFirework('76%','24%',3.55,['#69d2ff','#ffffff','#9d8cff']);
-                    makeFirework('52%','17%',3.75,['#ff89c7','#ffe56b','#ffffff']);
+                    makeFirework('55%','26%',4.96,['#ffd75a','#ff6b6b','#fff1a8']);
+                    makeFirework('30%','23%',5.12,['#69d2ff','#ffffff','#9d8cff']);
+                    makeFirework('78%','20%',5.28,['#ff89c7','#ffe56b','#ffffff']);
 
                     container.classList.add('snow-remnawave-intro-active');
 
@@ -809,15 +893,9 @@ HTML
                     });
 
                     window.setTimeout(() => {
-                        const santa = intro.querySelector('.snow-remnawave-santa');
-                        if (santa) santa.style.filter =
-                            'drop-shadow(0 10px 12px rgba(0,0,0,.4)) brightness(1.08)';
-                    }, 3300);
-
-                    window.setTimeout(() => {
                         if (intro) intro.remove();
                         container.classList.remove('snow-remnawave-intro-active');
-                    }, 5550);
+                    }, 6500);
                 };
 
                 if (document.readyState === 'complete') {
