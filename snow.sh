@@ -310,10 +310,6 @@ install_snow() {
                 filter:drop-shadow(0 10px 12px rgba(0,0,0,.36));
             }
 
-            #snow-remnawave .snow-remnawave-intro:not(.is-playing) .dm-santa {
-                left:calc(50% - 130px);
-            }
-
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-santa {
                 animation:dm-walk-in 3.5s linear forwards;
             }
@@ -528,39 +524,41 @@ install_snow() {
             }
 
             @keyframes dm-drink-body {
-                0% { transform:rotate(-1deg); }
-                30% { transform:rotate(3deg); }
-                58% { transform:rotate(6deg) translateY(2px); }
-                78% { transform:rotate(3deg); }
-                100% { transform:rotate(-1deg); }
+                0% { transform:translateY(0) rotate(-1deg); }
+                35% { transform:translateY(0) rotate(1deg); }
+                60% { transform:translateY(1px) rotate(2deg); }
+                82% { transform:translateY(1px) rotate(2deg); }
+                100% { transform:translateY(0) rotate(-1deg); }
             }
 
             @keyframes dm-drink-arm {
-                0% { transform:rotate(0deg); }
-                22% { transform:rotate(28deg); }
-                46% { transform:rotate(58deg); }
-                62% { transform:rotate(66deg); }
-                76% { transform:rotate(64deg); }
-                90% { transform:rotate(28deg); }
-                100% { transform:rotate(-6deg); }
+                0% { transform:translate(0,0) rotate(0deg); }
+                24% { transform:translate(-2px,-4px) rotate(7deg); }
+                46% { transform:translate(-5px,-10px) rotate(13deg); }
+                62% { transform:translate(-6px,-11px) rotate(15deg); }
+                80% { transform:translate(-6px,-11px) rotate(15deg); }
+                92% { transform:translate(-2px,-4px) rotate(6deg); }
+                100% { transform:translate(0,0) rotate(0deg); }
             }
 
             @keyframes dm-forearm-drink {
                 0% { transform:translate(0,0) rotate(0deg); }
-                22% { transform:translate(-3px,-8px) rotate(34deg); }
-                46% { transform:translate(-6px,-27px) rotate(82deg); }
-                60% { transform:translate(-8px,-38px) rotate(108deg); }
-                76% { transform:translate(-8px,-39px) rotate(112deg); }
-                88% { transform:translate(-5px,-20px) rotate(66deg); }
+                24% { transform:translate(-10px,-18px) rotate(6deg); }
+                46% { transform:translate(-29px,-43px) rotate(15deg); }
+                60% { transform:translate(-39px,-55px) rotate(21deg); }
+                72% { transform:translate(-41px,-57px) rotate(23deg); }
+                82% { transform:translate(-41px,-57px) rotate(23deg); }
+                92% { transform:translate(-12px,-20px) rotate(7deg); }
                 100% { transform:translate(0,0) rotate(0deg); }
             }
 
             @keyframes dm-head-drink {
-                0% { transform:rotate(0deg); }
-                38% { transform:rotate(4deg); }
-                58% { transform:rotate(11deg) translateY(-2px); }
-                75% { transform:rotate(9deg); }
-                100% { transform:rotate(-2deg); }
+                0% { transform:translateY(0) rotate(0deg); }
+                44% { transform:translateY(-1px) rotate(-2deg); }
+                60% { transform:translateY(-3px) rotate(-5deg); }
+                80% { transform:translateY(-3px) rotate(-6deg); }
+                88% { transform:translateY(-2px) rotate(-3deg); }
+                100% { transform:translateY(0) rotate(0deg); }
             }
 
             @keyframes dm-launch-arm {
@@ -945,15 +943,15 @@ HTML
                 };
 
                 if (document.readyState === 'complete') {
-                    window.setTimeout(startIntro, 250);
+                    window.setTimeout(startIntro, 700);
                 } else {
                     window.addEventListener('load', () => {
-                        window.setTimeout(startIntro, 250);
+                        window.setTimeout(startIntro, 700);
                     }, { once:true });
                 }
 
                 window.addEventListener('pageshow', () => {
-                    window.setTimeout(startIntro, 250);
+                    window.setTimeout(startIntro, 700);
                 }, { once:true });
 
                 const syncModalState = () => {
