@@ -97,6 +97,7 @@ install_snow() {
                 box-shadow: 0 0 4px rgba(255, 255, 255, 0.25);
             }
 
+            /* Persistent snowbank */
             #snow-remnawave .snow-remnawave-snowbank {
                 position: absolute;
                 left: -5%;
@@ -178,148 +179,172 @@ install_snow() {
                 transform: rotate(-1.2deg);
             }
 
-            /* Kremlin-inspired chimes: clock face only, no tower/house. */
-            #snow-remnawave .snow-remnawave-chimes {
+            /* Five-second intro scene */
+            #snow-remnawave .snow-remnawave-intro {
                 position: absolute;
-                top: 8px;
-                right: -10px;
-                z-index: 7;
-                width: 164px;
-                text-align: center;
-                filter: drop-shadow(0 7px 8px rgba(0, 0, 0, 0.4));
+                inset: 0;
+                z-index: 20;
+                overflow: hidden;
+                opacity: 1;
+                animation: snow-remnawave-intro-out 0.45s ease 4.55s forwards;
             }
 
-            #snow-remnawave .snow-remnawave-clock {
-                position: relative;
-                width: 112px;
-                height: 112px;
-                margin: 0 auto;
-                border: 5px solid #d5b04a;
-                border-radius: 50%;
-                background:
-                    radial-gradient(circle at 50% 50%, rgba(18, 19, 16, 0.1) 0 55%, rgba(0, 0, 0, 0.28) 100%),
-                    linear-gradient(150deg, #20231d 0%, #11140f 58%, #080a07 100%);
-                box-shadow:
-                    0 0 0 2px #6f5519,
-                    0 0 0 4px rgba(198, 155, 48, 0.22),
-                    inset 0 0 18px rgba(0, 0, 0, 0.7),
-                    inset 0 0 0 2px rgba(255, 224, 124, 0.08);
-            }
-
-            #snow-remnawave .snow-remnawave-clock::before {
-                content: "";
+            #snow-remnawave .snow-remnawave-santa {
                 position: absolute;
-                inset: 8px;
-                border: 1px solid rgba(220, 183, 77, 0.58);
-                border-radius: 50%;
-                box-shadow: inset 0 0 9px rgba(216, 173, 64, 0.1);
+                left: 0;
+                top: 50%;
+                width: 150px;
+                height: 150px;
+                transform: translate(-135%, -50%);
+                transform-origin: 50% 80%;
+                animation:
+                    snow-remnawave-santa-enter 1.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards,
+                    snow-remnawave-santa-bob 0.55s ease-in-out 1.45s 2 alternate;
             }
 
-            #snow-remnawave .snow-remnawave-clock::after {
-                content: "";
+            #snow-remnawave .snow-remnawave-santa-face {
                 position: absolute;
                 left: 50%;
                 top: 50%;
-                width: 8px;
-                height: 8px;
-                margin: -4px;
-                border-radius: 50%;
-                background: #d3aa43;
-                box-shadow:
-                    0 0 0 2px #5f4817,
-                    0 0 5px rgba(235, 194, 78, 0.35);
-                z-index: 6;
-            }
-
-            #snow-remnawave .snow-remnawave-numeral {
-                position: absolute;
-                z-index: 3;
-                color: #e4c15b;
-                font-family: "Times New Roman", Georgia, serif;
-                font-size: 11px;
-                font-weight: 700;
-                line-height: 1;
-                text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
                 transform: translate(-50%, -50%);
+                font-size: 112px;
+                line-height: 1;
+                filter: drop-shadow(0 7px 8px rgba(0, 0, 0, 0.35));
             }
 
-            #snow-remnawave .n12 { left: 50%; top: 11%; }
-            #snow-remnawave .n1  { left: 70%; top: 16%; }
-            #snow-remnawave .n2  { left: 84%; top: 30%; }
-            #snow-remnawave .n3  { left: 90%; top: 50%; }
-            #snow-remnawave .n4  { left: 84%; top: 70%; }
-            #snow-remnawave .n5  { left: 70%; top: 84%; }
-            #snow-remnawave .n6  { left: 50%; top: 89%; }
-            #snow-remnawave .n7  { left: 30%; top: 84%; }
-            #snow-remnawave .n8  { left: 16%; top: 70%; }
-            #snow-remnawave .n9  { left: 10%; top: 50%; }
-            #snow-remnawave .n10 { left: 16%; top: 30%; }
-            #snow-remnawave .n11 { left: 30%; top: 16%; }
-
-            #snow-remnawave .snow-remnawave-hand {
+            #snow-remnawave .snow-remnawave-bottle {
                 position: absolute;
-                left: 50%;
-                bottom: 50%;
-                transform-origin: 50% 100%;
-                border-radius: 999px;
-                z-index: 5;
-            }
-
-            #snow-remnawave .snow-remnawave-hand.hour {
-                width: 4px;
-                height: 27px;
-                margin-left: -2px;
-                background: linear-gradient(to top, #9f7a20, #e4c15b);
-                box-shadow: 0 0 2px rgba(228, 193, 91, 0.35);
-            }
-
-            #snow-remnawave .snow-remnawave-hand.minute {
-                width: 3px;
-                height: 38px;
-                margin-left: -1.5px;
-                background: linear-gradient(to top, #9f7a20, #e4c15b);
-                box-shadow: 0 0 2px rgba(228, 193, 91, 0.35);
-            }
-
-            #snow-remnawave .snow-remnawave-hand.second {
-                width: 1px;
-                height: 41px;
-                margin-left: -0.5px;
-                background: #d42d36;
-            }
-
-            #snow-remnawave .snow-remnawave-countdown {
-                width: 132px;
-                box-sizing: border-box;
-                margin: 8px auto 0;
-                padding: 8px 7px 9px;
-                border: 1px solid rgba(220, 183, 77, 0.42);
-                border-radius: 8px;
-                background: rgba(7, 11, 8, 0.78);
-                color: #f3ead0;
-                font-family: Arial, sans-serif;
-                font-size: 11px;
-                font-weight: 700;
-                line-height: 1.24;
-                text-align: center;
-                text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
-                box-shadow:
-                    inset 0 0 0 1px rgba(255, 255, 255, 0.025),
-                    0 3px 7px rgba(0, 0, 0, 0.26);
-            }
-
-            #snow-remnawave .snow-remnawave-countdown strong {
-                display: block;
-                margin-top: 3px;
-                color: #e7c55e;
-                font-size: 16px;
-                line-height: 1.1;
-            }
-
-            html.snow-remnawave-modal-open #snow-remnawave .snow-remnawave-chimes,
-            html.snow-remnawave-modal-open #snow-remnawave .snow-remnawave-snowbank {
+                left: 10px;
+                top: 82px;
+                font-size: 38px;
+                line-height: 1;
                 opacity: 0;
-                transition: opacity 0.16s ease;
+                transform: rotate(-18deg);
+                animation: snow-remnawave-show-prop 0.15s linear 1.45s forwards;
+            }
+
+            #snow-remnawave .snow-remnawave-glass {
+                position: absolute;
+                left: 94px;
+                top: 62px;
+                font-size: 42px;
+                line-height: 1;
+                opacity: 0;
+                transform-origin: 18% 82%;
+                animation:
+                    snow-remnawave-show-prop 0.15s linear 1.45s forwards,
+                    snow-remnawave-drink 1.45s ease-in-out 1.65s forwards;
+            }
+
+            #snow-remnawave .snow-remnawave-pop {
+                position: absolute;
+                left: calc(50% + 45px);
+                top: calc(50% - 72px);
+                z-index: 24;
+                font-size: 34px;
+                opacity: 0;
+                transform: scale(0.4) rotate(-12deg);
+                animation: snow-remnawave-pop 0.5s ease-out 3.0s forwards;
+            }
+
+            #snow-remnawave .snow-remnawave-firework {
+                position: absolute;
+                z-index: 25;
+                width: 6px;
+                height: 6px;
+            }
+
+            #snow-remnawave .snow-remnawave-firework-particle {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 5px;
+                height: 5px;
+                border-radius: 50%;
+                background: var(--firework-color);
+                box-shadow: 0 0 7px var(--firework-color);
+                opacity: 0;
+                animation: snow-remnawave-firework 1.05s ease-out var(--firework-delay) forwards;
+            }
+
+            @keyframes snow-remnawave-santa-enter {
+                0% {
+                    transform: translate(-135%, -50%) rotate(-7deg);
+                }
+
+                70% {
+                    transform: translate(calc(50vw - 85px), -50%) rotate(2deg);
+                }
+
+                100% {
+                    transform: translate(calc(50vw - 75px), -50%) rotate(0deg);
+                }
+            }
+
+            @keyframes snow-remnawave-santa-bob {
+                from { margin-top: 0; }
+                to { margin-top: -6px; }
+            }
+
+            @keyframes snow-remnawave-show-prop {
+                to { opacity: 1; }
+            }
+
+            @keyframes snow-remnawave-drink {
+                0% {
+                    transform: translate(0, 0) rotate(0deg);
+                }
+
+                35% {
+                    transform: translate(-28px, -38px) rotate(-28deg);
+                }
+
+                62% {
+                    transform: translate(-31px, -42px) rotate(-38deg);
+                }
+
+                100% {
+                    transform: translate(0, 0) rotate(0deg);
+                }
+            }
+
+            @keyframes snow-remnawave-pop {
+                0% {
+                    opacity: 0;
+                    transform: scale(0.4) rotate(-12deg);
+                }
+
+                35% {
+                    opacity: 1;
+                    transform: scale(1.15) rotate(7deg);
+                }
+
+                100% {
+                    opacity: 0;
+                    transform: translate(20px, -18px) scale(0.85) rotate(18deg);
+                }
+            }
+
+            @keyframes snow-remnawave-firework {
+                0% {
+                    opacity: 0;
+                    transform: translate(0, 0) scale(0.4);
+                }
+
+                12% { opacity: 1; }
+                75% { opacity: 1; }
+
+                100% {
+                    opacity: 0;
+                    transform: translate(var(--firework-x), var(--firework-y)) scale(0.8);
+                }
+            }
+
+            @keyframes snow-remnawave-intro-out {
+                to {
+                    opacity: 0;
+                    visibility: hidden;
+                }
             }
 
             @keyframes snow-remnawave-fall {
@@ -345,38 +370,53 @@ install_snow() {
                     bottom: -11px;
                 }
 
-                #snow-remnawave .snow-remnawave-drift.d1 {
-                    height: 24px;
+                #snow-remnawave .snow-remnawave-drift.d1 { height: 24px; }
+                #snow-remnawave .snow-remnawave-drift.d2 { height: 30px; bottom: 14px; }
+                #snow-remnawave .snow-remnawave-drift.d3 { height: 22px; bottom: 18px; }
+                #snow-remnawave .snow-remnawave-drift.d4 { height: 32px; bottom: 13px; }
+                #snow-remnawave .snow-remnawave-drift.d5 { height: 25px; }
+
+                #snow-remnawave .snow-remnawave-santa {
+                    width: 126px;
+                    height: 126px;
                 }
 
-                #snow-remnawave .snow-remnawave-drift.d2 {
-                    height: 30px;
-                    bottom: 14px;
+                #snow-remnawave .snow-remnawave-santa-face {
+                    font-size: 92px;
                 }
 
-                #snow-remnawave .snow-remnawave-drift.d3 {
-                    height: 22px;
-                    bottom: 18px;
+                #snow-remnawave .snow-remnawave-glass {
+                    left: 79px;
+                    top: 56px;
+                    font-size: 34px;
                 }
 
-                #snow-remnawave .snow-remnawave-drift.d4 {
-                    height: 32px;
-                    bottom: 13px;
+                #snow-remnawave .snow-remnawave-bottle {
+                    left: 8px;
+                    top: 73px;
+                    font-size: 32px;
                 }
 
-                #snow-remnawave .snow-remnawave-drift.d5 {
-                    height: 25px;
-                }
+                @keyframes snow-remnawave-santa-enter {
+                    0% {
+                        transform: translate(-135%, -50%) rotate(-7deg);
+                    }
 
-                #snow-remnawave .snow-remnawave-chimes {
-                    top: 4px;
-                    right: -12px;
-                    transform: scale(0.82);
-                    transform-origin: 100% 0;
+                    70% {
+                        transform: translate(calc(50vw - 70px), -50%) rotate(2deg);
+                    }
+
+                    100% {
+                        transform: translate(calc(50vw - 63px), -50%) rotate(0deg);
+                    }
                 }
             }
 
             @media (prefers-reduced-motion: reduce) {
+                #snow-remnawave .snow-remnawave-intro {
+                    display: none;
+                }
+
                 #snow-remnawave .snow-remnawave-flake {
                     animation: none;
                 }
@@ -396,32 +436,16 @@ HTML
                 <span class="snow-remnawave-drift d5"></span>
             </div>
 
-            <div class="snow-remnawave-chimes">
-                <div class="snow-remnawave-clock">
-                    <span class="snow-remnawave-numeral n12">XII</span>
-                    <span class="snow-remnawave-numeral n1">I</span>
-                    <span class="snow-remnawave-numeral n2">II</span>
-                    <span class="snow-remnawave-numeral n3">III</span>
-                    <span class="snow-remnawave-numeral n4">IV</span>
-                    <span class="snow-remnawave-numeral n5">V</span>
-                    <span class="snow-remnawave-numeral n6">VI</span>
-                    <span class="snow-remnawave-numeral n7">VII</span>
-                    <span class="snow-remnawave-numeral n8">VIII</span>
-                    <span class="snow-remnawave-numeral n9">IX</span>
-                    <span class="snow-remnawave-numeral n10">X</span>
-                    <span class="snow-remnawave-numeral n11">XI</span>
-
-                    <span class="snow-remnawave-hand hour"></span>
-                    <span class="snow-remnawave-hand minute"></span>
-                    <span class="snow-remnawave-hand second"></span>
+            <div class="snow-remnawave-intro" id="snow-remnawave-intro">
+                <div class="snow-remnawave-santa">
+                    <span class="snow-remnawave-santa-face">🎅</span>
+                    <span class="snow-remnawave-bottle">🍾</span>
+                    <span class="snow-remnawave-glass">🥂</span>
                 </div>
-
-                <div class="snow-remnawave-countdown">
-                    <span id="snow-remnawave-label">До Нового года осталось</span>
-                    <strong id="snow-remnawave-days">—</strong>
-                </div>
+                <span class="snow-remnawave-pop">✨</span>
             </div>
         </div>
+
         <script id="snow-remnawave-script">
             (() => {
                 const container = document.getElementById('snow-remnawave');
@@ -467,116 +491,45 @@ HTML
                     container.appendChild(flake);
                 }
 
-                const hourHand = container.querySelector('.snow-remnawave-hand.hour');
-                const minuteHand = container.querySelector('.snow-remnawave-hand.minute');
-                const secondHand = container.querySelector('.snow-remnawave-hand.second');
-                const daysLabel = document.getElementById('snow-remnawave-days');
-                const textLabel = document.getElementById('snow-remnawave-label');
-                const userTimeZone =
-                    Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+                const intro = document.getElementById('snow-remnawave-intro');
 
-                const timeFormatter = new Intl.DateTimeFormat('ru-RU', {
-                    timeZone: userTimeZone,
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    second: '2-digit',
-                    hourCycle: 'h23'
-                });
+                const makeFirework = (left, top, delay, colors) => {
+                    if (!intro) return;
 
-                const dateFormatter = new Intl.DateTimeFormat('en-CA', {
-                    timeZone: userTimeZone,
-                    year: 'numeric',
-                    month: '2-digit',
-                    day: '2-digit'
-                });
+                    const burst = document.createElement('div');
+                    burst.className = 'snow-remnawave-firework';
+                    burst.style.left = left;
+                    burst.style.top = top;
 
-                const partsToObject = (parts) => {
-                    const result = {};
-                    for (const part of parts) {
-                        if (part.type !== 'literal') result[part.type] = part.value;
-                    }
-                    return result;
-                };
+                    const particles = 18;
 
-                const pluralDays = (days) => {
-                    const mod10 = days % 10;
-                    const mod100 = days % 100;
+                    for (let i = 0; i < particles; i += 1) {
+                        const particle = document.createElement('span');
+                        const angle = (Math.PI * 2 * i) / particles;
+                        const distance = 42 + Math.random() * 44;
+                        const x = Math.cos(angle) * distance;
+                        const y = Math.sin(angle) * distance;
+                        const color = colors[i % colors.length];
 
-                    if (mod10 === 1 && mod100 !== 11) return 'день';
-                    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'дня';
-                    return 'дней';
-                };
+                        particle.className = 'snow-remnawave-firework-particle';
+                        particle.style.setProperty('--firework-x', x.toFixed(1) + 'px');
+                        particle.style.setProperty('--firework-y', y.toFixed(1) + 'px');
+                        particle.style.setProperty('--firework-delay', delay + 's');
+                        particle.style.setProperty('--firework-color', color);
 
-                const updateClock = () => {
-                    const now = new Date();
-                    const timeParts = partsToObject(timeFormatter.formatToParts(now));
-                    const hours = Number(timeParts.hour || 0) % 12;
-                    const minutes = Number(timeParts.minute || 0);
-                    const seconds = Number(timeParts.second || 0);
-
-                    if (hourHand) {
-                        hourHand.style.transform =
-                            'rotate(' + (hours * 30 + minutes * 0.5) + 'deg)';
+                        burst.appendChild(particle);
                     }
 
-                    if (minuteHand) {
-                        minuteHand.style.transform =
-                            'rotate(' + (minutes * 6 + seconds * 0.1) + 'deg)';
-                    }
-
-                    if (secondHand) {
-                        secondHand.style.transform = 'rotate(' + (seconds * 6) + 'deg)';
-                    }
+                    intro.appendChild(burst);
                 };
 
-                const updateCountdown = () => {
-                    const now = new Date();
-                    const dateParts = partsToObject(dateFormatter.formatToParts(now));
-                    const year = Number(dateParts.year);
-                    const month = Number(dateParts.month);
-                    const day = Number(dateParts.day);
+                makeFirework('24%', '27%', 3.2, ['#ffd75a', '#ff6b6b', '#fff1a8']);
+                makeFirework('76%', '24%', 3.4, ['#69d2ff', '#ffffff', '#9d8cff']);
+                makeFirework('53%', '18%', 3.6, ['#ff89c7', '#ffe56b', '#ffffff']);
 
-                    if (month === 1 && day === 1) {
-                        if (textLabel) textLabel.textContent = 'С Новым годом!';
-                        if (daysLabel) daysLabel.textContent = '';
-                    } else {
-                        const todayUtc = Date.UTC(year, month - 1, day);
-                        const targetUtc = Date.UTC(year + 1, 0, 1);
-                        const days = Math.ceil((targetUtc - todayUtc) / 86400000);
-
-                        if (textLabel) textLabel.textContent = 'До Нового года осталось';
-                        if (daysLabel) {
-                            daysLabel.textContent = days + ' ' + pluralDays(days);
-                        }
-                    }
-
-                };
-
-                const syncModalState = () => {
-                    const modalOpen = Boolean(
-                        document.querySelector(
-                            '[role="dialog"], .mantine-Modal-content, .mantine-Drawer-content'
-                        )
-                    );
-
-                    document.documentElement.classList.toggle(
-                        'snow-remnawave-modal-open',
-                        modalOpen
-                    );
-                };
-
-                const observer = new MutationObserver(syncModalState);
-                observer.observe(document.body, {
-                    childList: true,
-                    subtree: true
-                });
-
-                updateClock();
-                updateCountdown();
-                syncModalState();
-
-                window.setInterval(updateClock, 1000);
-                window.setInterval(updateCountdown, 60000);
+                window.setTimeout(() => {
+                    if (intro) intro.remove();
+                }, 5050);
             })();
         </script>
         <!-- snow-remnawave:script:end -->
