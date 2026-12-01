@@ -297,7 +297,7 @@ install_snow() {
 
             #snow-remnawave .snow-remnawave-intro.is-playing {
                 pointer-events:auto;
-                animation:snow-remnawave-intro-out .45s ease 6.45s forwards;
+                animation:snow-remnawave-intro-out .5s ease 9.5s forwards;
             }
 
             #snow-remnawave .dm-santa {
@@ -315,7 +315,7 @@ install_snow() {
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-santa {
-                animation:dm-walk-in 2.5s linear forwards;
+                animation:dm-walk-in 3.5s linear forwards;
             }
 
             #snow-remnawave .dm-art {
@@ -329,10 +329,10 @@ install_snow() {
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-art {
                 animation:
-                    dm-body-walk .42s ease-in-out 0s 6 alternate,
-                    dm-tipsy-sway .72s ease-in-out 2.5s 1 alternate,
-                    dm-drink-body 1.8s ease-in-out 2.8s both,
-                    dm-cheer .6s ease-out 4.9s both;
+                    dm-body-walk .5s ease-in-out 0s 7 alternate,
+                    dm-tipsy-sway .9s ease-in-out 3.5s 1 alternate,
+                    dm-drink-body 2.3s ease-in-out 4.15s both,
+                    dm-cheer .75s ease-out 7.55s both;
             }
 
             #snow-remnawave .dm-leg-left,
@@ -366,29 +366,29 @@ install_snow() {
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-leg-left {
-                animation:dm-step-left .42s ease-in-out 0s 6 alternate;
+                animation:dm-step-left .5s ease-in-out 0s 7 alternate;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-leg-right {
-                animation:dm-step-right .42s ease-in-out 0s 6 alternate;
+                animation:dm-step-right .5s ease-in-out 0s 7 alternate;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-arm-left {
                 animation:
-                    dm-arm-left-walk .42s ease-in-out 0s 6 alternate,
-                    dm-launch-arm .7s ease-out 4.55s both;
+                    dm-arm-left-walk .5s ease-in-out 0s 7 alternate,
+                    dm-launch-arm .85s ease-out 7.05s both;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-arm-right {
                 animation:
-                    dm-arm-right-walk .42s ease-in-out 0s 6 alternate,
-                    dm-drink-arm 1.8s ease-in-out 2.8s both;
+                    dm-arm-right-walk .5s ease-in-out 0s 7 alternate,
+                    dm-drink-arm 2.3s ease-in-out 4.15s both;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-head {
                 animation:
-                    dm-head-walk .42s ease-in-out 0s 6 alternate,
-                    dm-head-drink 1.8s ease-in-out 2.8s both;
+                    dm-head-walk .5s ease-in-out 0s 7 alternate,
+                    dm-head-drink 2.3s ease-in-out 4.15s both;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-eye {
@@ -403,8 +403,8 @@ install_snow() {
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-glass {
                 animation:
-                    dm-glass-in .15s linear 2.55s forwards,
-                    dm-glass-drink 1.8s ease-in-out 2.8s both;
+                    dm-glass-in .18s linear 3.9s forwards,
+                    dm-glass-drink 2.3s ease-in-out 4.15s both;
             }
 
             #snow-remnawave .dm-snow-puff {
@@ -414,11 +414,11 @@ install_snow() {
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-snow-puff-left {
-                animation:dm-snow-puff .42s ease-out .18s 5;
+                animation:dm-snow-puff .5s ease-out .22s 7;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-snow-puff-right {
-                animation:dm-snow-puff .42s ease-out .39s 5;
+                animation:dm-snow-puff .5s ease-out .47s 7;
             }
 
             #snow-remnawave .dm-rocket {
@@ -459,7 +459,7 @@ install_snow() {
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-rocket {
-                animation:dm-rocket-launch .72s cubic-bezier(.35,.05,.75,.45) 4.75s forwards;
+                animation:dm-rocket-launch .95s cubic-bezier(.35,.05,.75,.45) 7.35s forwards;
             }
 
             #snow-remnawave .snow-remnawave-firework {
@@ -939,9 +939,9 @@ HTML
                     if (introStarted || !intro) return;
                     introStarted = true;
 
-                    makeFirework('55%','26%',5.38,['#ffd75a','#ff6b6b','#fff1a8']);
-                    makeFirework('30%','23%',5.56,['#69d2ff','#ffffff','#9d8cff']);
-                    makeFirework('78%','20%',5.74,['#ff89c7','#ffe56b','#ffffff']);
+                    makeFirework('55%','26%',8.1,['#ffd75a','#ff6b6b','#fff1a8']);
+                    makeFirework('30%','23%',8.38,['#69d2ff','#ffffff','#9d8cff']);
+                    makeFirework('78%','20%',8.66,['#ff89c7','#ffe56b','#ffffff']);
 
                     container.classList.add('snow-remnawave-intro-active');
 
@@ -954,7 +954,7 @@ HTML
                     window.setTimeout(() => {
                         if (intro) intro.remove();
                         container.classList.remove('snow-remnawave-intro-active');
-                    }, 7000);
+                    }, 10000);
                 };
 
                 if (document.readyState === 'complete') {
