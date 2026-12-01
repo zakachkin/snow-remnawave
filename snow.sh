@@ -289,8 +289,11 @@ install_snow() {
             }
 
             #snow-remnawave .snow-remnawave-countdown {
-                margin: 8px 12px 0;
+                width: 132px;
+                box-sizing: border-box;
+                margin: 8px auto 0;
                 padding: 8px 7px 9px;
+                transform: translateX(-8px);
                 border: 1px solid rgba(220, 183, 77, 0.42);
                 border-radius: 8px;
                 background: rgba(7, 11, 8, 0.78);
