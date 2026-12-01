@@ -339,6 +339,7 @@ install_snow() {
             #snow-remnawave .dm-leg-right,
             #snow-remnawave .dm-arm-left,
             #snow-remnawave .dm-arm-right,
+            #snow-remnawave .dm-forearm-right,
             #snow-remnawave .dm-head,
             #snow-remnawave .dm-eye {
                 transform-box:fill-box;
@@ -354,7 +355,11 @@ install_snow() {
             }
 
             #snow-remnawave .dm-arm-right {
-                transform-origin:14% 12%;
+                transform-origin:10% 10%;
+            }
+
+            #snow-remnawave .dm-forearm-right {
+                transform-origin:10% 12%;
             }
 
             #snow-remnawave .dm-head {
@@ -385,6 +390,10 @@ install_snow() {
                     dm-drink-arm 2.3s ease-in-out 4.15s both;
             }
 
+            #snow-remnawave .snow-remnawave-intro.is-playing .dm-forearm-right {
+                animation:dm-forearm-drink 2.3s ease-in-out 4.15s both;
+            }
+
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-head {
                 animation:
                     dm-head-walk .5s ease-in-out 0s 7 alternate,
@@ -396,15 +405,7 @@ install_snow() {
             }
 
             #snow-remnawave .dm-glass {
-                opacity:0;
-                transform-box:fill-box;
-                transform-origin:50% 88%;
-            }
-
-            #snow-remnawave .snow-remnawave-intro.is-playing .dm-glass {
-                animation:
-                    dm-glass-in .18s linear 3.9s forwards,
-                    dm-glass-drink 2.3s ease-in-out 4.15s both;
+                opacity:1;
             }
 
             #snow-remnawave .dm-snow-puff {
@@ -536,10 +537,22 @@ install_snow() {
 
             @keyframes dm-drink-arm {
                 0% { transform:rotate(0deg); }
-                28% { transform:rotate(-38deg); }
-                52% { transform:rotate(-68deg); }
-                72% { transform:rotate(-68deg); }
-                100% { transform:rotate(-8deg); }
+                22% { transform:rotate(28deg); }
+                46% { transform:rotate(58deg); }
+                62% { transform:rotate(66deg); }
+                76% { transform:rotate(64deg); }
+                90% { transform:rotate(28deg); }
+                100% { transform:rotate(-6deg); }
+            }
+
+            @keyframes dm-forearm-drink {
+                0% { transform:translate(0,0) rotate(0deg); }
+                22% { transform:translate(-3px,-8px) rotate(34deg); }
+                46% { transform:translate(-6px,-27px) rotate(82deg); }
+                60% { transform:translate(-8px,-38px) rotate(108deg); }
+                76% { transform:translate(-8px,-39px) rotate(112deg); }
+                88% { transform:translate(-5px,-20px) rotate(66deg); }
+                100% { transform:translate(0,0) rotate(0deg); }
             }
 
             @keyframes dm-head-drink {
@@ -565,34 +578,6 @@ install_snow() {
             @keyframes dm-blink {
                 0%,42%,48%,100% { transform:scaleY(1); }
                 45% { transform:scaleY(.08); }
-            }
-
-            @keyframes dm-glass-in {
-                to { opacity:1; }
-            }
-
-            @keyframes dm-glass-drink {
-                0% {
-                    transform:translate(0,0) rotate(0deg);
-                }
-                24% {
-                    transform:translate(-48px,-30px) rotate(-18deg);
-                }
-                46% {
-                    transform:translate(-82px,-56px) rotate(-38deg);
-                }
-                58% {
-                    transform:translate(-91px,-67px) rotate(-52deg);
-                }
-                72% {
-                    transform:translate(-92px,-68px) rotate(-58deg);
-                }
-                82% {
-                    transform:translate(-72px,-52px) rotate(-34deg);
-                }
-                100% {
-                    transform:translate(0,0) rotate(0deg);
-                }
             }
 
             @keyframes dm-snow-puff {
@@ -774,15 +759,17 @@ HTML
                         </g>
 
                         <g class="dm-arm-right">
-                            <path d="M179 151 Q212 159 226 201 Q231 218 215 224 Q201 228 194 211 L168 169 Z" fill="url(#dm-coat)"/>
-                            <path d="M215 202 Q226 211 217 224 Q208 235 197 225 L196 214 Z" fill="url(#dm-fur)"/>
-                        </g>
-
-                        <g class="dm-glass">
-                            <path d="M215 180 H239 L235 202 Q227 215 219 202 Z" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="2"/>
-                            <path d="M220 192 H234 L232 201 Q227 207 222 201 Z" fill="#f3cf55"/>
-                            <path d="M227 208 V224" stroke="#fff" stroke-width="2"/>
-                            <path d="M219 226 H235" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M179 151 Q199 158 207 181 Q211 192 202 198 Q192 202 186 190 L168 169 Z" fill="url(#dm-coat)"/>
+                            <g class="dm-forearm-right">
+                                <path d="M198 185 Q218 192 223 211 Q227 224 215 230 Q202 233 197 219 L188 194 Z" fill="url(#dm-coat)"/>
+                                <path d="M211 211 Q225 215 221 228 Q217 239 203 232 L199 221 Z" fill="url(#dm-fur)"/>
+                                <g class="dm-glass">
+                                    <path d="M210 180 H234 L230 202 Q222 215 214 202 Z" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="2"/>
+                                    <path d="M215 192 H229 L227 201 Q222 207 217 201 Z" fill="#f3cf55"/>
+                                    <path d="M222 208 V224" stroke="#fff" stroke-width="2"/>
+                                    <path d="M214 226 H230" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                                </g>
+                            </g>
                         </g>
 
                         <g class="dm-head">
