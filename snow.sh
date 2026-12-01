@@ -297,7 +297,7 @@ install_snow() {
 
             #snow-remnawave .snow-remnawave-intro.is-playing {
                 pointer-events:auto;
-                animation:snow-remnawave-intro-out .45s ease 6s forwards;
+                animation:snow-remnawave-intro-out .45s ease 6.45s forwards;
             }
 
             #snow-remnawave .dm-santa {
@@ -315,7 +315,7 @@ install_snow() {
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-santa {
-                animation:dm-walk-in 2.2s linear forwards;
+                animation:dm-walk-in 2.5s linear forwards;
             }
 
             #snow-remnawave .dm-art {
@@ -329,10 +329,10 @@ install_snow() {
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-art {
                 animation:
-                    dm-body-walk .42s ease-in-out 0s 5 alternate,
-                    dm-tipsy-sway .72s ease-in-out 2.2s 2 alternate,
-                    dm-drink-body 1.55s ease-in-out 3s both,
-                    dm-cheer .6s ease-out 4.6s both;
+                    dm-body-walk .42s ease-in-out 0s 6 alternate,
+                    dm-tipsy-sway .72s ease-in-out 2.5s 1 alternate,
+                    dm-drink-body 1.8s ease-in-out 2.8s both,
+                    dm-cheer .6s ease-out 4.9s both;
             }
 
             #snow-remnawave .dm-leg-left,
@@ -366,29 +366,29 @@ install_snow() {
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-leg-left {
-                animation:dm-step-left .42s ease-in-out 0s 5 alternate;
+                animation:dm-step-left .42s ease-in-out 0s 6 alternate;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-leg-right {
-                animation:dm-step-right .42s ease-in-out 0s 5 alternate;
+                animation:dm-step-right .42s ease-in-out 0s 6 alternate;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-arm-left {
                 animation:
-                    dm-arm-left-walk .42s ease-in-out 0s 5 alternate,
-                    dm-launch-arm .7s ease-out 4.15s both;
+                    dm-arm-left-walk .42s ease-in-out 0s 6 alternate,
+                    dm-launch-arm .7s ease-out 4.55s both;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-arm-right {
                 animation:
-                    dm-arm-right-walk .42s ease-in-out 0s 5 alternate,
-                    dm-drink-arm 1.55s ease-in-out 3s both;
+                    dm-arm-right-walk .42s ease-in-out 0s 6 alternate,
+                    dm-drink-arm 1.8s ease-in-out 2.8s both;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-head {
                 animation:
-                    dm-head-walk .42s ease-in-out 0s 5 alternate,
-                    dm-head-drink 1.55s ease-in-out 3s both;
+                    dm-head-walk .42s ease-in-out 0s 6 alternate,
+                    dm-head-drink 1.8s ease-in-out 2.8s both;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-eye {
@@ -397,10 +397,28 @@ install_snow() {
 
             #snow-remnawave .dm-glass {
                 opacity:0;
+                transform-box:fill-box;
+                transform-origin:50% 88%;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-glass {
-                animation:dm-glass-in .15s linear 2.65s forwards;
+                animation:
+                    dm-glass-in .15s linear 2.55s forwards,
+                    dm-glass-drink 1.8s ease-in-out 2.8s both;
+            }
+
+            #snow-remnawave .dm-snow-puff {
+                opacity:0;
+                transform-box:fill-box;
+                transform-origin:50% 50%;
+            }
+
+            #snow-remnawave .snow-remnawave-intro.is-playing .dm-snow-puff-left {
+                animation:dm-snow-puff .42s ease-out .18s 5;
+            }
+
+            #snow-remnawave .snow-remnawave-intro.is-playing .dm-snow-puff-right {
+                animation:dm-snow-puff .42s ease-out .39s 5;
             }
 
             #snow-remnawave .dm-rocket {
@@ -441,7 +459,7 @@ install_snow() {
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-rocket {
-                animation:dm-rocket-launch .72s cubic-bezier(.35,.05,.75,.45) 4.32s forwards;
+                animation:dm-rocket-launch .72s cubic-bezier(.35,.05,.75,.45) 4.75s forwards;
             }
 
             #snow-remnawave .snow-remnawave-firework {
@@ -474,18 +492,18 @@ install_snow() {
             }
 
             @keyframes dm-body-walk {
-                from { transform:translateY(0) rotate(-2.2deg); }
-                to { transform:translateY(-8px) rotate(2.2deg); }
+                from { transform:translateY(2px) rotate(-3deg); }
+                to { transform:translateY(-11px) rotate(3deg); }
             }
 
             @keyframes dm-step-left {
-                from { transform:rotate(18deg) translateY(0); }
-                to { transform:rotate(-18deg) translateY(-4px); }
+                from { transform:translate(-9px,0) rotate(26deg); }
+                to { transform:translate(10px,-7px) rotate(-24deg); }
             }
 
             @keyframes dm-step-right {
-                from { transform:rotate(-18deg) translateY(-4px); }
-                to { transform:rotate(18deg) translateY(0); }
+                from { transform:translate(10px,-7px) rotate(-24deg); }
+                to { transform:translate(-9px,0) rotate(26deg); }
             }
 
             @keyframes dm-arm-left-walk {
@@ -518,9 +536,9 @@ install_snow() {
 
             @keyframes dm-drink-arm {
                 0% { transform:rotate(0deg); }
-                30% { transform:rotate(-32deg); }
-                55% { transform:rotate(-58deg); }
-                72% { transform:rotate(-61deg); }
+                28% { transform:rotate(-38deg); }
+                52% { transform:rotate(-68deg); }
+                72% { transform:rotate(-68deg); }
                 100% { transform:rotate(-8deg); }
             }
 
@@ -551,6 +569,44 @@ install_snow() {
 
             @keyframes dm-glass-in {
                 to { opacity:1; }
+            }
+
+            @keyframes dm-glass-drink {
+                0% {
+                    transform:translate(0,0) rotate(0deg);
+                }
+                24% {
+                    transform:translate(-48px,-30px) rotate(-18deg);
+                }
+                46% {
+                    transform:translate(-82px,-56px) rotate(-38deg);
+                }
+                58% {
+                    transform:translate(-91px,-67px) rotate(-52deg);
+                }
+                72% {
+                    transform:translate(-92px,-68px) rotate(-58deg);
+                }
+                82% {
+                    transform:translate(-72px,-52px) rotate(-34deg);
+                }
+                100% {
+                    transform:translate(0,0) rotate(0deg);
+                }
+            }
+
+            @keyframes dm-snow-puff {
+                0% {
+                    opacity:0;
+                    transform:scale(.45) translateY(0);
+                }
+                25% {
+                    opacity:.95;
+                }
+                100% {
+                    opacity:0;
+                    transform:scale(1.55) translateY(-10px);
+                }
             }
 
             @keyframes dm-rocket-launch {
@@ -689,17 +745,19 @@ HTML
                         <ellipse cx="130" cy="340" rx="72" ry="12" fill="rgba(0,0,0,.22)"/>
 
                         <g class="dm-leg-left">
-                            <rect x="91" y="278" width="27" height="46" rx="10" fill="#6f1119"/>
-                            <path d="M82 316 H119 Q124 334 104 339 H79 Q70 331 82 316 Z" fill="#24252a"/>
+                            <rect x="91" y="268" width="27" height="58" rx="10" fill="#6f1119"/>
+                            <path d="M80 316 H121 Q128 334 105 341 H77 Q67 331 80 316 Z" fill="#24252a"/>
                         </g>
                         <g class="dm-leg-right">
-                            <rect x="143" y="278" width="27" height="46" rx="10" fill="#6f1119"/>
-                            <path d="M141 316 H180 Q190 331 175 339 H146 Q134 331 141 316 Z" fill="#24252a"/>
+                            <rect x="143" y="268" width="27" height="58" rx="10" fill="#6f1119"/>
+                            <path d="M139 316 H182 Q193 331 176 341 H145 Q132 332 139 316 Z" fill="#24252a"/>
                         </g>
+                        <ellipse class="dm-snow-puff dm-snow-puff-left" cx="98" cy="339" rx="20" ry="7" fill="rgba(255,255,255,.92)"/>
+                        <ellipse class="dm-snow-puff dm-snow-puff-right" cx="160" cy="339" rx="20" ry="7" fill="rgba(255,255,255,.92)"/>
 
-                        <path d="M82 139 Q130 116 180 139 L205 293 Q165 313 130 313 Q94 313 55 293 Z" fill="url(#dm-coat)"/>
-                        <path d="M119 137 H141 V301 H119 Z" fill="url(#dm-fur)"/>
-                        <path d="M59 282 Q130 300 201 282 L204 305 Q130 329 56 305 Z" fill="url(#dm-fur)"/>
+                        <path d="M82 139 Q130 116 180 139 L197 271 Q164 286 130 286 Q96 286 63 271 Z" fill="url(#dm-coat)"/>
+                        <path d="M119 137 H141 V278 H119 Z" fill="url(#dm-fur)"/>
+                        <path d="M65 263 Q130 279 195 263 L198 286 Q130 305 62 286 Z" fill="url(#dm-fur)"/>
                         <path d="M74 194 Q130 211 187 194" fill="none" stroke="#741019" stroke-width="15" stroke-linecap="round"/>
                         <rect x="122" y="184" width="17" height="24" rx="3" fill="#d9b84b"/>
                         <path d="M83 171 Q94 160 105 170" fill="none" stroke="#f3d87a" stroke-width="4" stroke-linecap="round"/>
@@ -718,12 +776,13 @@ HTML
                         <g class="dm-arm-right">
                             <path d="M179 151 Q212 159 226 201 Q231 218 215 224 Q201 228 194 211 L168 169 Z" fill="url(#dm-coat)"/>
                             <path d="M215 202 Q226 211 217 224 Q208 235 197 225 L196 214 Z" fill="url(#dm-fur)"/>
-                            <g class="dm-glass">
-                                <path d="M215 180 H239 L235 202 Q227 215 219 202 Z" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="2"/>
-                                <path d="M220 192 H234 L232 201 Q227 207 222 201 Z" fill="#f3cf55"/>
-                                <path d="M227 208 V224" stroke="#fff" stroke-width="2"/>
-                                <path d="M219 226 H235" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-                            </g>
+                        </g>
+
+                        <g class="dm-glass">
+                            <path d="M215 180 H239 L235 202 Q227 215 219 202 Z" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="2"/>
+                            <path d="M220 192 H234 L232 201 Q227 207 222 201 Z" fill="#f3cf55"/>
+                            <path d="M227 208 V224" stroke="#fff" stroke-width="2"/>
+                            <path d="M219 226 H235" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
                         </g>
 
                         <g class="dm-head">
@@ -880,9 +939,9 @@ HTML
                     if (introStarted || !intro) return;
                     introStarted = true;
 
-                    makeFirework('55%','26%',4.96,['#ffd75a','#ff6b6b','#fff1a8']);
-                    makeFirework('30%','23%',5.12,['#69d2ff','#ffffff','#9d8cff']);
-                    makeFirework('78%','20%',5.28,['#ff89c7','#ffe56b','#ffffff']);
+                    makeFirework('55%','26%',5.38,['#ffd75a','#ff6b6b','#fff1a8']);
+                    makeFirework('30%','23%',5.56,['#69d2ff','#ffffff','#9d8cff']);
+                    makeFirework('78%','20%',5.74,['#ff89c7','#ffe56b','#ffffff']);
 
                     container.classList.add('snow-remnawave-intro-active');
 
@@ -895,7 +954,7 @@ HTML
                     window.setTimeout(() => {
                         if (intro) intro.remove();
                         container.classList.remove('snow-remnawave-intro-active');
-                    }, 6500);
+                    }, 7000);
                 };
 
                 if (document.readyState === 'complete') {
