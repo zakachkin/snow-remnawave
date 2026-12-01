@@ -220,6 +220,63 @@ install_snow() {
                 right: -3px;
             }
 
+            #snow-remnawave .snow-remnawave-snowbank {
+                position: absolute;
+                left: -3%;
+                right: -3%;
+                bottom: -8px;
+                z-index: 5;
+                height: 42px;
+                background:
+                    radial-gradient(ellipse at 7% 95%, #ffffff 0 42%, transparent 43%),
+                    radial-gradient(ellipse at 22% 100%, #f8fbff 0 48%, transparent 49%),
+                    radial-gradient(ellipse at 39% 94%, #ffffff 0 44%, transparent 45%),
+                    radial-gradient(ellipse at 57% 100%, #f5f9ff 0 49%, transparent 50%),
+                    radial-gradient(ellipse at 76% 93%, #ffffff 0 43%, transparent 44%),
+                    radial-gradient(ellipse at 92% 100%, #f7fbff 0 48%, transparent 49%);
+                background-size:
+                    22% 40px,
+                    27% 44px,
+                    24% 38px,
+                    29% 46px,
+                    24% 39px,
+                    25% 44px;
+                background-position:
+                    0 6px,
+                    15% 2px,
+                    34% 7px,
+                    51% 0,
+                    70% 8px,
+                    87% 2px;
+                background-repeat: no-repeat;
+                filter: drop-shadow(0 -2px 3px rgba(180, 214, 240, 0.18));
+            }
+
+            #snow-remnawave .snow-remnawave-snowbank::before {
+                content: "";
+                position: absolute;
+                left: 3%;
+                right: 3%;
+                bottom: 1px;
+                height: 18px;
+                border-radius: 50%;
+                background:
+                    radial-gradient(ellipse at 20% 100%, rgba(218, 235, 248, 0.55) 0 28%, transparent 29%),
+                    radial-gradient(ellipse at 58% 100%, rgba(207, 228, 244, 0.45) 0 30%, transparent 31%),
+                    radial-gradient(ellipse at 82% 100%, rgba(222, 238, 250, 0.45) 0 24%, transparent 25%);
+                opacity: 0.7;
+            }
+
+            #snow-remnawave .snow-remnawave-snowbank::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: -10px;
+                height: 24px;
+                background: linear-gradient(to bottom, #f8fbff, #eef6fc);
+            }
+
             #snow-remnawave .snow-remnawave-tree {
                 position: absolute;
                 top: 10px;
@@ -332,6 +389,18 @@ install_snow() {
                     width: 14px;
                 }
 
+                #snow-remnawave .snow-remnawave-snowbank {
+                    height: 30px;
+                    bottom: -7px;
+                    background-size:
+                        22% 29px,
+                        27% 32px,
+                        24% 28px,
+                        29% 33px,
+                        24% 28px,
+                        25% 32px;
+                }
+
                 #snow-remnawave .snow-remnawave-tree {
                     top: 7px;
                     right: 12px;
@@ -356,6 +425,8 @@ HTML
             <div class="snow-remnawave-tinsel horizontal bottom"></div>
             <div class="snow-remnawave-tinsel vertical left"></div>
             <div class="snow-remnawave-tinsel vertical right"></div>
+
+            <div class="snow-remnawave-snowbank"></div>
 
             <div class="snow-remnawave-tree">
                 <span class="snow-remnawave-tree-star"></span>
