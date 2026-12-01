@@ -73,15 +73,19 @@ install_snow() {
                 z-index: 100;
             }
 
+            #snow-remnawave.snow-remnawave-intro-active {
+                pointer-events: auto;
+            }
+
             #snow-remnawave .snow-remnawave-flake {
                 position: absolute;
                 top: -8vh;
                 z-index: 2;
-                color: rgba(255, 255, 255, 0.96);
+                color: rgba(255,255,255,.96);
                 font-size: var(--snow-size);
                 line-height: 1;
                 opacity: var(--snow-opacity);
-                text-shadow: 0 0 5px rgba(255, 255, 255, 0.32);
+                text-shadow: 0 0 5px rgba(255,255,255,.32);
                 will-change: transform, margin-left;
                 animation:
                     snow-remnawave-fall var(--snow-fall) linear infinite,
@@ -92,12 +96,11 @@ install_snow() {
                 width: var(--snow-size);
                 height: var(--snow-size);
                 color: transparent;
-                background: rgba(255, 255, 255, 0.92);
+                background: rgba(255,255,255,.92);
                 border-radius: 50%;
-                box-shadow: 0 0 4px rgba(255, 255, 255, 0.25);
+                box-shadow: 0 0 4px rgba(255,255,255,.25);
             }
 
-            /* Persistent snowbank */
             #snow-remnawave .snow-remnawave-snowbank {
                 position: absolute;
                 left: -5%;
@@ -106,7 +109,7 @@ install_snow() {
                 z-index: 5;
                 height: 64px;
                 overflow: hidden;
-                filter: drop-shadow(0 -2px 4px rgba(159, 198, 226, 0.18));
+                filter: drop-shadow(0 -2px 4px rgba(159,198,226,.18));
             }
 
             #snow-remnawave .snow-remnawave-snowbank::after {
@@ -116,309 +119,335 @@ install_snow() {
                 right: 0;
                 bottom: -1px;
                 height: 32px;
-                background: linear-gradient(
-                    to bottom,
-                    rgba(250, 253, 255, 0.98),
-                    rgba(235, 245, 252, 0.98)
-                );
-                box-shadow: inset 0 5px 10px rgba(207, 228, 242, 0.2);
+                background: linear-gradient(to bottom, rgba(250,253,255,.98), rgba(235,245,252,.98));
+                box-shadow: inset 0 5px 10px rgba(207,228,242,.2);
             }
 
             #snow-remnawave .snow-remnawave-drift {
                 position: absolute;
                 bottom: 18px;
                 border-radius: 50% 50% 44% 46% / 78% 78% 28% 30%;
-                background:
-                    radial-gradient(
-                        ellipse at 34% 26%,
-                        rgba(255, 255, 255, 1) 0 34%,
-                        rgba(247, 251, 255, 0.99) 62%,
-                        rgba(226, 239, 248, 0.96) 100%
-                    );
+                background: radial-gradient(
+                    ellipse at 34% 26%,
+                    rgba(255,255,255,1) 0 34%,
+                    rgba(247,251,255,.99) 62%,
+                    rgba(226,239,248,.96) 100%
+                );
                 box-shadow:
-                    inset 0 -7px 12px rgba(194, 219, 237, 0.2),
-                    0 -1px 2px rgba(255, 255, 255, 0.7);
+                    inset 0 -7px 12px rgba(194,219,237,.2),
+                    0 -1px 2px rgba(255,255,255,.7);
             }
 
-            #snow-remnawave .snow-remnawave-drift.d1 {
-                left: -3%;
-                width: 30%;
-                height: 34px;
-                transform: rotate(-1.5deg);
-            }
+            #snow-remnawave .snow-remnawave-drift.d1 { left:-3%; width:30%; height:34px; transform:rotate(-1.5deg); }
+            #snow-remnawave .snow-remnawave-drift.d2 { left:18%; width:31%; height:42px; bottom:15px; transform:rotate(1deg); }
+            #snow-remnawave .snow-remnawave-drift.d3 { left:42%; width:27%; height:31px; bottom:20px; transform:rotate(-1deg); }
+            #snow-remnawave .snow-remnawave-drift.d4 { left:61%; width:28%; height:45px; bottom:14px; transform:rotate(1.6deg); }
+            #snow-remnawave .snow-remnawave-drift.d5 { left:82%; width:24%; height:35px; bottom:18px; transform:rotate(-1.2deg); }
 
-            #snow-remnawave .snow-remnawave-drift.d2 {
-                left: 18%;
-                width: 31%;
-                height: 42px;
-                bottom: 15px;
-                transform: rotate(1deg);
-            }
-
-            #snow-remnawave .snow-remnawave-drift.d3 {
-                left: 42%;
-                width: 27%;
-                height: 31px;
-                bottom: 20px;
-                transform: rotate(-1deg);
-            }
-
-            #snow-remnawave .snow-remnawave-drift.d4 {
-                left: 61%;
-                width: 28%;
-                height: 45px;
-                bottom: 14px;
-                transform: rotate(1.6deg);
-            }
-
-            #snow-remnawave .snow-remnawave-drift.d5 {
-                left: 82%;
-                width: 24%;
-                height: 35px;
-                bottom: 18px;
-                transform: rotate(-1.2deg);
-            }
-
-            /* Five-second intro scene */
-            #snow-remnawave .snow-remnawave-intro {
+            /* Permanent Kremlin-style chimes */
+            #snow-remnawave .snow-remnawave-chimes {
                 position: absolute;
-                inset: 0;
-                z-index: 20;
-                overflow: hidden;
-                opacity: 1;
-                animation: snow-remnawave-intro-out 0.45s ease 4.55s forwards;
+                top: 8px;
+                right: -10px;
+                z-index: 7;
+                width: 164px;
+                text-align: center;
+                filter: drop-shadow(0 7px 8px rgba(0,0,0,.4));
+                transition: opacity .16s ease;
+            }
+
+            #snow-remnawave .snow-remnawave-clock {
+                position: relative;
+                width: 112px;
+                height: 112px;
+                margin: 0 auto;
+                border: 5px solid #d5b04a;
+                border-radius: 50%;
+                background:
+                    radial-gradient(circle at 50% 50%, rgba(18,19,16,.1) 0 55%, rgba(0,0,0,.28) 100%),
+                    linear-gradient(150deg,#20231d 0%,#11140f 58%,#080a07 100%);
+                box-shadow:
+                    0 0 0 2px #6f5519,
+                    0 0 0 4px rgba(198,155,48,.22),
+                    inset 0 0 18px rgba(0,0,0,.7),
+                    inset 0 0 0 2px rgba(255,224,124,.08);
+            }
+
+            #snow-remnawave .snow-remnawave-clock::before {
+                content:"";
+                position:absolute;
+                inset:8px;
+                border:1px solid rgba(220,183,77,.58);
+                border-radius:50%;
+            }
+
+            #snow-remnawave .snow-remnawave-clock::after {
+                content:"";
+                position:absolute;
+                left:50%;
+                top:50%;
+                width:8px;
+                height:8px;
+                margin:-4px;
+                border-radius:50%;
+                background:#d3aa43;
+                box-shadow:0 0 0 2px #5f4817;
+                z-index:6;
+            }
+
+            #snow-remnawave .snow-remnawave-numeral {
+                position:absolute;
+                z-index:3;
+                color:#e4c15b;
+                font-family:"Times New Roman",Georgia,serif;
+                font-size:11px;
+                font-weight:700;
+                line-height:1;
+                text-shadow:0 1px 2px rgba(0,0,0,.95);
+                transform:translate(-50%,-50%);
+            }
+
+            #snow-remnawave .n12 { left:50%; top:11%; }
+            #snow-remnawave .n1  { left:70%; top:16%; }
+            #snow-remnawave .n2  { left:84%; top:30%; }
+            #snow-remnawave .n3  { left:90%; top:50%; }
+            #snow-remnawave .n4  { left:84%; top:70%; }
+            #snow-remnawave .n5  { left:70%; top:84%; }
+            #snow-remnawave .n6  { left:50%; top:89%; }
+            #snow-remnawave .n7  { left:30%; top:84%; }
+            #snow-remnawave .n8  { left:16%; top:70%; }
+            #snow-remnawave .n9  { left:10%; top:50%; }
+            #snow-remnawave .n10 { left:16%; top:30%; }
+            #snow-remnawave .n11 { left:30%; top:16%; }
+
+            #snow-remnawave .snow-remnawave-hand {
+                position:absolute;
+                left:50%;
+                bottom:50%;
+                transform-origin:50% 100%;
+                border-radius:999px;
+                z-index:5;
+            }
+
+            #snow-remnawave .snow-remnawave-hand.hour {
+                width:4px;
+                height:27px;
+                margin-left:-2px;
+                background:linear-gradient(to top,#9f7a20,#e4c15b);
+            }
+
+            #snow-remnawave .snow-remnawave-hand.minute {
+                width:3px;
+                height:38px;
+                margin-left:-1.5px;
+                background:linear-gradient(to top,#9f7a20,#e4c15b);
+            }
+
+            #snow-remnawave .snow-remnawave-hand.second {
+                width:1px;
+                height:41px;
+                margin-left:-.5px;
+                background:#d42d36;
+            }
+
+            #snow-remnawave .snow-remnawave-countdown {
+                width:132px;
+                box-sizing:border-box;
+                margin:8px auto 0;
+                padding:8px 7px 9px;
+                border:1px solid rgba(220,183,77,.42);
+                border-radius:8px;
+                background:rgba(7,11,8,.78);
+                color:#f3ead0;
+                font-family:Arial,sans-serif;
+                font-size:11px;
+                font-weight:700;
+                line-height:1.24;
+                text-align:center;
+                text-shadow:0 1px 2px rgba(0,0,0,.8);
+                box-shadow:0 3px 7px rgba(0,0,0,.26);
+            }
+
+            #snow-remnawave .snow-remnawave-countdown strong {
+                display:block;
+                margin-top:3px;
+                color:#e7c55e;
+                font-size:16px;
+                line-height:1.1;
+            }
+
+            html.snow-remnawave-modal-open #snow-remnawave .snow-remnawave-chimes,
+            html.snow-remnawave-modal-open #snow-remnawave .snow-remnawave-snowbank {
+                opacity:0;
+            }
+
+            /* Blocking five-second intro */
+            #snow-remnawave .snow-remnawave-intro {
+                position:absolute;
+                inset:0;
+                z-index:50;
+                pointer-events:auto;
+                overflow:hidden;
+                background:rgba(4,8,12,.16);
+                backdrop-filter:blur(1px);
+                -webkit-backdrop-filter:blur(1px);
+                opacity:1;
+                animation:snow-remnawave-intro-out .45s ease 5.05s forwards;
             }
 
             #snow-remnawave .snow-remnawave-santa {
-                position: absolute;
-                left: 0;
-                top: 50%;
-                width: 150px;
-                height: 150px;
-                transform: translate(-135%, -50%);
-                transform-origin: 50% 80%;
+                position:absolute;
+                left:0;
+                top:50%;
+                width:190px;
+                height:220px;
+                transform:translate(-125%,-50%);
+                transform-origin:50% 85%;
                 animation:
-                    snow-remnawave-santa-enter 1.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards,
-                    snow-remnawave-santa-bob 0.55s ease-in-out 1.45s 2 alternate;
+                    snow-remnawave-santa-enter 1.45s cubic-bezier(.2,.8,.2,1) forwards,
+                    snow-remnawave-santa-bob .5s ease-in-out 1.45s 2 alternate;
+                filter:drop-shadow(0 9px 10px rgba(0,0,0,.35));
             }
 
-            #snow-remnawave .snow-remnawave-santa-face {
-                position: absolute;
-                left: 50%;
-                top: 50%;
-                transform: translate(-50%, -50%);
-                font-size: 112px;
-                line-height: 1;
-                filter: drop-shadow(0 7px 8px rgba(0, 0, 0, 0.35));
+            #snow-remnawave .snow-remnawave-santa-art {
+                width:100%;
+                height:100%;
+                display:block;
+                overflow:visible;
             }
 
-            #snow-remnawave .snow-remnawave-bottle {
-                position: absolute;
-                left: 10px;
-                top: 82px;
-                font-size: 38px;
-                line-height: 1;
-                opacity: 0;
-                transform: rotate(-18deg);
-                animation: snow-remnawave-show-prop 0.15s linear 1.45s forwards;
+            #snow-remnawave .snow-remnawave-santa-glass {
+                transform-box:fill-box;
+                transform-origin:50% 100%;
+                animation:snow-remnawave-drink 1.55s ease-in-out 1.75s forwards;
             }
 
-            #snow-remnawave .snow-remnawave-glass {
-                position: absolute;
-                left: 94px;
-                top: 62px;
-                font-size: 42px;
-                line-height: 1;
-                opacity: 0;
-                transform-origin: 18% 82%;
+            #snow-remnawave .snow-remnawave-santa-bottle {
+                opacity:0;
+                animation:snow-remnawave-prop-in .15s linear 1.45s forwards;
+            }
+
+            #snow-remnawave .snow-remnawave-santa-glass {
+                opacity:0;
                 animation:
-                    snow-remnawave-show-prop 0.15s linear 1.45s forwards,
-                    snow-remnawave-drink 1.45s ease-in-out 1.65s forwards;
+                    snow-remnawave-prop-in .15s linear 1.45s forwards,
+                    snow-remnawave-drink 1.55s ease-in-out 1.75s forwards;
             }
 
             #snow-remnawave .snow-remnawave-pop {
-                position: absolute;
-                left: calc(50% + 45px);
-                top: calc(50% - 72px);
-                z-index: 24;
-                font-size: 34px;
-                opacity: 0;
-                transform: scale(0.4) rotate(-12deg);
-                animation: snow-remnawave-pop 0.5s ease-out 3.0s forwards;
+                position:absolute;
+                left:calc(50% + 50px);
+                top:calc(50% - 86px);
+                z-index:54;
+                font-size:36px;
+                opacity:0;
+                animation:snow-remnawave-pop .5s ease-out 3.15s forwards;
             }
 
             #snow-remnawave .snow-remnawave-firework {
-                position: absolute;
-                z-index: 25;
-                width: 6px;
-                height: 6px;
+                position:absolute;
+                z-index:55;
+                width:6px;
+                height:6px;
             }
 
             #snow-remnawave .snow-remnawave-firework-particle {
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 5px;
-                height: 5px;
-                border-radius: 50%;
-                background: var(--firework-color);
-                box-shadow: 0 0 7px var(--firework-color);
-                opacity: 0;
-                animation: snow-remnawave-firework 1.05s ease-out var(--firework-delay) forwards;
+                position:absolute;
+                left:0;
+                top:0;
+                width:5px;
+                height:5px;
+                border-radius:50%;
+                background:var(--firework-color);
+                box-shadow:0 0 8px var(--firework-color);
+                opacity:0;
+                animation:snow-remnawave-firework 1.15s ease-out var(--firework-delay) forwards;
             }
 
             @keyframes snow-remnawave-santa-enter {
-                0% {
-                    transform: translate(-135%, -50%) rotate(-7deg);
-                }
-
-                70% {
-                    transform: translate(calc(50vw - 85px), -50%) rotate(2deg);
-                }
-
-                100% {
-                    transform: translate(calc(50vw - 75px), -50%) rotate(0deg);
-                }
+                0% { transform:translate(-125%,-50%) rotate(-7deg); }
+                72% { transform:translate(calc(50vw - 105px),-50%) rotate(2deg); }
+                100% { transform:translate(calc(50vw - 95px),-50%) rotate(0deg); }
             }
 
             @keyframes snow-remnawave-santa-bob {
-                from { margin-top: 0; }
-                to { margin-top: -6px; }
+                from { margin-top:0; }
+                to { margin-top:-6px; }
             }
 
-            @keyframes snow-remnawave-show-prop {
-                to { opacity: 1; }
+            @keyframes snow-remnawave-prop-in {
+                to { opacity:1; }
             }
 
             @keyframes snow-remnawave-drink {
-                0% {
-                    transform: translate(0, 0) rotate(0deg);
-                }
-
-                35% {
-                    transform: translate(-28px, -38px) rotate(-28deg);
-                }
-
-                62% {
-                    transform: translate(-31px, -42px) rotate(-38deg);
-                }
-
-                100% {
-                    transform: translate(0, 0) rotate(0deg);
-                }
+                0% { transform:translate(0,0) rotate(0deg); }
+                35% { transform:translate(-26px,-34px) rotate(-30deg); }
+                62% { transform:translate(-30px,-40px) rotate(-40deg); }
+                100% { transform:translate(0,0) rotate(0deg); }
             }
 
             @keyframes snow-remnawave-pop {
-                0% {
-                    opacity: 0;
-                    transform: scale(0.4) rotate(-12deg);
-                }
-
-                35% {
-                    opacity: 1;
-                    transform: scale(1.15) rotate(7deg);
-                }
-
-                100% {
-                    opacity: 0;
-                    transform: translate(20px, -18px) scale(0.85) rotate(18deg);
-                }
+                0% { opacity:0; transform:scale(.4) rotate(-12deg); }
+                35% { opacity:1; transform:scale(1.2) rotate(7deg); }
+                100% { opacity:0; transform:translate(22px,-18px) scale(.85) rotate(18deg); }
             }
 
             @keyframes snow-remnawave-firework {
-                0% {
-                    opacity: 0;
-                    transform: translate(0, 0) scale(0.4);
-                }
-
-                12% { opacity: 1; }
-                75% { opacity: 1; }
-
+                0% { opacity:0; transform:translate(0,0) scale(.4); }
+                12% { opacity:1; }
+                75% { opacity:1; }
                 100% {
-                    opacity: 0;
-                    transform: translate(var(--firework-x), var(--firework-y)) scale(0.8);
+                    opacity:0;
+                    transform:translate(var(--firework-x),var(--firework-y)) scale(.8);
                 }
             }
 
             @keyframes snow-remnawave-intro-out {
-                to {
-                    opacity: 0;
-                    visibility: hidden;
-                }
+                to { opacity:0; visibility:hidden; }
             }
 
             @keyframes snow-remnawave-fall {
-                to {
-                    transform: translate3d(0, 118vh, 0);
-                }
+                to { transform:translate3d(0,118vh,0); }
             }
 
             @keyframes snow-remnawave-sway {
-                0%,
-                100% {
-                    margin-left: 0;
-                }
-
-                50% {
-                    margin-left: var(--snow-drift);
-                }
+                0%,100% { margin-left:0; }
+                50% { margin-left:var(--snow-drift); }
             }
 
-            @media (max-width: 600px) {
+            @media (max-width:600px) {
                 #snow-remnawave .snow-remnawave-snowbank {
-                    height: 46px;
-                    bottom: -11px;
+                    height:46px;
+                    bottom:-11px;
                 }
+                #snow-remnawave .snow-remnawave-drift.d1 { height:24px; }
+                #snow-remnawave .snow-remnawave-drift.d2 { height:30px; bottom:14px; }
+                #snow-remnawave .snow-remnawave-drift.d3 { height:22px; bottom:18px; }
+                #snow-remnawave .snow-remnawave-drift.d4 { height:32px; bottom:13px; }
+                #snow-remnawave .snow-remnawave-drift.d5 { height:25px; }
 
-                #snow-remnawave .snow-remnawave-drift.d1 { height: 24px; }
-                #snow-remnawave .snow-remnawave-drift.d2 { height: 30px; bottom: 14px; }
-                #snow-remnawave .snow-remnawave-drift.d3 { height: 22px; bottom: 18px; }
-                #snow-remnawave .snow-remnawave-drift.d4 { height: 32px; bottom: 13px; }
-                #snow-remnawave .snow-remnawave-drift.d5 { height: 25px; }
+                #snow-remnawave .snow-remnawave-chimes {
+                    top:4px;
+                    right:-12px;
+                    transform:scale(.82);
+                    transform-origin:100% 0;
+                }
 
                 #snow-remnawave .snow-remnawave-santa {
-                    width: 126px;
-                    height: 126px;
-                }
-
-                #snow-remnawave .snow-remnawave-santa-face {
-                    font-size: 92px;
-                }
-
-                #snow-remnawave .snow-remnawave-glass {
-                    left: 79px;
-                    top: 56px;
-                    font-size: 34px;
-                }
-
-                #snow-remnawave .snow-remnawave-bottle {
-                    left: 8px;
-                    top: 73px;
-                    font-size: 32px;
+                    width:160px;
+                    height:190px;
                 }
 
                 @keyframes snow-remnawave-santa-enter {
-                    0% {
-                        transform: translate(-135%, -50%) rotate(-7deg);
-                    }
-
-                    70% {
-                        transform: translate(calc(50vw - 70px), -50%) rotate(2deg);
-                    }
-
-                    100% {
-                        transform: translate(calc(50vw - 63px), -50%) rotate(0deg);
-                    }
+                    0% { transform:translate(-125%,-50%) rotate(-7deg); }
+                    72% { transform:translate(calc(50vw - 88px),-50%) rotate(2deg); }
+                    100% { transform:translate(calc(50vw - 80px),-50%) rotate(0deg); }
                 }
             }
 
-            @media (prefers-reduced-motion: reduce) {
-                #snow-remnawave .snow-remnawave-intro {
-                    display: none;
-                }
-
+            @media (prefers-reduced-motion:reduce) {
                 #snow-remnawave .snow-remnawave-flake {
-                    animation: none;
+                    animation:none;
                 }
             }
         </style>
@@ -427,7 +456,7 @@ HTML
 
     cat > "$script_file" <<'HTML'
         <!-- snow-remnawave:script:start -->
-        <div id="snow-remnawave" aria-hidden="true">
+        <div id="snow-remnawave" class="snow-remnawave-intro-active" aria-hidden="true">
             <div class="snow-remnawave-snowbank">
                 <span class="snow-remnawave-drift d1"></span>
                 <span class="snow-remnawave-drift d2"></span>
@@ -436,11 +465,67 @@ HTML
                 <span class="snow-remnawave-drift d5"></span>
             </div>
 
+            <div class="snow-remnawave-chimes">
+                <div class="snow-remnawave-clock">
+                    <span class="snow-remnawave-numeral n12">XII</span>
+                    <span class="snow-remnawave-numeral n1">I</span>
+                    <span class="snow-remnawave-numeral n2">II</span>
+                    <span class="snow-remnawave-numeral n3">III</span>
+                    <span class="snow-remnawave-numeral n4">IV</span>
+                    <span class="snow-remnawave-numeral n5">V</span>
+                    <span class="snow-remnawave-numeral n6">VI</span>
+                    <span class="snow-remnawave-numeral n7">VII</span>
+                    <span class="snow-remnawave-numeral n8">VIII</span>
+                    <span class="snow-remnawave-numeral n9">IX</span>
+                    <span class="snow-remnawave-numeral n10">X</span>
+                    <span class="snow-remnawave-numeral n11">XI</span>
+                    <span class="snow-remnawave-hand hour"></span>
+                    <span class="snow-remnawave-hand minute"></span>
+                    <span class="snow-remnawave-hand second"></span>
+                </div>
+                <div class="snow-remnawave-countdown">
+                    <span id="snow-remnawave-label">До Нового года осталось</span>
+                    <strong id="snow-remnawave-days">—</strong>
+                </div>
+            </div>
+
             <div class="snow-remnawave-intro" id="snow-remnawave-intro">
                 <div class="snow-remnawave-santa">
-                    <span class="snow-remnawave-santa-face">🎅</span>
-                    <span class="snow-remnawave-bottle">🍾</span>
-                    <span class="snow-remnawave-glass">🥂</span>
+                    <svg class="snow-remnawave-santa-art" viewBox="0 0 190 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <ellipse cx="92" cy="204" rx="58" ry="10" fill="rgba(0,0,0,.18)"/>
+                        <path d="M56 96 C55 72 69 55 94 55 C119 55 135 73 133 98 L144 170 C145 191 127 203 94 203 C61 203 43 191 45 170 Z" fill="#c91f2d"/>
+                        <path d="M54 102 C70 91 118 91 136 102 L132 116 C111 107 78 107 58 116 Z" fill="#fffaf0"/>
+                        <circle cx="94" cy="70" r="32" fill="#f3c9a7"/>
+                        <path d="M56 64 C63 30 88 20 119 35 L137 62 C122 55 107 52 91 53 C77 54 67 58 56 64 Z" fill="#c91f2d"/>
+                        <path d="M58 62 C77 52 111 49 136 61 L132 72 C108 64 79 65 61 74 Z" fill="#fffaf0"/>
+                        <circle cx="136" cy="44" r="11" fill="#fffaf0"/>
+                        <circle cx="82" cy="68" r="3" fill="#26221f"/>
+                        <circle cx="105" cy="68" r="3" fill="#26221f"/>
+                        <path d="M88 79 Q94 84 100 79" fill="none" stroke="#9e4f43" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M63 84 C68 123 119 127 128 86 C119 95 108 99 95 99 C81 99 70 94 63 84 Z" fill="#fffdf8"/>
+                        <path d="M70 87 C72 73 83 80 94 87 C105 79 117 74 120 88 C110 86 103 91 94 93 C85 91 79 86 70 87 Z" fill="#fffdf8"/>
+                        <path d="M51 114 C30 120 25 144 37 157 C42 162 48 158 51 152 L62 127 Z" fill="#c91f2d"/>
+                        <circle cx="35" cy="157" r="10" fill="#fffaf0"/>
+                        <path d="M133 114 C154 119 164 138 155 154 C151 161 143 159 139 153 L126 128 Z" fill="#c91f2d"/>
+                        <circle cx="157" cy="156" r="10" fill="#fffaf0"/>
+                        <rect x="61" y="184" width="25" height="17" rx="6" fill="#1e1e22"/>
+                        <rect x="104" y="184" width="25" height="17" rx="6" fill="#1e1e22"/>
+                        <rect x="55" y="163" width="78" height="12" rx="6" fill="#26262b"/>
+                        <rect x="89" y="161" width="14" height="16" rx="2" fill="#e0b84c"/>
+
+                        <g class="snow-remnawave-santa-bottle">
+                            <rect x="22" y="112" width="18" height="52" rx="7" fill="#1f7c45" transform="rotate(-18 31 138)"/>
+                            <rect x="27" y="101" width="9" height="18" rx="3" fill="#d8b45a" transform="rotate(-18 31 110)"/>
+                            <rect x="23" y="131" width="16" height="13" rx="2" fill="#efe0a5" transform="rotate(-18 31 138)"/>
+                        </g>
+
+                        <g class="snow-remnawave-santa-glass">
+                            <path d="M145 108 L171 108 L166 130 Q158 142 150 130 Z" fill="rgba(255,255,255,.35)" stroke="#fff" stroke-width="2"/>
+                            <path d="M151 119 L165 119 L163 129 Q158 135 153 129 Z" fill="#f4d45f"/>
+                            <path d="M158 136 L158 151" stroke="#fff" stroke-width="2"/>
+                            <path d="M151 153 L165 153" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+                    </svg>
                 </div>
                 <span class="snow-remnawave-pop">✨</span>
             </div>
@@ -450,86 +535,148 @@ HTML
             (() => {
                 const container = document.getElementById('snow-remnawave');
                 if (!container || container.dataset.ready === '1') return;
-
                 container.dataset.ready = '1';
 
                 const count = Math.min(90, Math.max(38, Math.floor(window.innerWidth / 18)));
-                const shapes = ['❄', '❅', '✻', '✼'];
+                const shapes = ['❄','❅','✻','✼'];
 
                 for (let i = 0; i < count; i += 1) {
                     const flake = document.createElement('span');
                     const isDot = Math.random() < 0.42;
-                    const size = (
-                        Math.random() * (isDot ? 5 : 12) + (isDot ? 2 : 7)
-                    ).toFixed(2);
-
+                    const size = (Math.random() * (isDot ? 5 : 12) + (isDot ? 2 : 7)).toFixed(2);
                     flake.className = 'snow-remnawave-flake ' + (isDot ? 'dot' : 'shape');
-                    flake.textContent = isDot
-                        ? ''
-                        : shapes[Math.floor(Math.random() * shapes.length)];
-
+                    flake.textContent = isDot ? '' : shapes[Math.floor(Math.random() * shapes.length)];
                     flake.style.setProperty('--snow-size', size + 'px');
-                    flake.style.setProperty(
-                        '--snow-fall',
-                        (Math.random() * 10 + 8).toFixed(2) + 's'
-                    );
-                    flake.style.setProperty(
-                        '--snow-sway',
-                        (Math.random() * 6 + 3).toFixed(2) + 's'
-                    );
-                    flake.style.setProperty(
-                        '--snow-opacity',
-                        (Math.random() * 0.48 + 0.38).toFixed(2)
-                    );
-                    flake.style.setProperty(
-                        '--snow-drift',
-                        (Math.random() * 54 - 27).toFixed(2) + 'px'
-                    );
-                    flake.style.left = (Math.random() * 100).toFixed(2) + 'vw';
-                    flake.style.animationDelay = (Math.random() * -20).toFixed(2) + 's';
-
+                    flake.style.setProperty('--snow-fall', (Math.random()*10+8).toFixed(2) + 's');
+                    flake.style.setProperty('--snow-sway', (Math.random()*6+3).toFixed(2) + 's');
+                    flake.style.setProperty('--snow-opacity', (Math.random()*.48+.38).toFixed(2));
+                    flake.style.setProperty('--snow-drift', (Math.random()*54-27).toFixed(2) + 'px');
+                    flake.style.left = (Math.random()*100).toFixed(2) + 'vw';
+                    flake.style.animationDelay = (Math.random()*-20).toFixed(2) + 's';
                     container.appendChild(flake);
                 }
+
+                const hourHand = container.querySelector('.snow-remnawave-hand.hour');
+                const minuteHand = container.querySelector('.snow-remnawave-hand.minute');
+                const secondHand = container.querySelector('.snow-remnawave-hand.second');
+                const daysLabel = document.getElementById('snow-remnawave-days');
+                const textLabel = document.getElementById('snow-remnawave-label');
+                const userTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+
+                const timeFormatter = new Intl.DateTimeFormat('ru-RU', {
+                    timeZone:userTimeZone,
+                    hour:'2-digit',
+                    minute:'2-digit',
+                    second:'2-digit',
+                    hourCycle:'h23'
+                });
+
+                const dateFormatter = new Intl.DateTimeFormat('en-CA', {
+                    timeZone:userTimeZone,
+                    year:'numeric',
+                    month:'2-digit',
+                    day:'2-digit'
+                });
+
+                const partsToObject = (parts) => {
+                    const result = {};
+                    for (const part of parts) {
+                        if (part.type !== 'literal') result[part.type] = part.value;
+                    }
+                    return result;
+                };
+
+                const pluralDays = (days) => {
+                    const mod10 = days % 10;
+                    const mod100 = days % 100;
+                    if (mod10 === 1 && mod100 !== 11) return 'день';
+                    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'дня';
+                    return 'дней';
+                };
+
+                const updateClock = () => {
+                    const now = new Date();
+                    const p = partsToObject(timeFormatter.formatToParts(now));
+                    const h = Number(p.hour || 0) % 12;
+                    const m = Number(p.minute || 0);
+                    const s = Number(p.second || 0);
+                    if (hourHand) hourHand.style.transform = 'rotate(' + (h*30 + m*.5) + 'deg)';
+                    if (minuteHand) minuteHand.style.transform = 'rotate(' + (m*6 + s*.1) + 'deg)';
+                    if (secondHand) secondHand.style.transform = 'rotate(' + (s*6) + 'deg)';
+                };
+
+                const updateCountdown = () => {
+                    const now = new Date();
+                    const p = partsToObject(dateFormatter.formatToParts(now));
+                    const year = Number(p.year);
+                    const month = Number(p.month);
+                    const day = Number(p.day);
+
+                    if (month === 1 && day === 1) {
+                        if (textLabel) textLabel.textContent = 'С Новым годом!';
+                        if (daysLabel) daysLabel.textContent = '';
+                        return;
+                    }
+
+                    const todayUtc = Date.UTC(year, month - 1, day);
+                    const targetUtc = Date.UTC(year + 1, 0, 1);
+                    const days = Math.ceil((targetUtc - todayUtc) / 86400000);
+                    if (textLabel) textLabel.textContent = 'До Нового года осталось';
+                    if (daysLabel) daysLabel.textContent = days + ' ' + pluralDays(days);
+                };
+
+                updateClock();
+                updateCountdown();
+                window.setInterval(updateClock, 1000);
+                window.setInterval(updateCountdown, 60000);
 
                 const intro = document.getElementById('snow-remnawave-intro');
 
                 const makeFirework = (left, top, delay, colors) => {
                     if (!intro) return;
-
                     const burst = document.createElement('div');
                     burst.className = 'snow-remnawave-firework';
                     burst.style.left = left;
                     burst.style.top = top;
 
-                    const particles = 18;
-
+                    const particles = 20;
                     for (let i = 0; i < particles; i += 1) {
                         const particle = document.createElement('span');
                         const angle = (Math.PI * 2 * i) / particles;
-                        const distance = 42 + Math.random() * 44;
+                        const distance = 48 + Math.random() * 48;
                         const x = Math.cos(angle) * distance;
                         const y = Math.sin(angle) * distance;
-                        const color = colors[i % colors.length];
-
                         particle.className = 'snow-remnawave-firework-particle';
                         particle.style.setProperty('--firework-x', x.toFixed(1) + 'px');
                         particle.style.setProperty('--firework-y', y.toFixed(1) + 'px');
                         particle.style.setProperty('--firework-delay', delay + 's');
-                        particle.style.setProperty('--firework-color', color);
-
+                        particle.style.setProperty('--firework-color', colors[i % colors.length]);
                         burst.appendChild(particle);
                     }
-
                     intro.appendChild(burst);
                 };
 
-                makeFirework('24%', '27%', 3.2, ['#ffd75a', '#ff6b6b', '#fff1a8']);
-                makeFirework('76%', '24%', 3.4, ['#69d2ff', '#ffffff', '#9d8cff']);
-                makeFirework('53%', '18%', 3.6, ['#ff89c7', '#ffe56b', '#ffffff']);
+                makeFirework('24%','26%',3.35,['#ffd75a','#ff6b6b','#fff1a8']);
+                makeFirework('76%','24%',3.55,['#69d2ff','#ffffff','#9d8cff']);
+                makeFirework('52%','17%',3.75,['#ff89c7','#ffe56b','#ffffff']);
 
-                window.setTimeout(() => {
+                const finishIntro = () => {
                     if (intro) intro.remove();
-                }, 5050);
+                    container.classList.remove('snow-remnawave-intro-active');
+                };
+
+                window.setTimeout(finishIntro, 5550);
+
+                const syncModalState = () => {
+                    const modalOpen = Boolean(
+                        document.querySelector('[role="dialog"], .mantine-Modal-content, .mantine-Drawer-content')
+                    );
+                    document.documentElement.classList.toggle('snow-remnawave-modal-open', modalOpen);
+                };
+
+                const observer = new MutationObserver(syncModalState);
+                observer.observe(document.body, { childList:true, subtree:true });
+                syncModalState();
             })();
         </script>
         <!-- snow-remnawave:script:end -->
