@@ -297,7 +297,7 @@ install_snow() {
 
             #snow-remnawave .snow-remnawave-intro.is-playing {
                 pointer-events:auto;
-                animation:snow-remnawave-intro-out .5s ease 9.5s forwards;
+                animation:snow-remnawave-intro-out .5s ease 10.2s forwards;
             }
 
             #snow-remnawave .dm-santa {
@@ -974,7 +974,7 @@ HTML
                     burst.style.left = left;
                     burst.style.top = top;
 
-                    const particles = 20;
+                    const particles = 28;
                     for (let i = 0; i < particles; i += 1) {
                         const particle = document.createElement('span');
                         const angle = (Math.PI * 2 * i) / particles;
@@ -995,9 +995,16 @@ HTML
                     if (introStarted || !intro) return;
                     introStarted = true;
 
-                    makeFirework('55%','26%',8.1,['#ffd75a','#ff6b6b','#fff1a8']);
-                    makeFirework('30%','23%',8.38,['#69d2ff','#ffffff','#9d8cff']);
-                    makeFirework('78%','20%',8.66,['#ff89c7','#ffe56b','#ffffff']);
+                    makeFirework('55%','26%',7.95,['#ffd75a','#ff6b6b','#fff1a8']);
+                    makeFirework('30%','23%',8.12,['#69d2ff','#ffffff','#9d8cff']);
+                    makeFirework('78%','20%',8.28,['#ff89c7','#ffe56b','#ffffff']);
+                    makeFirework('44%','18%',8.45,['#ffffff','#7ad7ff','#9d8cff']);
+                    makeFirework('66%','16%',8.62,['#ffe56b','#ff8f6b','#ffffff']);
+                    makeFirework('22%','28%',8.80,['#ffd75a','#ff6b6b','#ffffff']);
+                    makeFirework('84%','29%',8.98,['#69d2ff','#ffffff','#ff89c7']);
+                    makeFirework('50%','14%',9.16,['#ffffff','#ffe56b','#ff89c7']);
+                    makeFirework('38%','32%',9.34,['#9d8cff','#69d2ff','#ffffff']);
+                    makeFirework('72%','31%',9.52,['#ffd75a','#ff6b6b','#ffffff']);
 
                     container.classList.add('snow-remnawave-intro-active');
 
@@ -1010,7 +1017,7 @@ HTML
                     window.setTimeout(() => {
                         if (intro) intro.remove();
                         container.classList.remove('snow-remnawave-intro-active');
-                    }, 10000);
+                    }, 10800);
                 };
 
                 if (document.readyState === 'complete') {
