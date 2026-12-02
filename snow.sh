@@ -319,7 +319,7 @@ install_snow() {
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-art {
                 animation:
-                    dm-body-walk .5s ease-in-out 0s 7 alternate,
+                    dm-body-walk .7s cubic-bezier(.42,0,.58,1) 0s 5 both,
                     dm-tipsy-sway .9s ease-in-out 3.5s 1 alternate,
                     dm-drink-body 2.3s ease-in-out 4.15s both,
                     dm-cheer .75s ease-out 7.55s both;
@@ -361,22 +361,22 @@ install_snow() {
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-leg-left {
-                animation:dm-step-left .5s ease-in-out 0s 7 alternate;
+                animation:dm-step-left .7s cubic-bezier(.45,.05,.55,.95) 0s 5 both;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-leg-right {
-                animation:dm-step-right .5s ease-in-out 0s 7 alternate;
+                animation:dm-step-right .7s cubic-bezier(.45,.05,.55,.95) 0s 5 both;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-arm-left {
                 animation:
-                    dm-arm-left-walk .5s ease-in-out 0s 7 alternate,
+                    dm-arm-left-walk .7s ease-in-out 0s 5 both,
                     dm-launch-arm .85s ease-out 7.05s both;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-arm-right {
                 animation:
-                    dm-arm-right-walk .5s ease-in-out 0s 7 alternate,
+                    dm-arm-right-walk .7s ease-in-out 0s 5 both,
                     dm-drink-arm 2.3s ease-in-out 4.15s both;
             }
 
@@ -386,7 +386,7 @@ install_snow() {
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-head {
                 animation:
-                    dm-head-walk .5s ease-in-out 0s 7 alternate,
+                    dm-head-walk .7s ease-in-out 0s 5 both,
                     dm-head-drink 2.3s ease-in-out 4.15s both;
             }
 
@@ -498,33 +498,61 @@ install_snow() {
             }
 
             @keyframes dm-body-walk {
-                from { transform:translateY(2px) rotate(-3deg); }
-                to { transform:translateY(-11px) rotate(3deg); }
+                0%   { transform:translate(-2px,1px) rotate(-1.4deg); }
+                12%  { transform:translate(-4px,-1px) rotate(-2.2deg); }
+                25%  { transform:translate(-2px,-5px) rotate(-1.2deg); }
+                38%  { transform:translate(1px,-2px) rotate(.3deg); }
+                50%  { transform:translate(3px,1px) rotate(1.5deg); }
+                62%  { transform:translate(4px,-1px) rotate(2.2deg); }
+                75%  { transform:translate(2px,-5px) rotate(1.1deg); }
+                88%  { transform:translate(-1px,-2px) rotate(-.3deg); }
+                100% { transform:translate(-2px,1px) rotate(-1.4deg); }
             }
 
             @keyframes dm-step-left {
-                from { transform:translate(-9px,0) rotate(26deg); }
-                to { transform:translate(10px,-7px) rotate(-24deg); }
+                0%   { transform:translate(0,0) rotate(-8deg); }
+                14%  { transform:translate(0,0) rotate(-6deg); }
+                28%  { transform:translate(1px,-2px) rotate(2deg); }
+                40%  { transform:translate(2px,-5px) rotate(10deg); }
+                50%  { transform:translate(1px,-2px) rotate(6deg); }
+                64%  { transform:translate(0,0) rotate(0deg); }
+                78%  { transform:translate(-1px,0) rotate(-7deg); }
+                100% { transform:translate(0,0) rotate(-8deg); }
             }
 
             @keyframes dm-step-right {
-                from { transform:translate(10px,-7px) rotate(-24deg); }
-                to { transform:translate(-9px,0) rotate(26deg); }
+                0%   { transform:translate(1px,-2px) rotate(7deg); }
+                14%  { transform:translate(0,0) rotate(1deg); }
+                28%  { transform:translate(-1px,0) rotate(-7deg); }
+                50%  { transform:translate(0,0) rotate(-8deg); }
+                64%  { transform:translate(0,0) rotate(-5deg); }
+                78%  { transform:translate(1px,-2px) rotate(3deg); }
+                90%  { transform:translate(2px,-5px) rotate(10deg); }
+                100% { transform:translate(1px,-2px) rotate(7deg); }
             }
 
             @keyframes dm-arm-left-walk {
-                from { transform:rotate(-12deg); }
-                to { transform:rotate(10deg); }
+                0%   { transform:rotate(-7deg); }
+                25%  { transform:rotate(1deg); }
+                50%  { transform:rotate(8deg); }
+                75%  { transform:rotate(0deg); }
+                100% { transform:rotate(-7deg); }
             }
 
             @keyframes dm-arm-right-walk {
-                from { transform:rotate(10deg); }
-                to { transform:rotate(-12deg); }
+                0%   { transform:rotate(7deg); }
+                25%  { transform:rotate(0deg); }
+                50%  { transform:rotate(-8deg); }
+                75%  { transform:rotate(0deg); }
+                100% { transform:rotate(7deg); }
             }
 
             @keyframes dm-head-walk {
-                from { transform:rotate(-3deg) translateY(1px); }
-                to { transform:rotate(3deg) translateY(-1px); }
+                0%   { transform:translate(1px,0) rotate(1.2deg); }
+                25%  { transform:translate(0,-1px) rotate(.2deg); }
+                50%  { transform:translate(-1px,0) rotate(-1.3deg); }
+                75%  { transform:translate(0,-1px) rotate(-.2deg); }
+                100% { transform:translate(1px,0) rotate(1.2deg); }
             }
 
             @keyframes dm-tipsy-sway {
