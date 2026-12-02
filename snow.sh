@@ -1336,28 +1336,28 @@ HTML
                                      C166 92 141 92 118 101 Z"
                                   fill="url(#dm-profile-fur)"/>
 
-                            <!-- Restored fuller three-quarter face with only small feature corrections. -->
-                            <path d="M129 96
-                                     C138 87 151 84 164 87
-                                     C177 90 185 99 187 110
-                                     C193 113 196 117 196 122
-                                     C196 128 191 132 184 133
-                                     C180 145 172 153 161 157
-                                     C149 161 137 158 130 150
-                                     C123 142 122 108 129 96 Z"
+                            <!-- Front-biased exit face based on the approved front scene; no profile nose. -->
+                            <path d="M128 96
+                                     Q136 87 156 87
+                                     Q176 87 184 96
+                                     L188 114
+                                     Q190 140 175 153
+                                     Q166 161 156 162
+                                     Q146 161 136 153
+                                     Q123 141 125 114 Z"
                                   fill="#f0c19e"/>
-                            <circle cx="146" cy="117" r="5.8" fill="#e9837e" opacity=".32"/>
-                            <circle cx="170" cy="118" r="6.2" fill="#e9837e" opacity=".38"/>
-                            <path d="M140 107 Q146 104 152 107"
+                            <circle cx="139" cy="118" r="6.2" fill="#e9837e" opacity=".34"/>
+                            <circle cx="173" cy="118" r="6.5" fill="#e9837e" opacity=".38"/>
+                            <ellipse cx="156" cy="120" rx="5.8" ry="7.2" fill="#d9786f"/>
+                            <path d="M140 108 Q146 104 152 108"
                                   fill="none" stroke="#5b443b" stroke-width="2.8" stroke-linecap="round"/>
-                            <path d="M160 108 Q166 105 172 108"
+                            <path d="M161 108 Q167 104 173 108"
                                   fill="none" stroke="#5b443b" stroke-width="2.8" stroke-linecap="round"/>
-                            <path d="M140 114 Q146 117 152 114"
+                            <path d="M140 115 Q146 118 152 115"
                                   fill="none" stroke="#2d2826" stroke-width="2.8" stroke-linecap="round"/>
-                            <path d="M160 115 Q166 118 172 115"
+                            <path d="M161 115 Q167 118 173 115"
                                   fill="none" stroke="#2d2826" stroke-width="2.8" stroke-linecap="round"/>
-                            <ellipse cx="176" cy="120" rx="6.6" ry="6.2" fill="#d9786f"/>
-                            <path d="M158 132 Q165 135 172 132"
+                            <path d="M149 133 Q156 138 164 133"
                                   fill="none" stroke="#9e4e48" stroke-width="2.5" stroke-linecap="round"/>
 
                             <!-- Beard/neck overlap sits deeper into the shoulders to connect head and body. -->
