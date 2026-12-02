@@ -822,6 +822,9 @@ HTML
                         </g>
 
                         <g class="dm-head">
+                            <!-- Hat crown is behind the head so it never paints over the scalp. -->
+                            <path d="M86 89 Q92 34 132 29 Q171 31 189 73 Q164 63 137 65 Q109 67 86 89 Z" fill="url(#dm-coat)"/>
+
                             <ellipse cx="130" cy="113" rx="47" ry="48" fill="#f0c19e"/>
                             <circle cx="102" cy="119" r="9" fill="#e9837e" opacity=".58"/>
                             <circle cx="158" cy="119" r="9" fill="#e9837e" opacity=".58"/>
@@ -835,9 +838,9 @@ HTML
                             <path d="M86 133 Q92 190 130 196 Q171 187 176 132 Q158 147 130 147 Q102 147 86 133 Z" fill="url(#dm-fur)"/>
                             <path d="M102 135 Q108 119 130 133 Q152 118 159 136 Q145 136 130 145 Q115 136 102 135 Z" fill="#fff"/>
 
-                            <path d="M88 91 Q91 45 131 38 Q168 40 185 78 Q163 69 137 70 Q112 72 88 91 Z" fill="url(#dm-coat)"/>
-                            <path d="M88 85 Q129 68 180 82 L176 96 Q130 83 92 99 Z" fill="url(#dm-fur)"/>
-                            <circle cx="184" cy="66" r="15" fill="url(#dm-fur)"/>
+                            <!-- Fur brim stays above the forehead and hides the crown/head seam. -->
+                            <path d="M86 83 Q130 63 183 79 L178 98 Q130 83 90 101 Z" fill="url(#dm-fur)"/>
+                            <circle cx="188" cy="62" r="15" fill="url(#dm-fur)"/>
                         </g>
 
                         <g class="dm-arm-right">
