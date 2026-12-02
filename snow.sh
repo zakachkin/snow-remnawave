@@ -1321,70 +1321,66 @@ HTML
                         </g>
 
                         <g class="dm-profile-head">
-                            <!-- Full profile hat: one solid red cap with no notch between crown and tail. -->
-                            <path d="M193 82
-                                     C191 61 182 46 167 41
-                                     C151 36 137 41 126 52
-                                     C113 65 100 74 79 82
-                                     L116 82
-                                     C140 75 166 75 193 82 Z"
+                            <!-- Hat seated lower on the skull; fur band overlaps the forehead. -->
+                            <path d="M193 88
+                                     C191 66 181 50 166 45
+                                     C151 40 138 44 127 54
+                                     C115 65 101 76 80 88
+                                     L119 88
+                                     C142 81 168 81 193 88 Z"
                                   fill="url(#dm-profile-coat)"/>
-                            <circle cx="79" cy="82" r="14" fill="url(#dm-profile-fur)"/>
-                            <path d="M116 80
-                                     C140 73 166 73 193 81
-                                     L190 99
-                                     C166 92 141 92 118 101 Z"
+                            <circle cx="79" cy="88" r="14" fill="url(#dm-profile-fur)"/>
+                            <path d="M118 86
+                                     C141 79 166 79 193 87
+                                     L190 104
+                                     C166 97 142 97 120 104 Z"
                                   fill="url(#dm-profile-fur)"/>
 
-                            <!-- True right-facing profile: one eye, profile nose, side mouth and forward beard. -->
-                            <path d="M132 96
-                                     C141 88 153 85 165 88
-                                     C176 91 183 99 185 109
-                                     C188 111 191 114 193 118
-                                     C195 122 194 126 191 129
-                                     C189 131 186 132 183 132
-                                     C181 143 175 151 166 156
-                                     C156 161 145 159 137 152
-                                     C130 146 127 136 127 124
-                                     C127 112 128 102 132 96 Z"
+                            <!-- True right-facing profile with one visible eye. -->
+                            <path d="M132 100
+                                     C141 92 153 89 165 92
+                                     C176 95 183 103 185 113
+                                     C188 115 191 118 193 122
+                                     C195 126 194 130 191 133
+                                     C189 135 186 136 183 136
+                                     C181 146 175 154 166 159
+                                     C156 164 145 162 137 155
+                                     C130 149 127 139 127 127
+                                     C127 115 128 106 132 100 Z"
                                   fill="#f0c19e"/>
 
-                            <!-- Only the near eye is visible in profile. -->
-                            <circle cx="170" cy="118" r="6.2" fill="#e9837e" opacity=".34"/>
-                            <path d="M162 108 Q168 104 174 108"
+                            <circle cx="170" cy="121" r="6.2" fill="#e9837e" opacity=".34"/>
+                            <path d="M162 111 Q168 107 174 111"
                                   fill="none" stroke="#5b443b" stroke-width="2.8" stroke-linecap="round"/>
-                            <path d="M162 115 Q168 118 174 115"
+                            <path d="M162 118 Q168 121 174 118"
                                   fill="none" stroke="#2d2826" stroke-width="2.8" stroke-linecap="round"/>
 
-                            <!-- Nose projects to the right instead of sitting in the middle of the face. -->
-                            <path d="M181 112
-                                     C188 113 193 116 195 121
-                                     C196 126 192 130 185 131
-                                     C181 131 178 129 177 126
-                                     C177 122 179 116 181 112 Z"
+                            <path d="M181 115
+                                     C188 116 193 119 195 124
+                                     C196 129 192 133 185 134
+                                     C181 134 178 132 177 129
+                                     C177 125 179 119 181 115 Z"
                                   fill="#d9786f"/>
-                            <circle cx="168" cy="125" r="6" fill="#e9837e" opacity=".28"/>
+                            <circle cx="168" cy="128" r="6" fill="#e9837e" opacity=".24"/>
 
-                            <!-- Small side-view mouth below the nose. -->
-                            <path d="M178 135 Q184 138 189 135"
-                                  fill="none" stroke="#9e4e48" stroke-width="2.5" stroke-linecap="round"/>
-
-                            <!-- Profile beard: mass starts under the jaw and projects forward, not symmetrically. -->
-                            <path d="M142 139
-                                     C151 135 160 137 168 141
-                                     C176 139 183 142 188 148
-                                     C188 158 184 169 178 178
-                                     C172 187 164 193 155 195
-                                     C146 197 137 194 131 187
-                                     C125 180 122 171 123 162
-                                     C124 153 128 146 134 142
-                                     C136 141 139 140 142 139 Z"
-                                  fill="url(#dm-profile-fur)"/>
-                            <path d="M165 142
-                                     Q177 139 188 147
-                                     Q183 154 174 154
-                                     Q169 152 165 149 Z"
+                            <!-- White moustache replaces the brown floating mouth line and joins the beard. -->
+                            <path d="M169 134
+                                     C176 130 184 131 190 136
+                                     C186 142 181 144 175 143
+                                     C171 142 168 139 169 134 Z"
                                   fill="#fff"/>
+
+                            <!-- Beard grows from the jawline instead of hanging as a separate oval. -->
+                            <path d="M148 143
+                                     C156 141 164 144 171 149
+                                     C178 148 185 151 188 157
+                                     C187 169 183 180 176 188
+                                     C169 196 160 201 151 201
+                                     C141 201 133 197 128 190
+                                     C123 183 121 175 123 166
+                                     C125 157 130 151 136 147
+                                     C140 145 144 144 148 143 Z"
+                                  fill="url(#dm-profile-fur)"/>
                         </g>
                     </svg>
                 </div>
