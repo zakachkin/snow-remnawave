@@ -356,8 +356,8 @@ install_snow() {
             #snow-remnawave .dm-profile-head { transform-origin:158px 158px; }
             #snow-remnawave .dm-profile-leg-front { transform-origin:150px 261px; }
             #snow-remnawave .dm-profile-leg-back { transform-origin:129px 262px; }
-            #snow-remnawave .dm-profile-arm-front { transform-origin:166px 154px; }
-            #snow-remnawave .dm-profile-arm-back { transform-origin:116px 154px; }
+            #snow-remnawave .dm-profile-arm-front { transform-origin:168px 152px; }
+            #snow-remnawave .dm-profile-arm-back { transform-origin:113px 153px; }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-profile-head {
                 animation:dm-profile-head-walk .90s linear 0s 5;
@@ -649,13 +649,13 @@ install_snow() {
             }
 
             @keyframes dm-profile-arm-front-walk {
-                0%,100% { transform:rotate(-3.5deg); }
-                50%     { transform:rotate(3.5deg); }
+                0%,100% { transform:rotate(-3deg); }
+                50%     { transform:rotate(3deg); }
             }
 
             @keyframes dm-profile-arm-back-walk {
-                0%,100% { transform:rotate(3.5deg); }
-                50%     { transform:rotate(-3.5deg); }
+                0%,100% { transform:rotate(3deg); }
+                50%     { transform:rotate(-3deg); }
             }
 
             @keyframes dm-profile-turn-out {
@@ -1242,17 +1242,6 @@ HTML
                             <path d="M148 318 Q162 312 172 320 L184 329 Q188 336 177 340 H145 Q136 336 143 328 Z" fill="#24252a"/>
                         </g>
 
-                        <!-- Rear arm: two readable sleeve segments with a visible elbow. -->
-                        <g class="dm-profile-arm-back" opacity=".68">
-                            <path d="M116 154 Q104 158 98 171 Q94 180 97 188"
-                                  fill="none" stroke="#9d1621" stroke-width="24" stroke-linecap="round"/>
-                            <path d="M97 188 Q96 200 102 211"
-                                  fill="none" stroke="#9d1621" stroke-width="20" stroke-linecap="round"/>
-                            <circle cx="98" cy="188" r="10" fill="#9d1621"/>
-                            <ellipse cx="102" cy="215" rx="10" ry="8" fill="url(#dm-profile-fur)"/>
-                            <ellipse cx="102" cy="226" rx="6.5" ry="5.5" fill="#f0c19e"/>
-                        </g>
-
                         <!-- Existing torso silhouette kept intact. -->
                         <path d="M116 139
                                  C126 133 139 132 150 135
@@ -1273,30 +1262,83 @@ HTML
                         <path d="M173 160 C175 188 175 225 175 258"
                               fill="none" stroke="url(#dm-profile-fur)" stroke-width="8" stroke-linecap="round"/>
 
-                        <!-- Near arm: shoulder, upper sleeve, elbow and forearm remain visible at phone scale. -->
+                        <!-- Far arm: shoulder -> elbow -> forearm -> cuff -> hand. -->
+                        <g class="dm-profile-arm-back" opacity=".68">
+                            <path d="M113 153
+                                     Q99 158 91 174
+                                     Q86 183 89 190
+                                     Q92 197 99 196
+                                     Q105 195 107 188
+                                     Q108 179 116 170
+                                     Q122 161 113 153 Z"
+                                  fill="#9f1822"
+                                  stroke="#6e0d14"
+                                  stroke-width="2"/>
+                            <path d="M96 187
+                                     Q104 186 108 192
+                                     L107 211
+                                     Q106 218 100 220
+                                     Q94 220 92 214
+                                     L93 196
+                                     Q93 190 96 187 Z"
+                                  fill="#9f1822"
+                                  stroke="#6e0d14"
+                                  stroke-width="2"/>
+                            <ellipse cx="100" cy="216" rx="10" ry="8" fill="url(#dm-profile-fur)"/>
+                            <ellipse cx="100" cy="227" rx="6.3" ry="5.3" fill="#f0c19e"/>
+                        </g>
+
+                        <!-- Near arm: shoulder -> elbow -> forearm -> cuff -> hand. -->
                         <g class="dm-profile-arm-front">
-                            <path d="M166 154 Q180 156 187 169 Q192 178 190 187"
-                                  fill="none" stroke="#cf2632" stroke-width="25" stroke-linecap="round"/>
-                            <path d="M190 187 Q191 200 184 213"
-                                  fill="none" stroke="#cf2632" stroke-width="21" stroke-linecap="round"/>
-                            <circle cx="189" cy="187" r="11" fill="#cf2632"/>
-                            <path d="M171 158 Q181 161 187 171"
-                                  fill="none" stroke="#eb5961" stroke-width="2.5" opacity=".6" stroke-linecap="round"/>
-                            <ellipse cx="184" cy="217" rx="11" ry="8.5" fill="url(#dm-profile-fur)"/>
-                            <ellipse cx="184" cy="228" rx="6.5" ry="5.5" fill="#f0c19e"/>
+                            <path d="M168 152
+                                     Q184 154 193 169
+                                     Q198 178 195 187
+                                     Q192 195 185 195
+                                     Q179 194 177 187
+                                     Q176 179 171 171
+                                     Q166 162 168 152 Z"
+                                  fill="#cb2230"
+                                  stroke="#7c0e17"
+                                  stroke-width="2"/>
+                            <path d="M188 186
+                                     Q196 185 200 191
+                                     L198 211
+                                     Q197 219 190 222
+                                     Q184 223 181 217
+                                     L182 197
+                                     Q182 190 188 186 Z"
+                                  fill="#cb2230"
+                                  stroke="#7c0e17"
+                                  stroke-width="2"/>
+                            <path d="M178 162 Q188 167 192 178"
+                                  fill="none"
+                                  stroke="#ed5b64"
+                                  stroke-width="2.5"
+                                  opacity=".55"
+                                  stroke-linecap="round"/>
+                            <ellipse cx="191" cy="217" rx="10.5" ry="8.5" fill="url(#dm-profile-fur)"/>
+                            <ellipse cx="191" cy="228" rx="6.5" ry="5.5" fill="#f0c19e"/>
                         </g>
 
                         <g class="dm-profile-head">
-                            <!-- Closed side-view cap. Tail and pom-pom are one connected rear silhouette. -->
-                            <path d="M121 82
-                                     C120 62 111 48 98 42
-                                     C91 38 84 39 79 44
-                                     C90 48 99 56 105 67
-                                     C110 74 115 79 121 82 Z"
+                            <!-- Closed cap: red crown covers the whole fur band; tail and pom-pom stay behind. -->
+                            <path d="M120 82
+                                     L191 82
+                                     C187 66 179 54 168 47
+                                     C157 40 145 40 136 46
+                                     C127 52 122 65 120 82 Z"
                                   fill="url(#dm-profile-coat)"
                                   stroke="#8f0d19"
                                   stroke-width="2"/>
-                            <circle cx="78" cy="44" r="14" fill="url(#dm-profile-fur)"/>
+                            <path d="M137 47
+                                     C124 36 109 36 99 44
+                                     C91 50 88 59 91 66
+                                     C94 73 103 74 108 68
+                                     C113 61 121 53 137 47 Z"
+                                  fill="url(#dm-profile-coat)"
+                                  stroke="#8f0d19"
+                                  stroke-width="2"/>
+                            <circle cx="91" cy="68" r="14" fill="url(#dm-profile-fur)"/>
                             <path d="M118 79
                                      C141 72 166 72 192 80
                                      L189 98
