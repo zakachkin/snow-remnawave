@@ -823,16 +823,18 @@ HTML
 
                         <g class="dm-head">
                             <!-- Proper tilted Ded Moroz hat. The face starts below the brim, so no scalp can show above it. -->
-                            <path d="M87 85
-                                     Q95 43 128 31
-                                     Q154 21 179 40
-                                     Q190 49 194 61
-                                     Q174 55 158 61
-                                     Q143 67 136 79
+                            <path d="M78 87
+                                     Q88 34 129 24
+                                     Q161 16 189 38
+                                     Q203 49 208 64
+                                     Q186 57 165 62
+                                     Q147 67 136 80
+                                     Q122 69 102 69
+                                     Q88 70 78 87
                                      Z"
                                   fill="url(#dm-coat)"/>
-                            <path d="M177 40 Q190 42 198 55" fill="none" stroke="#9f1822" stroke-width="5" stroke-linecap="round"/>
-                            <circle cx="199" cy="58" r="16" fill="url(#dm-fur)"/>
+                            <path d="M188 38 Q201 41 210 55" fill="none" stroke="#9f1822" stroke-width="5" stroke-linecap="round"/>
+                            <circle cx="210" cy="59" r="16" fill="url(#dm-fur)"/>
 
                             <!-- Face has no upper scalp dome; it begins underneath the fur band. -->
                             <path d="M91 91
