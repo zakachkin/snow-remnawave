@@ -1321,25 +1321,25 @@ HTML
                         </g>
 
                         <g class="dm-profile-head">
-                            <!-- 3/4 head aligned with the side-facing torso; single-piece cap with visible rear tail. -->
-                            <path d="M118 84
-                                     C120 62 132 47 151 41
-                                     C140 34 125 34 112 40
-                                     C101 45 93 54 88 64
-                                     C84 70 84 76 89 80
-                                     C94 84 100 82 105 77
-                                     C111 70 114 61 120 56
-                                     C128 59 136 66 142 75
-                                     C158 76 175 80 191 84
-                                     L118 84 Z"
+                            <!-- Full profile hat: rear tail overlaps a complete crown that covers the whole fur band. -->
+                            <path d="M126 56
+                                     C114 44 99 44 89 54
+                                     C81 62 79 72 84 80
+                                     C89 87 98 86 105 80
+                                     C112 73 116 63 126 58 Z"
+                                  fill="url(#dm-profile-coat)"/>
+                            <circle cx="84" cy="80" r="14" fill="url(#dm-profile-fur)"/>
+                            <path d="M116 82
+                                     C119 58 136 42 158 41
+                                     C178 40 190 56 193 82
+                                     C170 77 142 76 116 82 Z"
                                   fill="url(#dm-profile-coat)"
                                   stroke="#8f0d19"
                                   stroke-width="2"/>
-                            <circle cx="87" cy="79" r="14" fill="url(#dm-profile-fur)"/>
-                            <path d="M117 80
-                                     C140 73 165 73 191 81
-                                     L188 99
-                                     C165 92 141 92 119 101 Z"
+                            <path d="M116 80
+                                     C140 73 166 73 193 81
+                                     L190 99
+                                     C166 92 141 92 118 101 Z"
                                   fill="url(#dm-profile-fur)"/>
 
                             <!-- Face is slightly three-quarter, matching the shoulders instead of strict profile. -->
