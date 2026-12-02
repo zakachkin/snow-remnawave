@@ -1321,20 +1321,21 @@ HTML
                         </g>
 
                         <g class="dm-profile-head">
-                            <!-- 3/4 head aligned with the side-facing torso; one-piece closed cap. -->
-                            <path d="M119 84
-                                     C121 64 132 49 149 42
-                                     C138 36 124 36 112 42
-                                     C101 48 94 57 90 67
-                                     C94 70 98 73 103 74
-                                     C109 68 117 65 126 66
-                                     C135 67 143 72 149 78
-                                     C162 78 176 80 190 84
-                                     L119 84 Z"
+                            <!-- 3/4 head aligned with the side-facing torso; single-piece cap with visible rear tail. -->
+                            <path d="M118 84
+                                     C120 62 132 47 151 41
+                                     C140 34 125 34 112 40
+                                     C101 45 93 54 88 64
+                                     C84 70 84 76 89 80
+                                     C94 84 100 82 105 77
+                                     C111 70 114 61 120 56
+                                     C128 59 136 66 142 75
+                                     C158 76 175 80 191 84
+                                     L118 84 Z"
                                   fill="url(#dm-profile-coat)"
                                   stroke="#8f0d19"
                                   stroke-width="2"/>
-                            <circle cx="90" cy="69" r="14" fill="url(#dm-profile-fur)"/>
+                            <circle cx="87" cy="79" r="14" fill="url(#dm-profile-fur)"/>
                             <path d="M117 80
                                      C140 73 165 73 191 81
                                      L188 99
