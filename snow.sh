@@ -1321,21 +1321,20 @@ HTML
                         </g>
 
                         <g class="dm-profile-head">
-                            <!-- Full profile hat: rear tail overlaps a complete crown that covers the whole fur band. -->
-                            <path d="M126 56
-                                     C114 44 99 44 89 54
-                                     C81 62 79 72 84 80
-                                     C89 87 98 86 105 80
-                                     C112 73 116 63 126 58 Z"
+                            <!-- Full profile hat: rear tail overlaps under a complete crown, with no visible seam. -->
+                            <path d="M142 49
+                                     C126 36 108 38 96 48
+                                     C87 55 82 66 84 77
+                                     C85 83 92 86 98 82
+                                     C106 76 109 66 117 59
+                                     C124 53 132 49 142 49 Z"
                                   fill="url(#dm-profile-coat)"/>
-                            <circle cx="84" cy="80" r="14" fill="url(#dm-profile-fur)"/>
+                            <circle cx="84" cy="79" r="14" fill="url(#dm-profile-fur)"/>
                             <path d="M116 82
                                      C119 58 136 42 158 41
                                      C178 40 190 56 193 82
                                      C170 77 142 76 116 82 Z"
-                                  fill="url(#dm-profile-coat)"
-                                  stroke="#8f0d19"
-                                  stroke-width="2"/>
+                                  fill="url(#dm-profile-coat)"/>
                             <path d="M116 80
                                      C140 73 166 73 193 81
                                      L190 99
