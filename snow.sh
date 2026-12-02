@@ -822,7 +822,38 @@ HTML
                         </g>
 
                         <g class="dm-head">
-                            <ellipse cx="130" cy="113" rx="47" ry="48" fill="#f0c19e"/>
+                            <!-- Proper tilted Ded Moroz hat. The face starts below the brim, so no scalp can show above it. -->
+                            <path d="M87 85
+                                     Q95 43 128 31
+                                     Q154 21 179 40
+                                     Q190 49 194 61
+                                     Q174 55 158 61
+                                     Q143 67 136 79
+                                     Z"
+                                  fill="url(#dm-coat)"/>
+                            <path d="M177 40 Q190 42 198 55" fill="none" stroke="#9f1822" stroke-width="5" stroke-linecap="round"/>
+                            <circle cx="199" cy="58" r="16" fill="url(#dm-fur)"/>
+
+                            <!-- Face has no upper scalp dome; it begins underneath the fur band. -->
+                            <path d="M91 91
+                                     Q98 80 130 80
+                                     Q162 80 169 91
+                                     L174 113
+                                     Q176 145 158 158
+                                     Q145 168 130 169
+                                     Q115 168 101 158
+                                     Q84 145 86 113
+                                     Z"
+                                  fill="#f0c19e"/>
+
+                            <!-- Thick fur band sits over both hat and face and fully hides their seam. -->
+                            <path d="M82 78
+                                     Q130 67 181 77
+                                     Q185 84 180 98
+                                     Q132 88 87 101
+                                     Q81 91 82 78 Z"
+                                  fill="url(#dm-fur)"/>
+
                             <circle cx="102" cy="119" r="9" fill="#e9837e" opacity=".58"/>
                             <circle cx="158" cy="119" r="9" fill="#e9837e" opacity=".58"/>
                             <ellipse cx="130" cy="119" rx="7" ry="9" fill="#d9786f"/>
@@ -834,12 +865,6 @@ HTML
 
                             <path d="M86 133 Q92 190 130 196 Q171 187 176 132 Q158 147 130 147 Q102 147 86 133 Z" fill="url(#dm-fur)"/>
                             <path d="M102 135 Q108 119 130 133 Q152 118 159 136 Q145 136 130 145 Q115 136 102 135 Z" fill="#fff"/>
-
-                            <!-- The crown covers the top of the scalp; its lower edge is hidden by the fur brim. -->
-                            <path d="M87 82 Q94 35 132 29 Q169 31 189 70 Q164 61 138 64 Q111 67 87 82 Z" fill="url(#dm-coat)"/>
-                            <!-- Wide fur brim fully covers the scalp/crown seam. -->
-                            <path d="M83 77 Q132 67 185 76 L180 98 Q132 88 87 100 Z" fill="url(#dm-fur)"/>
-                            <circle cx="190" cy="58" r="15" fill="url(#dm-fur)"/>
                         </g>
 
                         <g class="dm-arm-right">
