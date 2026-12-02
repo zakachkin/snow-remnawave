@@ -305,31 +305,20 @@ install_snow() {
                 transform-origin:50% 92%;
             }
 
-            #snow-remnawave .dm-santa-profile {
+            /* Use only the approved front-facing Santa for the whole intro. */
+            #snow-remnawave .dm-santa-profile,
+            #snow-remnawave .dm-santa-turn {
+                display:none;
+            }
+
+            #snow-remnawave .dm-santa-front {
+                left:-270px;
                 opacity:1;
             }
 
-            #snow-remnawave .dm-santa-turn,
-            #snow-remnawave .dm-santa-front {
-                left:calc(50% - 130px);
-                opacity:0;
-            }
-
-            /* Human-paced walk. Stop first, then show a readable 3/4 turn, then the approved front pose. */
-            #snow-remnawave .snow-remnawave-intro.is-playing .dm-santa-profile {
-                animation:
-                    dm-walk-in 4.50s linear forwards,
-                    dm-profile-turn-out .20s ease-in 4.64s forwards;
-            }
-
-            #snow-remnawave .snow-remnawave-intro.is-playing .dm-santa-turn {
-                animation:
-                    dm-turn-pose-in .18s ease-out 4.66s forwards,
-                    dm-turn-pose-out .20s ease-in 5.04s forwards;
-            }
-
+            /* The same Santa walks in from the left; there is no profile swap and no turn. */
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-santa-front {
-                animation:dm-front-turn-in .20s ease-out 5.06s forwards;
+                animation:dm-walk-in 4.50s linear forwards;
             }
 
             #snow-remnawave .dm-art {
@@ -443,6 +432,7 @@ install_snow() {
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-art-front {
                 animation:
+                    dm-front-walk-body .90s ease-in-out 0s 5,
                     dm-front-settle .28s ease-out 5.47s forwards,
                     dm-front-action-body 3.05s ease-in-out 5.75s forwards;
             }
@@ -496,6 +486,14 @@ install_snow() {
             #snow-remnawave .dm-leg-left,
             #snow-remnawave .dm-leg-right {
                 transform-origin:50% 0%;
+            }
+
+            #snow-remnawave .snow-remnawave-intro.is-playing .dm-leg-left {
+                animation:dm-front-walk-leg-left .90s ease-in-out 0s 5;
+            }
+
+            #snow-remnawave .snow-remnawave-intro.is-playing .dm-leg-right {
+                animation:dm-front-walk-leg-right .90s ease-in-out 0s 5;
             }
 
             #snow-remnawave .dm-arm-left {
@@ -615,6 +613,23 @@ install_snow() {
             @keyframes dm-walk-in {
                 0%   { left:-270px; }
                 100% { left:calc(50% - 130px); }
+            }
+
+            @keyframes dm-front-walk-body {
+                0%,100% { transform:translateY(0); }
+                25%     { transform:translateY(2px); }
+                50%     { transform:translateY(0); }
+                75%     { transform:translateY(-2px); }
+            }
+
+            @keyframes dm-front-walk-leg-left {
+                0%,100% { transform:translateX(5px) rotate(5deg); }
+                50%     { transform:translateX(-5px) rotate(-5deg); }
+            }
+
+            @keyframes dm-front-walk-leg-right {
+                0%,100% { transform:translateX(-5px) rotate(-5deg); }
+                50%     { transform:translateX(5px) rotate(5deg); }
             }
 
             @keyframes dm-profile-walk-body {
