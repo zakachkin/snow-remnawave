@@ -1321,18 +1321,15 @@ HTML
                         </g>
 
                         <g class="dm-profile-head">
-                            <!-- Full profile hat: one continuous red silhouette from forehead to pom-pom. -->
+                            <!-- Full profile hat: one solid red cap with no notch between crown and tail. -->
                             <path d="M193 82
-                                     C190 60 177 43 159 41
-                                     C145 39 132 45 122 55
-                                     C112 64 105 74 97 82
-                                     C91 88 84 89 79 84
-                                     C74 79 76 72 82 67
-                                     C89 61 98 58 108 59
-                                     C119 60 128 67 136 77
-                                     C155 76 176 78 193 82 Z"
+                                     C191 61 182 46 167 41
+                                     C151 36 137 41 126 52
+                                     C113 65 100 74 79 82
+                                     L116 82
+                                     C140 75 166 75 193 82 Z"
                                   fill="url(#dm-profile-coat)"/>
-                            <circle cx="78" cy="84" r="14" fill="url(#dm-profile-fur)"/>
+                            <circle cx="79" cy="82" r="14" fill="url(#dm-profile-fur)"/>
                             <path d="M116 80
                                      C140 73 166 73 193 81
                                      L190 99
