@@ -395,7 +395,7 @@ install_snow() {
             }
 
             #snow-remnawave .dm-glass {
-                opacity:1;
+                opacity:0;
                 transform-origin:50% 88%;
             }
 
@@ -759,11 +759,12 @@ install_snow() {
             }
 
             @keyframes dm-front-glass-tip {
-                0%,58% { transform:rotate(0deg); }
-                70%    { transform:rotate(-9deg); }
-                82%    { transform:rotate(-20deg); }
-                90%    { transform:rotate(-10deg); }
-                100%   { transform:rotate(0deg); }
+                0%,8%  { opacity:0; transform:rotate(0deg); }
+                15%,58%{ opacity:1; transform:rotate(0deg); }
+                70%    { opacity:1; transform:rotate(-9deg); }
+                82%    { opacity:1; transform:rotate(-20deg); }
+                90%    { opacity:1; transform:rotate(-10deg); }
+                100%   { opacity:1; transform:rotate(0deg); }
             }
 
             @keyframes dm-front-glass-liquid {
