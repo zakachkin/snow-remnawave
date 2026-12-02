@@ -1305,21 +1305,19 @@ HTML
                         </g>
 
                         <g class="dm-profile-head">
-                            <!-- Classic side-view cap: one continuous red cone, one pom-pom, one fur band. -->
-                            <path d="M118 84
-                                     C121 62 136 46 154 44
-                                     C139 41 124 44 111 51
-                                     C98 58 88 68 82 80
-                                     C93 72 106 71 118 78
-                                     L126 83
-                                     C148 77 170 78 190 84
-                                     Z"
+                            <!-- Simple readable side cap: one solid red crown, one pom-pom, one straight fur band. -->
+                            <path d="M188 84
+                                     C185 64 174 49 158 45
+                                     C143 41 128 44 115 52
+                                     C103 60 95 69 88 78
+                                     C98 73 107 74 116 80
+                                     C136 86 162 88 188 84 Z"
                                   fill="url(#dm-profile-coat)"/>
-                            <circle cx="80" cy="82" r="13" fill="url(#dm-profile-fur)"/>
-                            <path d="M117 82
-                                     C140 77 165 78 190 84
-                                     L189 99
-                                     C165 94 141 94 119 100 Z"
+                            <circle cx="84" cy="80" r="13" fill="url(#dm-profile-fur)"/>
+                            <path d="M121 82
+                                     C140 77 163 77 189 83
+                                     L188 98
+                                     C165 94 143 94 121 100 Z"
                                   fill="url(#dm-profile-fur)"/>
 
                             <!-- One coherent right-facing face; nose is part of the silhouette, not a glued-on button. -->
@@ -1341,16 +1339,13 @@ HTML
                             <path d="M159 117 Q165 120 171 117"
                                   fill="none" stroke="#2d2826" stroke-width="2.8" stroke-linecap="round"/>
 
-                            <!-- Profile beard grows from the jaw and tucks under the nose instead of hanging as a separate drop. -->
-                            <path d="M174 132
-                                     C181 130 187 132 191 136
-                                     C188 142 184 145 179 146
-                                     C184 153 184 164 181 174
-                                     C178 186 170 195 161 198
-                                     C151 201 143 196 138 188
-                                     C132 179 131 168 134 158
-                                     C138 149 145 144 153 143
-                                     C161 142 168 138 174 132 Z"
+                            <!-- Compact profile beard: attached to the jaw, asymmetric, and clear at mobile size. -->
+                            <path d="M147 142
+                                     C156 140 166 141 176 145
+                                     C176 157 174 171 168 182
+                                     C162 191 155 195 149 192
+                                     C143 189 139 181 139 172
+                                     C139 162 142 152 147 142 Z"
                                   fill="url(#dm-profile-fur)"/>
                         </g>
                     </svg>
