@@ -1334,6 +1334,24 @@ HTML
                             <path d="M142 317 H180 Q190 331 174 340 H145 Q134 331 142 317 Z" fill="#24252a"/>
                         </g>
 
+                        <!-- Far arm is truly behind the coat. It still protrudes enough to remain visible. -->
+                        <g class="dm-profile-arm-back" opacity=".72">
+                            <path d="M112 160
+                                     C100 168 94 181 95 194
+                                     C96 206 102 214 110 217
+                                     C117 219 122 213 122 203
+                                     L126 173
+                                     C123 166 118 161 112 160 Z"
+                                  fill="#a91925"/>
+                            <path d="M99 208
+                                     C106 205 114 208 119 213
+                                     L118 223
+                                     C111 227 103 225 99 219 Z"
+                                  fill="url(#dm-profile-fur)"/>
+                            <ellipse cx="108" cy="226" rx="7" ry="6" fill="#f0c19e"/>
+                        </g>
+
+                        <!-- Coat covers the shoulder joint of the far arm. -->
                         <path d="M110 145 Q130 132 152 136 Q171 141 180 159
                                  Q184 171 184 194 L190 270
                                  Q163 286 138 284 Q117 283 102 271
@@ -1347,23 +1365,24 @@ HTML
                         <path d="M107 197 Q144 207 181 197"
                               fill="none" stroke="#741019" stroke-width="14" stroke-linecap="round"/>
 
-                        <!-- Far arm stays visible behind the near arm, instead of disappearing into the torso. -->
-                        <g class="dm-profile-arm-back" opacity=".72">
-                            <path d="M116 162
-                                     C104 169 99 181 100 194
-                                     C101 205 106 213 113 216
-                                     C120 218 125 212 125 202
-                                     L129 174
-                                     C126 167 122 163 116 162 Z"
-                                  fill="#a91925"/>
-                            <path d="M105 207
-                                     C112 204 120 207 124 212
-                                     L123 222
-                                     C116 226 109 224 105 218 Z"
+                        <!-- Near arm is in front of the coat, but behind the head/beard. -->
+                        <g class="dm-profile-arm-front">
+                            <path d="M169 165
+                                     C180 169 187 179 190 191
+                                     C193 202 191 212 185 216
+                                     C178 220 173 214 172 204
+                                     L165 176
+                                     C164 170 166 166 169 165 Z"
+                                  fill="url(#dm-profile-coat)"/>
+                            <path d="M177 207
+                                     C184 205 191 208 195 214
+                                     L194 224
+                                     C188 228 181 226 177 220 Z"
                                   fill="url(#dm-profile-fur)"/>
-                            <ellipse cx="114" cy="225" rx="7" ry="6" fill="#f0c19e"/>
+                            <ellipse cx="188" cy="228" rx="7" ry="6" fill="#f0c19e"/>
                         </g>
 
+                        <!-- Head and beard are the foreground, so no arm can cut through the beard. -->
                         <g class="dm-profile-head">
                             <path d="M118 87 Q129 50 158 35 Q182 24 204 43
                                      Q214 51 217 63 Q198 58 180 65
@@ -1389,28 +1408,17 @@ HTML
                                      Q205 126 200 129 Q194 132 186 130 Z"
                                   fill="#d9786f"/>
 
-                            <path d="M142 133 Q154 128 166 134 Q175 131 186 137
-                                     Q182 159 169 177 Q158 190 144 186
-                                     Q131 181 124 165 Q121 151 126 142
-                                     Q133 137 142 133 Z"
+                            <!-- Smoother beard contour; it naturally overlaps the upper arm. -->
+                            <path d="M142 132
+                                     C151 129 160 131 168 136
+                                     C176 132 184 135 188 140
+                                     C185 154 180 167 171 179
+                                     C163 190 153 197 143 193
+                                     C132 189 124 180 121 168
+                                     C118 157 121 147 128 140
+                                     C132 136 137 134 142 132 Z"
                                   fill="url(#dm-profile-fur)"/>
                             <path d="M169 134 Q180 132 188 138 Q183 145 174 144 Z" fill="#fff"/>
-                        </g>
-
-                        <g class="dm-profile-arm-front">
-                            <path d="M169 165
-                                     C180 169 187 179 190 191
-                                     C193 202 191 212 185 216
-                                     C178 220 173 214 172 204
-                                     L165 176
-                                     C164 170 166 166 169 165 Z"
-                                  fill="url(#dm-profile-coat)"/>
-                            <path d="M177 207
-                                     C184 205 191 208 195 214
-                                     L194 224
-                                     C188 228 181 226 177 220 Z"
-                                  fill="url(#dm-profile-fur)"/>
-                            <ellipse cx="188" cy="228" rx="7" ry="6" fill="#f0c19e"/>
                         </g>
                     </svg>
                 </div>
