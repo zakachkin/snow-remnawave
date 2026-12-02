@@ -1242,28 +1242,28 @@ HTML
                             <path d="M148 318 Q162 312 172 320 L184 329 Q188 336 177 340 H145 Q136 336 143 328 Z" fill="#24252a"/>
                         </g>
 
-                        <!-- Existing torso silhouette kept intact. -->
-                        <path d="M116 139
-                                 C126 133 139 132 150 135
-                                 C160 138 168 145 172 154
-                                 C178 166 179 188 180 209
+                        <!-- Side-facing torso aligned with the head: narrower back, chest projected forward. -->
+                        <path d="M120 140
+                                 C130 134 143 133 153 136
+                                 C165 140 173 149 177 160
+                                 C181 174 181 192 181 210
                                  L185 268
-                                 C171 277 155 281 138 280
-                                 C121 280 107 276 99 268
-                                 L104 209
-                                 C104 185 104 164 109 151
-                                 C111 146 113 142 116 139 Z"
+                                 C171 277 155 281 140 280
+                                 C125 280 113 276 106 268
+                                 L109 210
+                                 C109 185 110 165 114 152
+                                 C116 146 118 142 120 140 Z"
                               fill="url(#dm-profile-coat)"/>
-                        <path d="M100 258 C122 267 150 271 183 258 L188 281
-                                 C160 292 127 294 97 282 Z"
+                        <path d="M107 258 C126 267 152 271 183 258 L188 281
+                                 C162 292 132 294 104 282 Z"
                               fill="url(#dm-profile-fur)"/>
-                        <path d="M104 196 C126 201 150 202 178 196"
+                        <path d="M111 196 C130 201 153 203 179 196"
                               fill="none" stroke="#741019" stroke-width="13" stroke-linecap="round"/>
-                        <path d="M173 160 C175 188 175 225 175 258"
+                        <path d="M175 160 C177 188 177 225 176 258"
                               fill="none" stroke="url(#dm-profile-fur)" stroke-width="8" stroke-linecap="round"/>
 
                         <!-- Far arm: shoulder -> elbow -> forearm -> cuff -> hand. -->
-                        <g class="dm-profile-arm-back" opacity=".68">
+                        <g class="dm-profile-arm-back">
                             <path d="M113 153
                                      Q99 158 91 174
                                      Q86 183 89 190
