@@ -353,7 +353,7 @@ install_snow() {
                 transform-box:view-box;
             }
 
-            #snow-remnawave .dm-profile-head { transform-origin:158px 158px; }
+            #snow-remnawave .dm-profile-head { transform-origin:154px 158px; }
             #snow-remnawave .dm-profile-leg-front { transform-origin:150px 261px; }
             #snow-remnawave .dm-profile-leg-back { transform-origin:129px 262px; }
             #snow-remnawave .dm-profile-arm-front { transform-origin:168px 152px; }
@@ -625,10 +625,10 @@ install_snow() {
             }
 
             @keyframes dm-profile-head-walk {
-                0%,100% { transform:translateY(0) rotate(.2deg); }
-                25%     { transform:translateY(-1px) rotate(0deg); }
-                50%     { transform:translateY(0) rotate(-.2deg); }
-                75%     { transform:translateY(-1px) rotate(0deg); }
+                0%,100% { transform:translate(-3px,3px); }
+                25%     { transform:translate(-3px,2px); }
+                50%     { transform:translate(-3px,3px); }
+                75%     { transform:translate(-3px,2px); }
             }
 
             /* The legs visibly exchange front/back position every half-cycle. */
@@ -1321,54 +1321,63 @@ HTML
                         </g>
 
                         <g class="dm-profile-head">
-                            <!-- Closed cap: red crown covers the whole fur band; tail and pom-pom stay behind. -->
-                            <path d="M120 82
-                                     L191 82
-                                     C187 66 179 54 168 47
-                                     C157 40 145 40 136 46
-                                     C127 52 122 65 120 82 Z"
+                            <!-- 3/4 head aligned with the side-facing torso; no hard 90-degree neck twist. -->
+                            <path d="M119 84
+                                     L190 84
+                                     C187 66 179 53 168 46
+                                     C156 39 143 39 133 45
+                                     C125 51 121 66 119 84 Z"
                                   fill="url(#dm-profile-coat)"
                                   stroke="#8f0d19"
                                   stroke-width="2"/>
-                            <path d="M137 47
-                                     C124 36 109 36 99 44
-                                     C91 50 88 59 91 66
-                                     C94 73 103 74 108 68
-                                     C113 61 121 53 137 47 Z"
+                            <path d="M134 46
+                                     C122 36 108 37 98 45
+                                     C90 51 87 60 90 67
+                                     C93 73 101 74 107 69
+                                     C114 61 122 53 134 46 Z"
                                   fill="url(#dm-profile-coat)"
                                   stroke="#8f0d19"
                                   stroke-width="2"/>
-                            <circle cx="91" cy="68" r="14" fill="url(#dm-profile-fur)"/>
-                            <path d="M118 79
-                                     C141 72 166 72 192 80
-                                     L189 98
-                                     C165 91 142 91 120 100 Z"
+                            <circle cx="90" cy="69" r="14" fill="url(#dm-profile-fur)"/>
+                            <path d="M117 80
+                                     C140 73 165 73 191 81
+                                     L188 99
+                                     C165 92 141 92 119 101 Z"
                                   fill="url(#dm-profile-fur)"/>
 
-                            <path d="M132 95
-                                     C142 86 156 83 168 88
-                                     C179 92 184 101 184 111
-                                     C195 112 200 116 201 122
-                                     C202 128 196 132 186 131
-                                     C182 144 175 152 164 156
-                                     C152 160 141 156 134 148
-                                     C127 139 126 108 132 95 Z"
+                            <!-- Face is slightly three-quarter, matching the shoulders instead of strict profile. -->
+                            <path d="M129 96
+                                     C138 87 151 84 164 87
+                                     C177 90 185 99 187 110
+                                     C193 113 196 117 196 122
+                                     C196 128 191 132 184 133
+                                     C180 145 172 153 161 157
+                                     C149 161 137 158 130 150
+                                     C123 142 122 108 129 96 Z"
                                   fill="#f0c19e"/>
-                            <circle cx="171" cy="116" r="7" fill="#e9837e" opacity=".5"/>
-                            <path d="M163 108 Q169 104 175 108" fill="none" stroke="#5b443b" stroke-width="3" stroke-linecap="round"/>
-                            <path d="M165 115 Q170 118 175 115" fill="none" stroke="#2d2826" stroke-width="3" stroke-linecap="round"/>
-                            <path d="M184 115 C194 114 199 117 201 122 C201 127 196 130 186 129 Z" fill="#d9786f"/>
+                            <circle cx="146" cy="116" r="6.5" fill="#e9837e" opacity=".42"/>
+                            <circle cx="172" cy="118" r="7" fill="#e9837e" opacity=".50"/>
+                            <path d="M140 107 Q146 103 152 107"
+                                  fill="none" stroke="#5b443b" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M162 108 Q168 104 174 108"
+                                  fill="none" stroke="#5b443b" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M140 114 Q146 117 152 114"
+                                  fill="none" stroke="#2d2826" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M162 115 Q168 118 174 115"
+                                  fill="none" stroke="#2d2826" stroke-width="3" stroke-linecap="round"/>
+                            <ellipse cx="181" cy="120" rx="8" ry="6.5" fill="#d9786f"/>
 
-                            <path d="M141 132
-                                     C150 129 159 131 167 135
-                                     C175 133 182 136 186 141
-                                     C183 155 178 167 170 178
-                                     C162 188 153 193 143 190
-                                     C133 187 126 179 123 168
-                                     C120 158 123 149 129 142
-                                     C132 138 136 134 141 132 Z"
+                            <!-- Beard/neck overlap sits deeper into the shoulders to connect head and body. -->
+                            <path d="M136 132
+                                     C146 128 157 130 166 135
+                                     C175 132 183 135 187 141
+                                     C184 156 178 168 169 180
+                                     C160 190 150 194 140 191
+                                     C130 188 123 180 121 169
+                                     C119 159 122 150 128 143
+                                     C131 139 133 135 136 132 Z"
                                   fill="url(#dm-profile-fur)"/>
-                            <path d="M167 134 Q177 132 186 139 Q181 145 172 144 Z" fill="#fff"/>
+                            <path d="M160 134 Q174 130 186 138 Q179 146 169 145 Z" fill="#fff"/>
                         </g>
                     </svg>
                 </div>
