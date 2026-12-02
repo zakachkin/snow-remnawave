@@ -1336,41 +1336,41 @@ HTML
                                      C166 92 141 92 118 101 Z"
                                   fill="url(#dm-profile-fur)"/>
 
-                            <!-- Front-biased exit face based on the approved front scene; no profile nose. -->
-                            <path d="M128 96
-                                     Q136 87 156 87
-                                     Q176 87 184 96
-                                     L188 114
-                                     Q190 140 175 153
-                                     Q166 161 156 162
-                                     Q146 161 136 153
-                                     Q123 141 125 114 Z"
+                            <!-- Front-biased exit face with visible mouth and wider-set eyes. -->
+                            <path d="M126 95
+                                     Q135 86 156 86
+                                     Q178 86 186 96
+                                     L190 114
+                                     Q191 140 176 154
+                                     Q167 162 156 163
+                                     Q145 162 135 154
+                                     Q122 141 124 114 Z"
                                   fill="#f0c19e"/>
-                            <circle cx="139" cy="118" r="6.2" fill="#e9837e" opacity=".34"/>
-                            <circle cx="173" cy="118" r="6.5" fill="#e9837e" opacity=".38"/>
-                            <ellipse cx="156" cy="120" rx="5.8" ry="7.2" fill="#d9786f"/>
-                            <path d="M140 108 Q146 104 152 108"
+                            <circle cx="136" cy="119" r="6" fill="#e9837e" opacity=".30"/>
+                            <circle cx="176" cy="119" r="6.2" fill="#e9837e" opacity=".34"/>
+                            <ellipse cx="156" cy="120" rx="5.8" ry="7" fill="#d9786f"/>
+                            <path d="M136 108 Q143 104 150 108"
                                   fill="none" stroke="#5b443b" stroke-width="2.8" stroke-linecap="round"/>
-                            <path d="M161 108 Q167 104 173 108"
+                            <path d="M163 108 Q170 104 177 108"
                                   fill="none" stroke="#5b443b" stroke-width="2.8" stroke-linecap="round"/>
-                            <path d="M140 115 Q146 118 152 115"
+                            <path d="M137 115 Q143 118 150 115"
                                   fill="none" stroke="#2d2826" stroke-width="2.8" stroke-linecap="round"/>
-                            <path d="M161 115 Q167 118 173 115"
+                            <path d="M163 115 Q170 118 177 115"
                                   fill="none" stroke="#2d2826" stroke-width="2.8" stroke-linecap="round"/>
-                            <path d="M149 133 Q156 138 164 133"
+                            <path d="M148 135 Q156 140 165 135"
                                   fill="none" stroke="#9e4e48" stroke-width="2.5" stroke-linecap="round"/>
 
-                            <!-- Beard/neck overlap sits deeper into the shoulders to connect head and body. -->
-                            <path d="M136 132
-                                     C146 128 157 130 166 135
-                                     C175 132 183 135 187 141
-                                     C184 156 178 168 169 180
-                                     C160 190 150 194 140 191
-                                     C130 188 123 180 121 169
-                                     C119 159 122 150 128 143
-                                     C131 139 133 135 136 132 Z"
+                            <!-- Beard begins below the mouth so the lower face remains readable. -->
+                            <path d="M136 141
+                                     C146 137 157 139 166 143
+                                     C175 140 183 143 187 149
+                                     C184 163 178 173 169 182
+                                     C160 191 150 195 140 192
+                                     C130 189 123 181 121 171
+                                     C119 162 122 154 128 148
+                                     C131 145 133 143 136 141 Z"
                                   fill="url(#dm-profile-fur)"/>
-                            <path d="M160 134 Q174 130 186 138 Q179 146 169 145 Z" fill="#fff"/>
+                            <path d="M160 143 Q174 139 186 147 Q179 153 169 152 Z" fill="#fff"/>
                         </g>
                     </svg>
                 </div>
