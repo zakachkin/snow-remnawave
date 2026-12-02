@@ -306,23 +306,26 @@ install_snow() {
             }
 
             #snow-remnawave .dm-santa-front {
-                opacity:1;
-            }
-
-            #snow-remnawave .dm-santa-profile {
                 left:calc(50% - 130px);
                 opacity:0;
                 transform-origin:50% 92%;
             }
 
-            #snow-remnawave .snow-remnawave-intro.is-playing .dm-santa-front {
-                animation:
-                    dm-walk-in 3.15s ease-out forwards,
-                    dm-front-fade .24s ease 4.25s forwards;
+            #snow-remnawave .dm-santa-profile {
+                opacity:1;
+                transform-origin:50% 92%;
             }
 
+            /* First: walk in from the left in a true side view. */
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-santa-profile {
-                animation:dm-profile-in .24s ease 4.46s forwards;
+                animation:
+                    dm-walk-in 3.2s ease-out forwards,
+                    dm-profile-out .28s ease 3.48s forwards;
+            }
+
+            /* Then: turn to face the viewer and stay front-facing for the drink. */
+            #snow-remnawave .snow-remnawave-intro.is-playing .dm-santa-front {
+                animation:dm-front-in .3s ease 3.62s forwards;
             }
 
             #snow-remnawave .dm-art {
@@ -334,11 +337,28 @@ install_snow() {
                 transform-origin:50% 88%;
             }
 
+            #snow-remnawave .snow-remnawave-intro.is-playing .dm-art-profile {
+                animation:dm-profile-walk-body .64s ease-in-out 0s 5;
+            }
+
+            #snow-remnawave .dm-profile-leg-front,
+            #snow-remnawave .dm-profile-leg-back {
+                transform-box:fill-box;
+                transform-origin:50% 0%;
+            }
+
+            #snow-remnawave .snow-remnawave-intro.is-playing .dm-profile-leg-front {
+                animation:dm-profile-step-front .64s ease-in-out 0s 5;
+            }
+
+            #snow-remnawave .snow-remnawave-intro.is-playing .dm-profile-leg-back {
+                animation:dm-profile-step-back .64s ease-in-out 0s 5;
+            }
+
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-art-front {
                 animation:
-                    dm-body-walk .63s ease-in-out 0s 5,
-                    dm-tipsy-sway .8s ease-in-out 3.15s 1 forwards,
-                    dm-front-turn .35s ease-in-out 4.15s forwards;
+                    dm-front-settle .42s ease-out 3.62s forwards,
+                    dm-front-drink-body 2.45s ease-in-out 4.05s forwards;
             }
 
             #snow-remnawave .dm-santa-front .dm-glass {
@@ -348,45 +368,32 @@ install_snow() {
             #snow-remnawave .dm-front-bottle {
                 opacity:0;
                 transform-box:fill-box;
-                transform-origin:50% 30%;
+                transform-origin:50% 14%;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-front-bottle {
-                animation:dm-bottle-from-pocket 1s cubic-bezier(.2,.8,.25,1) 3.25s forwards;
+                animation:dm-front-bottle-drink 2.45s ease-in-out 4.05s forwards;
             }
 
-            #snow-remnawave .dm-profile-head,
-            #snow-remnawave .dm-profile-drink-arm,
-            #snow-remnawave .dm-profile-bottle {
+            #snow-remnawave .dm-santa-front .dm-arm-left,
+            #snow-remnawave .dm-santa-front .dm-head {
                 transform-box:fill-box;
             }
 
-            #snow-remnawave .dm-profile-head {
-                transform-origin:45% 78%;
+            #snow-remnawave .dm-santa-front .dm-arm-left {
+                transform-origin:86% 12%;
             }
 
-            #snow-remnawave .dm-profile-drink-arm {
-                transform-origin:12% 10%;
+            #snow-remnawave .dm-santa-front .dm-head {
+                transform-origin:50% 80%;
             }
 
-            #snow-remnawave .dm-profile-bottle {
-                transform-origin:50% 8%;
+            #snow-remnawave .snow-remnawave-intro.is-playing .dm-santa-front .dm-arm-left {
+                animation:dm-front-drink-arm 2.45s ease-in-out 4.05s forwards;
             }
 
-            #snow-remnawave .snow-remnawave-intro.is-playing .dm-art-profile {
-                animation:dm-profile-settle .5s ease-out 4.46s forwards;
-            }
-
-            #snow-remnawave .snow-remnawave-intro.is-playing .dm-profile-drink-arm {
-                animation:dm-profile-drink-arm 1.7s ease-in-out 4.85s forwards;
-            }
-
-            #snow-remnawave .snow-remnawave-intro.is-playing .dm-profile-bottle {
-                animation:dm-profile-bottle-tip 1.7s ease-in-out 4.85s forwards;
-            }
-
-            #snow-remnawave .snow-remnawave-intro.is-playing .dm-profile-head {
-                animation:dm-profile-head-drink 1.7s ease-in-out 4.85s forwards;
+            #snow-remnawave .snow-remnawave-intro.is-playing .dm-santa-front .dm-head {
+                animation:dm-front-drink-head 2.45s ease-in-out 4.05s forwards;
             }
 
             #snow-remnawave .dm-leg-left,
@@ -424,30 +431,8 @@ install_snow() {
                 transform-origin:50% 50%;
             }
 
-            #snow-remnawave .snow-remnawave-intro.is-playing .dm-leg-left {
-                animation:dm-step-left .63s ease-in-out 0s 5;
-            }
-
-            #snow-remnawave .snow-remnawave-intro.is-playing .dm-leg-right {
-                animation:dm-step-right .63s ease-in-out 0s 5;
-            }
-
-            #snow-remnawave .snow-remnawave-intro.is-playing .dm-arm-left {
-                animation:
-                    dm-arm-left-walk .63s ease-in-out 0s 5,
-                    dm-pocket-reach 1s ease-in-out 3.25s forwards;
-            }
-
-            #snow-remnawave .snow-remnawave-intro.is-playing .dm-arm-right {
-                animation:dm-arm-right-walk .63s ease-in-out 0s 5;
-            }
-
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-forearm-right {
                 animation:none;
-            }
-
-            #snow-remnawave .snow-remnawave-intro.is-playing .dm-head {
-                animation:dm-head-walk .63s ease-in-out 0s 5;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-eye {
@@ -615,60 +600,77 @@ install_snow() {
                 100% { transform:translate(1px,0) rotate(1.2deg); }
             }
 
-            @keyframes dm-pocket-reach {
-                0%   { transform:rotate(-6deg); }
-                35%  { transform:translate(38px,18px) rotate(24deg); }
-                62%  { transform:translate(42px,22px) rotate(28deg); }
-                100% { transform:translate(7px,-2px) rotate(-4deg); }
+            @keyframes dm-profile-walk-body {
+                0%   { transform:translateY(1px) rotate(-1.5deg); }
+                25%  { transform:translateY(-5px) rotate(-.5deg); }
+                50%  { transform:translateY(1px) rotate(1.7deg); }
+                75%  { transform:translateY(-5px) rotate(.5deg); }
+                100% { transform:translateY(1px) rotate(-1.5deg); }
             }
 
-            @keyframes dm-bottle-from-pocket {
-                0%, 25% { opacity:0; transform:translate(20px,28px) rotate(18deg) scale(.65); }
-                40%     { opacity:1; }
-                65%     { opacity:1; transform:translate(5px,-5px) rotate(4deg) scale(.85); }
-                100%    { opacity:1; transform:translate(-42px,-44px) rotate(-12deg) scale(1); }
+            @keyframes dm-profile-step-front {
+                0%   { transform:rotate(-10deg) translateY(0); }
+                25%  { transform:rotate(12deg) translateY(-4px); }
+                50%  { transform:rotate(6deg) translateY(0); }
+                75%  { transform:rotate(-8deg) translateY(0); }
+                100% { transform:rotate(-10deg) translateY(0); }
             }
 
-            @keyframes dm-front-turn {
-                0%   { transform:rotate(-1deg); }
-                50%  { transform:translateX(7px) rotate(5deg); }
-                100% { transform:translateX(12px) rotate(8deg); }
+            @keyframes dm-profile-step-back {
+                0%   { transform:rotate(8deg) translateY(-2px); }
+                25%  { transform:rotate(-7deg) translateY(0); }
+                50%  { transform:rotate(-10deg) translateY(0); }
+                75%  { transform:rotate(11deg) translateY(-4px); }
+                100% { transform:rotate(8deg) translateY(-2px); }
             }
 
-            @keyframes dm-front-fade {
-                0%   { opacity:1; }
-                100% { opacity:0; }
+            @keyframes dm-profile-out {
+                0%   { opacity:1; transform:translateX(0) scaleX(1); }
+                55%  { opacity:1; transform:translateX(5px) scaleX(.55); }
+                100% { opacity:0; transform:translateX(8px) scaleX(.2); }
             }
 
-            @keyframes dm-profile-in {
-                0%   { opacity:0; }
-                100% { opacity:1; }
+            @keyframes dm-front-in {
+                0%   { opacity:0; transform:scaleX(.2); }
+                55%  { opacity:1; transform:scaleX(.62); }
+                100% { opacity:1; transform:scaleX(1); }
             }
 
-            @keyframes dm-profile-settle {
-                0%   { transform:translateX(-10px) rotate(-4deg); }
-                100% { transform:translateX(0) rotate(0deg); }
+            @keyframes dm-front-settle {
+                0%   { transform:translateY(-2px) rotate(2deg); }
+                100% { transform:translateY(0) rotate(0deg); }
             }
 
-            @keyframes dm-profile-drink-arm {
-                0%, 18% { transform:translate(0,0) rotate(0deg); }
-                48%     { transform:translate(-18px,-42px) rotate(-12deg); }
-                68%,82% { transform:translate(-24px,-58px) rotate(-18deg); }
-                100%    { transform:translate(0,0) rotate(0deg); }
+            @keyframes dm-front-drink-body {
+                0%,16% { transform:translateY(0) rotate(0deg); }
+                38%    { transform:translateY(1px) rotate(-1deg); }
+                58%,76%{ transform:translateY(2px) rotate(2deg); }
+                100%   { transform:translateY(0) rotate(0deg); }
             }
 
-            @keyframes dm-profile-bottle-tip {
-                0%,30%  { transform:rotate(0deg); }
-                52%     { transform:rotate(-18deg); }
-                70%,82% { transform:rotate(-34deg); }
-                100%    { transform:rotate(0deg); }
+            @keyframes dm-front-drink-arm {
+                0%,12% { transform:translate(0,0) rotate(0deg); }
+                30%    { transform:translate(18px,-14px) rotate(18deg); }
+                52%    { transform:translate(43px,-58px) rotate(38deg); }
+                62%,78%{ transform:translate(48px,-66px) rotate(43deg); }
+                100%   { transform:translate(0,0) rotate(0deg); }
             }
 
-            @keyframes dm-profile-head-drink {
-                0%,25%  { transform:rotate(0deg); }
-                55%     { transform:rotate(-4deg) translateY(1px); }
-                72%,82% { transform:rotate(-7deg) translateY(2px); }
-                100%    { transform:rotate(0deg); }
+            @keyframes dm-front-bottle-drink {
+                0%     { opacity:0; transform:translate(1px,28px) rotate(8deg) scale(.72); }
+                12%    { opacity:1; }
+                30%    { opacity:1; transform:translate(-3px,-2px) rotate(-4deg) scale(.9); }
+                52%    { opacity:1; transform:translate(36px,-68px) rotate(-29deg) scale(1); }
+                62%,78%{ opacity:1; transform:translate(43px,-78px) rotate(-48deg) scale(1); }
+                90%    { opacity:1; transform:translate(7px,-18px) rotate(-12deg) scale(.95); }
+                100%   { opacity:1; transform:translate(0,0) rotate(0deg) scale(.95); }
+            }
+
+            @keyframes dm-front-drink-head {
+                0%,34% { transform:translateY(0) rotate(0deg); }
+                55%    { transform:translateY(2px) rotate(-3deg); }
+                66%,78%{ transform:translateY(4px) rotate(-6deg); }
+                100%   { transform:translateY(0) rotate(0deg); }
             }
 
             @keyframes dm-tipsy-sway {
