@@ -302,6 +302,7 @@ install_snow() {
                 width:260px;
                 height:360px;
                 filter:drop-shadow(0 10px 12px rgba(0,0,0,.36));
+                transform-origin:50% 100%;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-santa {
@@ -493,8 +494,27 @@ install_snow() {
             }
 
             @keyframes dm-walk-in {
-                0% { left:-290px; }
-                100% { left:calc(50% - 130px); }
+                /* Five visible human-like steps instead of one continuous slide. */
+                0%   { left:-290px;                    transform:translateY(2px) rotate(-2deg); }
+                6%   { left:calc(1.25% - 286px);       transform:translateY(0) rotate(-3.2deg); }
+                13%  { left:calc(7% - 267.6px);        transform:translateY(-7px) rotate(-1deg); }
+                20%  { left:calc(10% - 258px);         transform:translateY(1px) rotate(2.2deg); }
+
+                26%  { left:calc(11.25% - 254px);      transform:translateY(0) rotate(3.2deg); }
+                33%  { left:calc(17% - 235.6px);       transform:translateY(-7px) rotate(1deg); }
+                40%  { left:calc(20% - 226px);         transform:translateY(1px) rotate(-2.2deg); }
+
+                46%  { left:calc(21.25% - 222px);      transform:translateY(0) rotate(-3.2deg); }
+                53%  { left:calc(27% - 203.6px);       transform:translateY(-7px) rotate(-1deg); }
+                60%  { left:calc(30% - 194px);         transform:translateY(1px) rotate(2.2deg); }
+
+                66%  { left:calc(31.25% - 190px);      transform:translateY(0) rotate(3.2deg); }
+                73%  { left:calc(37% - 171.6px);       transform:translateY(-7px) rotate(1deg); }
+                80%  { left:calc(40% - 162px);         transform:translateY(1px) rotate(-2.2deg); }
+
+                86%  { left:calc(41.25% - 158px);      transform:translateY(0) rotate(-3.2deg); }
+                93%  { left:calc(47% - 139.6px);       transform:translateY(-7px) rotate(-1deg); }
+                100% { left:calc(50% - 130px);         transform:translateY(0) rotate(0deg); }
             }
 
             @keyframes dm-body-walk {
