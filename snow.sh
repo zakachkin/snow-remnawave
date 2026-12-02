@@ -1321,20 +1321,16 @@ HTML
                         </g>
 
                         <g class="dm-profile-head">
-                            <!-- 3/4 head aligned with the side-facing torso; no hard 90-degree neck twist. -->
+                            <!-- 3/4 head aligned with the side-facing torso; one-piece closed cap. -->
                             <path d="M119 84
-                                     L190 84
-                                     C187 66 179 53 168 46
-                                     C156 39 143 39 133 45
-                                     C125 51 121 66 119 84 Z"
-                                  fill="url(#dm-profile-coat)"
-                                  stroke="#8f0d19"
-                                  stroke-width="2"/>
-                            <path d="M134 46
-                                     C122 36 108 37 98 45
-                                     C90 51 87 60 90 67
-                                     C93 73 101 74 107 69
-                                     C114 61 122 53 134 46 Z"
+                                     C121 64 132 49 149 42
+                                     C138 36 124 36 112 42
+                                     C101 48 94 57 90 67
+                                     C94 70 98 73 103 74
+                                     C109 68 117 65 126 66
+                                     C135 67 143 72 149 78
+                                     C162 78 176 80 190 84
+                                     L119 84 Z"
                                   fill="url(#dm-profile-coat)"
                                   stroke="#8f0d19"
                                   stroke-width="2"/>
