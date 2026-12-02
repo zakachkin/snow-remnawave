@@ -305,7 +305,8 @@ install_snow() {
                 transform-origin:50% 100%;
             }
 
-            #snow-remnawave .dm-santa-front {
+            #snow-remnawave .dm-santa-front,
+            #snow-remnawave .dm-santa-turn {
                 left:calc(50% - 130px);
                 opacity:0;
                 transform-origin:50% 92%;
@@ -320,12 +321,18 @@ install_snow() {
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-santa-profile {
                 animation:
                     dm-walk-in 3.05s ease-out forwards,
-                    dm-profile-out .28s ease 3.30s forwards;
+                    dm-profile-out .34s ease 3.28s forwards;
             }
 
-            /* Turn to face the viewer, then pour a drink and drink from the glass. */
+            /* Real visible turn: profile -> three-quarter -> full front. */
+            #snow-remnawave .snow-remnawave-intro.is-playing .dm-santa-turn {
+                animation:
+                    dm-turn-in .24s ease-out 3.40s forwards,
+                    dm-turn-out .26s ease-in 3.78s forwards;
+            }
+
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-santa-front {
-                animation:dm-front-in .30s ease 3.46s forwards;
+                animation:dm-front-in .28s ease-out 3.90s forwards;
             }
 
             #snow-remnawave .dm-art {
@@ -339,6 +346,19 @@ install_snow() {
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-art-profile {
                 animation:dm-profile-walk-body .61s ease-in-out 0s 5;
+            }
+
+            #snow-remnawave .dm-turn-head {
+                transform-box:fill-box;
+                transform-origin:48% 78%;
+            }
+
+            #snow-remnawave .snow-remnawave-intro.is-playing .dm-art-turn {
+                animation:dm-turn-body-motion .64s ease-in-out 3.40s both;
+            }
+
+            #snow-remnawave .snow-remnawave-intro.is-playing .dm-turn-head {
+                animation:dm-turn-head-motion .64s ease-in-out 3.40s both;
             }
 
             #snow-remnawave .dm-profile-leg-front,
@@ -432,44 +452,44 @@ install_snow() {
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-art-front {
                 animation:
-                    dm-front-settle .42s ease-out 3.46s forwards,
-                    dm-front-action-body 3.05s ease-in-out 3.92s forwards;
+                    dm-front-settle .32s ease-out 3.90s forwards,
+                    dm-front-action-body 3.05s ease-in-out 4.22s forwards;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-arm-left {
-                animation:dm-front-pour-arm 3.05s ease-in-out 3.92s forwards;
+                animation:dm-front-pour-arm 3.05s ease-in-out 4.22s forwards;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-forearm-left {
-                animation:dm-front-pour-forearm 3.05s ease-in-out 3.92s forwards;
+                animation:dm-front-pour-forearm 3.05s ease-in-out 4.22s forwards;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-front-bottle {
-                animation:dm-front-pour-bottle 3.05s ease-in-out 3.92s forwards;
+                animation:dm-front-pour-bottle 3.05s ease-in-out 4.22s forwards;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-arm-right {
-                animation:dm-front-glass-arm 3.05s ease-in-out 3.92s forwards;
+                animation:dm-front-glass-arm 3.05s ease-in-out 4.22s forwards;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-forearm-right {
-                animation:dm-front-glass-forearm 3.05s ease-in-out 3.92s forwards;
+                animation:dm-front-glass-forearm 3.05s ease-in-out 4.22s forwards;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-glass {
-                animation:dm-front-glass-tip 3.05s ease-in-out 3.92s forwards;
+                animation:dm-front-glass-tip 3.05s ease-in-out 4.22s forwards;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-glass-liquid {
-                animation:dm-front-glass-liquid 3.05s ease-in-out 3.92s forwards;
+                animation:dm-front-glass-liquid 3.05s ease-in-out 4.22s forwards;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-pour-stream {
-                animation:dm-front-pour-stream 3.05s linear 3.92s forwards;
+                animation:dm-front-pour-stream 3.05s linear 4.22s forwards;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-head {
-                animation:dm-front-drink-head 3.05s ease-in-out 3.92s forwards;
+                animation:dm-front-drink-head 3.05s ease-in-out 4.22s forwards;
             }
 
             #snow-remnawave .dm-leg-left,
@@ -706,14 +726,36 @@ install_snow() {
 
             @keyframes dm-profile-out {
                 0%   { opacity:1; transform:translateX(0) scaleX(1); }
-                55%  { opacity:1; transform:translateX(4px) scaleX(.86); }
-                100% { opacity:0; transform:translateX(6px) scaleX(.72); }
+                55%  { opacity:.72; transform:translateX(4px) scaleX(.92); }
+                100% { opacity:0; transform:translateX(7px) scaleX(.82); }
+            }
+
+            @keyframes dm-turn-in {
+                0%   { opacity:0; transform:translateX(-7px) scaleX(.82) rotate(-2deg); }
+                100% { opacity:1; transform:translateX(0) scaleX(1) rotate(0deg); }
+            }
+
+            @keyframes dm-turn-out {
+                0%   { opacity:1; transform:translateX(0) scaleX(1) rotate(0deg); }
+                100% { opacity:0; transform:translateX(5px) scaleX(1.05) rotate(1.5deg); }
+            }
+
+            @keyframes dm-turn-body-motion {
+                0%   { transform:translateX(-3px) rotate(-2deg); }
+                45%  { transform:translateX(1px) rotate(1.2deg); }
+                100% { transform:translateX(3px) rotate(0deg); }
+            }
+
+            @keyframes dm-turn-head-motion {
+                0%   { transform:translateX(2px) rotate(4deg); }
+                50%  { transform:translateX(0) rotate(1deg); }
+                100% { transform:translateX(-2px) rotate(-1deg); }
             }
 
             @keyframes dm-front-in {
-                0%   { opacity:0; transform:scaleX(.78); }
-                55%  { opacity:.78; transform:scaleX(.90); }
-                100% { opacity:1; transform:scaleX(1); }
+                0%   { opacity:0; transform:translateX(4px) scaleX(1.05); }
+                55%  { opacity:.82; transform:translateX(1px) scaleX(1.02); }
+                100% { opacity:1; transform:translateX(0) scaleX(1); }
             }
 
             @keyframes dm-front-settle {
@@ -1173,6 +1215,100 @@ HTML
                     </svg>
                 </div>
 
+                <div class="dm-santa dm-santa-turn">
+                    <svg class="dm-art dm-art-turn" viewBox="0 0 260 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="dm-turn-coat" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#b61322"/>
+                                <stop offset=".55" stop-color="#d22935"/>
+                                <stop offset="1" stop-color="#8f0d19"/>
+                            </linearGradient>
+                            <linearGradient id="dm-turn-fur" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#ffffff"/>
+                                <stop offset="1" stop-color="#dfeaf2"/>
+                            </linearGradient>
+                        </defs>
+
+                        <ellipse cx="136" cy="340" rx="60" ry="11" fill="rgba(0,0,0,.23)"/>
+
+                        <g opacity=".9">
+                            <rect x="108" y="270" width="25" height="57" rx="9" fill="#681019"/>
+                            <path d="M98 317 H137 Q144 333 124 341 H96 Q86 331 98 317 Z" fill="#24252a"/>
+                        </g>
+                        <g>
+                            <rect x="145" y="267" width="27" height="60" rx="9" fill="#78111b"/>
+                            <path d="M140 317 H183 Q193 331 176 341 H145 Q133 332 140 317 Z" fill="#24252a"/>
+                        </g>
+
+                        <!-- Three-quarter coat: both shoulders are visible, but the right side is closer. -->
+                        <path d="M88 145 Q118 126 158 136 Q181 143 190 164
+                                 L196 270 Q164 287 132 286 Q99 284 72 271
+                                 L78 173 Q79 155 88 145 Z"
+                              fill="url(#dm-turn-coat)"/>
+                        <path d="M119 139 Q135 136 151 141 L159 276
+                                 Q142 282 124 279 Z"
+                              fill="url(#dm-turn-fur)" opacity=".9"/>
+                        <path d="M75 262 Q132 279 194 262 L197 286
+                                 Q132 304 69 286 Z"
+                              fill="url(#dm-turn-fur)"/>
+                        <path d="M85 196 Q132 208 186 195"
+                              fill="none" stroke="#741019" stroke-width="15" stroke-linecap="round"/>
+
+                        <!-- Far arm visible, shortened by perspective. -->
+                        <g opacity=".72">
+                            <path d="M91 159 Q72 169 66 192 Q62 205 71 212
+                                     Q80 218 87 209 L102 174 Z"
+                                  fill="#aa1925"/>
+                            <path d="M66 197 Q59 207 67 216 Q75 223 84 216 L86 207 Z"
+                                  fill="url(#dm-turn-fur)"/>
+                        </g>
+
+                        <!-- Near arm. -->
+                        <g>
+                            <path d="M174 154 Q197 162 205 184 Q210 197 202 205
+                                     Q193 213 184 202 L163 172 Z"
+                                  fill="url(#dm-turn-coat)"/>
+                            <path d="M196 189 Q209 194 214 207 Q218 218 210 225
+                                     Q201 230 193 220 L186 200 Z"
+                                  fill="url(#dm-turn-fur)"/>
+                        </g>
+
+                        <g class="dm-turn-head">
+                            <!-- Hat already rotating toward the viewer. -->
+                            <path d="M101 87 Q111 47 145 32 Q172 23 200 44
+                                     Q211 52 216 63 Q195 57 175 64
+                                     Q154 72 145 87 Z"
+                                  fill="url(#dm-turn-coat)"/>
+                            <path d="M98 80 Q147 68 204 78 L198 98
+                                     Q149 88 103 101 Z"
+                                  fill="url(#dm-turn-fur)"/>
+                            <circle cx="214" cy="60" r="15" fill="url(#dm-turn-fur)"/>
+
+                            <!-- Three-quarter face: two eyes visible, nose shifted toward the near side. -->
+                            <path d="M112 93 Q128 80 153 81 Q176 82 184 99
+                                     L187 112 Q196 115 199 122
+                                     Q198 130 187 133 Q182 150 166 158
+                                     Q147 168 128 159 Q113 151 108 134
+                                     Q104 113 112 93 Z"
+                                  fill="#f0c19e"/>
+                            <circle cx="128" cy="116" r="7" fill="#e9837e" opacity=".45"/>
+                            <circle cx="168" cy="117" r="8" fill="#e9837e" opacity=".55"/>
+                            <path d="M124 108 Q130 104 136 108" fill="none" stroke="#5b443b" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M155 108 Q162 104 169 108" fill="none" stroke="#5b443b" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M126 115 Q131 118 136 115" fill="none" stroke="#2d2826" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M157 115 Q163 118 169 115" fill="none" stroke="#2d2826" stroke-width="3" stroke-linecap="round"/>
+                            <ellipse cx="180" cy="120" rx="9" ry="7" fill="#d9786f"/>
+                            <path d="M154 135 Q169 129 186 137 Q181 158 166 177
+                                     Q150 191 132 184 Q116 176 113 151
+                                     Q121 140 132 134 Q143 130 154 135 Z"
+                                  fill="url(#dm-turn-fur)"/>
+                            <path d="M143 134 Q155 124 168 135 Q176 130 185 137
+                                     Q174 146 159 144 Q149 144 143 134 Z"
+                                  fill="#fff"/>
+                        </g>
+                    </svg>
+                </div>
+
                 <div class="dm-santa dm-santa-profile">
                     <svg class="dm-art dm-art-profile" viewBox="0 0 260 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <defs>
@@ -1198,22 +1334,6 @@ HTML
                             <path d="M142 317 H180 Q190 331 174 340 H145 Q134 331 142 317 Z" fill="#24252a"/>
                         </g>
 
-                        <g class="dm-profile-arm-back">
-                            <path d="M119 164
-                                     C110 170 106 181 106 193
-                                     C106 204 110 212 116 214
-                                     C122 216 126 210 126 201
-                                     L128 174
-                                     C126 168 123 165 119 164 Z"
-                                  fill="url(#dm-profile-coat)"/>
-                            <path d="M109 205
-                                     C114 203 121 205 125 210
-                                     L124 220
-                                     C118 224 111 222 108 217 Z"
-                                  fill="url(#dm-profile-fur)"/>
-                            <ellipse cx="116" cy="223" rx="7" ry="6" fill="#f0c19e"/>
-                        </g>
-
                         <path d="M110 145 Q130 132 152 136 Q171 141 180 159
                                  Q184 171 184 194 L190 270
                                  Q163 286 138 284 Q117 283 102 271
@@ -1226,6 +1346,23 @@ HTML
                               fill="none" stroke="url(#dm-profile-fur)" stroke-width="14"/>
                         <path d="M107 197 Q144 207 181 197"
                               fill="none" stroke="#741019" stroke-width="14" stroke-linecap="round"/>
+
+                        <!-- Far arm stays visible behind the near arm, instead of disappearing into the torso. -->
+                        <g class="dm-profile-arm-back" opacity=".72">
+                            <path d="M116 162
+                                     C104 169 99 181 100 194
+                                     C101 205 106 213 113 216
+                                     C120 218 125 212 125 202
+                                     L129 174
+                                     C126 167 122 163 116 162 Z"
+                                  fill="#a91925"/>
+                            <path d="M105 207
+                                     C112 204 120 207 124 212
+                                     L123 222
+                                     C116 226 109 224 105 218 Z"
+                                  fill="url(#dm-profile-fur)"/>
+                            <ellipse cx="114" cy="225" rx="7" ry="6" fill="#f0c19e"/>
+                        </g>
 
                         <g class="dm-profile-head">
                             <path d="M118 87 Q129 50 158 35 Q182 24 204 43
