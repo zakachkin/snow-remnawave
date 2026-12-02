@@ -677,9 +677,9 @@ install_snow() {
             }
 
             @keyframes dm-profile-walk-body {
-                0%,100% { transform:translateY(0) rotate(-.35deg); }
+                0%,100% { transform:translateY(0) rotate(-.2deg); }
                 25%     { transform:translateY(-1px) rotate(0deg); }
-                50%     { transform:translateY(0) rotate(.35deg); }
+                50%     { transform:translateY(0) rotate(.2deg); }
                 75%     { transform:translateY(-1px) rotate(0deg); }
             }
 
@@ -691,31 +691,31 @@ install_snow() {
             }
 
             @keyframes dm-profile-step-front {
-                0%,100% { transform:translateX(5px) rotate(7deg); }
+                0%,100% { transform:translateX(3px) rotate(5deg); }
                 25%     { transform:translateX(0) rotate(0deg); }
-                50%     { transform:translateX(-5px) rotate(-7deg); }
+                50%     { transform:translateX(-3px) rotate(-5deg); }
                 75%     { transform:translateX(0) rotate(0deg); }
             }
 
             @keyframes dm-profile-step-back {
-                0%,100% { transform:translateX(-5px) rotate(-7deg); }
+                0%,100% { transform:translateX(-3px) rotate(-5deg); }
                 25%     { transform:translateX(0) rotate(0deg); }
-                50%     { transform:translateX(5px) rotate(7deg); }
+                50%     { transform:translateX(3px) rotate(5deg); }
                 75%     { transform:translateX(0) rotate(0deg); }
             }
 
             @keyframes dm-profile-arm-front-walk {
-                0%,100% { transform:rotate(-6deg); }
-                25%     { transform:rotate(-2deg); }
-                50%     { transform:rotate(6deg); }
-                75%     { transform:rotate(2deg); }
+                0%,100% { transform:rotate(-4deg) translateY(0); }
+                25%     { transform:rotate(-1deg) translateY(1px); }
+                50%     { transform:rotate(4deg) translateY(0); }
+                75%     { transform:rotate(1deg) translateY(-1px); }
             }
 
             @keyframes dm-profile-arm-back-walk {
-                0%,100% { transform:rotate(6deg); }
-                25%     { transform:rotate(2deg); }
-                50%     { transform:rotate(-6deg); }
-                75%     { transform:rotate(-2deg); }
+                0%,100% { transform:rotate(4deg) translateY(0); }
+                25%     { transform:rotate(1deg) translateY(-1px); }
+                50%     { transform:rotate(-4deg) translateY(0); }
+                75%     { transform:rotate(-1deg) translateY(1px); }
             }
 
             @keyframes dm-profile-pivot {
@@ -723,22 +723,22 @@ install_snow() {
                     opacity:1;
                     transform:perspective(900px) rotateY(0deg) translateX(0);
                 }
-                75% {
+                70% {
                     opacity:1;
-                    transform:perspective(900px) rotateY(-76deg) translateX(3px);
+                    transform:perspective(900px) rotateY(-70deg) translateX(2px);
                 }
                 100% {
                     opacity:0;
-                    transform:perspective(900px) rotateY(-90deg) translateX(4px);
+                    transform:perspective(900px) rotateY(-90deg) translateX(3px);
                 }
             }
 
             @keyframes dm-front-pivot {
                 0% {
                     opacity:0;
-                    transform:perspective(900px) rotateY(90deg) translateX(-4px);
+                    transform:perspective(900px) rotateY(-90deg) translateX(3px);
                 }
-                22% { opacity:1; }
+                25% { opacity:1; }
                 100% {
                     opacity:1;
                     transform:perspective(900px) rotateY(0deg) translateX(0);
