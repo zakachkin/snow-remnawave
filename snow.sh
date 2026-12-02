@@ -521,7 +521,7 @@ install_snow() {
             }
 
             #snow-remnawave .dm-glass {
-                opacity:1;
+                opacity:0;
                 transform-box:fill-box;
                 transform-origin:50% 88%;
             }
