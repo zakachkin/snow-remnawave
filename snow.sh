@@ -823,14 +823,12 @@ HTML
 
                         <g class="dm-head">
                             <!-- Proper tilted Ded Moroz hat. The face starts below the brim, so no scalp can show above it. -->
-                            <path d="M78 87
-                                     Q88 34 129 24
-                                     Q161 16 189 38
-                                     Q203 49 208 64
-                                     Q186 57 165 62
-                                     Q147 67 136 80
-                                     Q122 69 102 69
-                                     Q88 70 78 87
+                            <path d="M82 81
+                                     C91 40 119 22 147 24
+                                     C169 26 190 39 205 58
+                                     C191 55 179 60 171 70
+                                     L181 78
+                                     C148 70 113 70 82 81
                                      Z"
                                   fill="url(#dm-coat)"/>
                             <path d="M188 38 Q201 41 210 55" fill="none" stroke="#9f1822" stroke-width="5" stroke-linecap="round"/>
