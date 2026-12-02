@@ -1321,19 +1321,21 @@ HTML
                         </g>
 
                         <g class="dm-profile-head">
-                            <!-- Hat seated lower on the skull; fur band overlaps the forehead. -->
-                            <path d="M193 88
-                                     C191 66 181 50 166 45
-                                     C151 40 138 44 127 54
-                                     C115 65 101 76 80 88
-                                     L119 88
-                                     C142 81 168 81 193 88 Z"
+                            <!-- Natural side hat: crown sits on the skull and folds back into one continuous tail. -->
+                            <path d="M194 88
+                                     C191 64 180 47 162 44
+                                     C148 42 137 47 129 58
+                                     C121 69 114 76 103 80
+                                     C94 83 86 85 79 88
+                                     C88 90 98 89 107 86
+                                     C117 83 124 81 130 82
+                                     C150 78 173 81 194 88 Z"
                                   fill="url(#dm-profile-coat)"/>
                             <circle cx="79" cy="88" r="14" fill="url(#dm-profile-fur)"/>
-                            <path d="M118 86
-                                     C141 79 166 79 193 87
-                                     L190 104
-                                     C166 97 142 97 120 104 Z"
+                            <path d="M116 84
+                                     C139 77 166 78 194 86
+                                     L192 101
+                                     C166 95 142 96 119 103 Z"
                                   fill="url(#dm-profile-fur)"/>
 
                             <!-- True right-facing profile with one visible eye. -->
@@ -1349,11 +1351,11 @@ HTML
                                      C127 115 128 106 132 100 Z"
                                   fill="#f0c19e"/>
 
-                            <circle cx="170" cy="121" r="6.2" fill="#e9837e" opacity=".34"/>
+                            <circle cx="170" cy="121" r="5.8" fill="#e9837e" opacity=".30"/>
                             <path d="M162 111 Q168 107 174 111"
-                                  fill="none" stroke="#5b443b" stroke-width="2.8" stroke-linecap="round"/>
+                                  fill="none" stroke="#5b443b" stroke-width="2.7" stroke-linecap="round"/>
                             <path d="M162 118 Q168 121 174 118"
-                                  fill="none" stroke="#2d2826" stroke-width="2.8" stroke-linecap="round"/>
+                                  fill="none" stroke="#2d2826" stroke-width="2.7" stroke-linecap="round"/>
 
                             <path d="M181 115
                                      C188 116 193 119 195 124
@@ -1361,25 +1363,18 @@ HTML
                                      C181 134 178 132 177 129
                                      C177 125 179 119 181 115 Z"
                                   fill="#d9786f"/>
-                            <circle cx="168" cy="128" r="6" fill="#e9837e" opacity=".24"/>
 
-                            <!-- White moustache replaces the brown floating mouth line and joins the beard. -->
-                            <path d="M169 134
-                                     C176 130 184 131 190 136
-                                     C186 142 181 144 175 143
-                                     C171 142 168 139 169 134 Z"
-                                  fill="#fff"/>
-
-                            <!-- Beard grows from the jawline instead of hanging as a separate oval. -->
-                            <path d="M148 143
-                                     C156 141 164 144 171 149
-                                     C178 148 185 151 188 157
-                                     C187 169 183 180 176 188
-                                     C169 196 160 201 151 201
-                                     C141 201 133 197 128 190
-                                     C123 183 121 175 123 166
-                                     C125 157 130 151 136 147
-                                     C140 145 144 144 148 143 Z"
+                            <!-- Moustache and beard are one connected mass from the jaw instead of a glued-on oval. -->
+                            <path d="M168 133
+                                     C175 130 183 132 189 137
+                                     C187 142 183 146 178 148
+                                     C181 154 181 161 180 169
+                                     C179 180 175 190 167 197
+                                     C160 203 151 205 143 201
+                                     C134 197 128 190 126 181
+                                     C124 173 126 164 130 157
+                                     C135 150 142 146 150 143
+                                     C157 140 163 138 168 133 Z"
                                   fill="url(#dm-profile-fur)"/>
                         </g>
                     </svg>
