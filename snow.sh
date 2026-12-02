@@ -1031,81 +1031,96 @@ HTML
                             </linearGradient>
                         </defs>
 
-                        <ellipse cx="132" cy="340" rx="68" ry="11" fill="rgba(0,0,0,.22)"/>
+                        <ellipse cx="142" cy="340" rx="48" ry="10" fill="rgba(0,0,0,.25)"/>
 
-                        <g class="dm-profile-leg-back">
-                            <rect x="108" y="272" width="27" height="55" rx="10" fill="#6f1119"/>
-                            <path d="M96 317 H137 Q144 333 123 341 H95 Q84 331 96 317 Z" fill="#24252a"/>
+                        <!-- True side-view legs: they overlap instead of standing symmetrically. -->
+                        <g class="dm-profile-leg-back" opacity=".88">
+                            <rect x="126" y="267" width="24" height="61" rx="9" fill="#651019"/>
+                            <path d="M116 317 H151 Q158 332 140 340 H114 Q105 331 116 317 Z" fill="#24252a"/>
                         </g>
                         <g class="dm-profile-leg-front">
-                            <rect x="146" y="269" width="27" height="58" rx="10" fill="#771019"/>
-                            <path d="M141 317 H184 Q194 331 177 341 H146 Q134 332 141 317 Z" fill="#24252a"/>
+                            <rect x="147" y="264" width="25" height="64" rx="9" fill="#7a111b"/>
+                            <path d="M142 317 H180 Q190 331 174 340 H145 Q134 331 142 317 Z" fill="#24252a"/>
                         </g>
 
-                        <path d="M87 146 Q121 127 160 138 Q181 146 188 171 L195 269
-                                 Q163 287 128 285 Q97 283 72 268 L78 173 Q79 155 87 146 Z"
-                              fill="url(#dm-profile-coat)"/>
-                        <path d="M76 260 Q130 278 193 261 L196 284 Q132 303 69 284 Z"
+                        <!-- Rear arm is mostly hidden by the side-view coat. -->
+                        <path d="M116 154 Q99 166 94 197 Q92 209 101 214 Q111 219 117 207 L129 167 Z"
+                              fill="#97131e"/>
+                        <path d="M94 199 Q88 210 97 219 Q106 226 114 218 L115 208 Z"
                               fill="url(#dm-profile-fur)"/>
-                        <path d="M88 196 Q132 208 181 195" fill="none" stroke="#741019" stroke-width="15" stroke-linecap="round"/>
-                        <rect x="126" y="186" width="17" height="24" rx="3" fill="#d9b84b"/>
 
+                        <!-- Narrow side-view torso. -->
+                        <path d="M111 145 Q132 131 153 136 Q172 141 180 158
+                                 Q185 171 184 194 L190 270
+                                 Q164 285 139 284 Q118 283 102 271
+                                 L106 178 Q106 157 111 145 Z"
+                              fill="url(#dm-profile-coat)"/>
+                        <path d="M101 262 Q143 276 189 262 L192 284
+                                 Q146 299 101 286 Z"
+                              fill="url(#dm-profile-fur)"/>
+                        <path d="M163 144 Q168 195 169 270"
+                              fill="none" stroke="url(#dm-profile-fur)" stroke-width="15"/>
+                        <path d="M107 197 Q144 207 181 197"
+                              fill="none" stroke="#741019" stroke-width="14" stroke-linecap="round"/>
+                        <rect x="157" y="187" width="15" height="22" rx="3" fill="#d9b84b"/>
+
+                        <!-- Genuine right-facing profile: one eye and a protruding nose. -->
                         <g class="dm-profile-head">
-                            <path d="M108 87 Q120 47 154 33 Q179 25 201 43 Q211 50 215 61
-                                     Q196 56 177 64 Q159 72 151 87 Z"
+                            <path d="M118 87 Q128 48 158 34 Q184 22 207 43
+                                     Q218 52 220 65 Q198 57 178 65
+                                     Q160 72 151 87 Z"
                                   fill="url(#dm-profile-coat)"/>
-                            <path d="M106 80 Q153 68 204 77 L198 97 Q153 87 111 101 Z"
+                            <path d="M114 80 Q160 67 211 78 L205 98
+                                     Q160 88 118 101 Z"
                                   fill="url(#dm-profile-fur)"/>
-                            <circle cx="214" cy="59" r="15" fill="url(#dm-profile-fur)"/>
+                            <circle cx="221" cy="61" r="15" fill="url(#dm-profile-fur)"/>
 
-                            <path d="M122 91 Q139 80 160 83 Q178 86 184 101 L184 110
-                                     Q198 111 202 118 Q204 126 191 131 Q184 134 178 132
-                                     Q175 149 160 156 Q144 164 129 154 Q118 145 117 126
-                                     L117 110 Q117 98 122 91 Z"
+                            <path d="M130 94 Q145 82 164 83 Q181 84 189 98
+                                     L190 108 Q202 110 207 117
+                                     Q211 124 204 130 Q199 134 190 134
+                                     Q187 149 175 156 Q161 164 146 157
+                                     Q132 151 127 136 Q124 119 130 94 Z"
                                   fill="#f0c19e"/>
-                            <circle cx="166" cy="116" r="8" fill="#e9837e" opacity=".55"/>
-                            <path d="M155 108 Q162 104 169 108" fill="none" stroke="#5b443b" stroke-width="3" stroke-linecap="round"/>
-                            <path d="M158 114 Q164 117 170 114" fill="none" stroke="#2d2826" stroke-width="3" stroke-linecap="round"/>
-                            <ellipse cx="191" cy="120" rx="10" ry="7" fill="#d9786f"/>
-                            <path d="M185 135 Q192 137 197 134" fill="none" stroke="#9e4e48" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="174" cy="116" r="8" fill="#e9837e" opacity=".55"/>
+                            <path d="M164 107 Q171 103 177 107"
+                                  fill="none" stroke="#5b443b" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M166 114 Q172 117 177 114"
+                                  fill="none" stroke="#2d2826" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M187 116 Q199 114 207 120
+                                     Q210 126 204 130 Q197 134 188 131 Z"
+                                  fill="#d9786f"/>
+                            <path d="M191 137 Q197 139 202 136"
+                                  fill="none" stroke="#9e4e48" stroke-width="2.5" stroke-linecap="round"/>
 
-                            <path d="M128 132 Q143 127 157 133 Q170 128 186 136
-                                     Q181 158 166 176 Q152 190 135 183
-                                     Q119 175 116 151 Q118 140 128 132 Z"
+                            <path d="M143 134 Q154 130 166 134 Q176 133 187 138
+                                     Q184 158 173 176 Q162 193 146 188
+                                     Q132 184 124 167 Q120 153 126 142
+                                     Q133 138 143 134 Z"
                                   fill="url(#dm-profile-fur)"/>
-                            <path d="M162 132 Q176 128 188 136 Q181 145 169 144 Z" fill="#fff"/>
-                        </g>
-
-                        <g class="dm-profile-free-arm">
-                            <path d="M88 154 Q66 169 61 197 Q59 210 71 215 Q83 219 89 205 L105 169 Z"
-                                  fill="url(#dm-profile-coat)"/>
-                            <path d="M60 198 Q53 209 63 219 Q73 227 82 218 L83 207 Z"
-                                  fill="url(#dm-profile-fur)"/>
+                            <path d="M170 134 Q181 132 190 138
+                                     Q184 146 175 145 Z"
+                                  fill="#fff"/>
                         </g>
 
                         <g class="dm-profile-drink-arm">
-                            <path d="M164 151 Q186 157 198 180 Q204 191 196 199
-                                     Q186 206 176 195 L157 168 Z"
+                            <path d="M166 153 Q184 158 194 176 Q201 188 196 199
+                                     Q190 208 180 200 L159 171 Z"
                                   fill="url(#dm-profile-coat)"/>
-                            <path d="M191 185 Q204 190 209 202 Q213 212 204 219
-                                     Q194 224 186 214 L180 195 Z"
+                            <path d="M190 186 Q203 191 208 203 Q212 214 204 221
+                                     Q194 227 186 216 L181 196 Z"
                                   fill="url(#dm-profile-fur)"/>
 
                             <g class="dm-profile-bottle">
-                                <path d="M198 178
-                                         Q204 175 210 178
-                                         L210 193
-                                         Q211 199 216 206
-                                         Q222 215 222 232
-                                         Q222 248 215 256
-                                         Q204 263 193 256
-                                         Q186 248 186 232
-                                         Q186 215 192 206
-                                         Q197 199 198 193 Z"
+                                <path d="M199 179 Q205 176 211 179 L211 194
+                                         Q212 200 217 207 Q223 216 223 233
+                                         Q223 249 216 257 Q205 264 194 257
+                                         Q187 249 187 233 Q187 216 193 207
+                                         Q198 200 199 194 Z"
                                       fill="#1f6b46" stroke="#174d35" stroke-width="2"/>
-                                <path d="M198 178 H210 V194 H198 Z" fill="#d2af56"/>
-                                <path d="M197 182 H211" stroke="#f4e3a8" stroke-width="2" stroke-linecap="round"/>
-                                <path d="M192 211 Q204 205 216 211 L216 229 Q204 235 192 229 Z"
+                                <path d="M199 179 H211 V195 H199 Z" fill="#d2af56"/>
+                                <path d="M198 183 H212" stroke="#f4e3a8" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M193 212 Q205 206 217 212 L217 230
+                                         Q205 236 193 230 Z"
                                       fill="#efe3b5" stroke="#d7c58c" stroke-width="1.5"/>
                             </g>
                         </g>
