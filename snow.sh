@@ -379,6 +379,7 @@ install_snow() {
             #snow-remnawave .dm-glass-liquid,
             #snow-remnawave .dm-pour-stream,
             #snow-remnawave .dm-arm-left,
+            #snow-remnawave .dm-forearm-left,
             #snow-remnawave .dm-arm-right,
             #snow-remnawave .dm-forearm-right,
             #snow-remnawave .dm-head {
@@ -410,6 +411,10 @@ install_snow() {
                 transform-origin:86% 12%;
             }
 
+            #snow-remnawave .dm-forearm-left {
+                transform-origin:18% 18%;
+            }
+
             #snow-remnawave .dm-arm-right {
                 transform-origin:10% 10%;
             }
@@ -430,6 +435,10 @@ install_snow() {
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-arm-left {
                 animation:dm-front-pour-arm 3.05s ease-in-out 3.92s forwards;
+            }
+
+            #snow-remnawave .snow-remnawave-intro.is-playing .dm-forearm-left {
+                animation:dm-front-pour-forearm 3.05s ease-in-out 3.92s forwards;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-front-bottle {
@@ -718,19 +727,27 @@ install_snow() {
 
             @keyframes dm-front-pour-arm {
                 0%,10% { transform:translate(0,0) rotate(0deg); }
-                26%    { transform:translate(17px,2px) rotate(14deg); }
-                38%,50%{ transform:translate(22px,6px) rotate(20deg); }
-                60%    { transform:translate(5px,8px) rotate(4deg); }
+                26%    { transform:translate(10px,-2px) rotate(9deg); }
+                38%,50%{ transform:translate(15px,-5px) rotate(13deg); }
+                60%    { transform:translate(4px,4px) rotate(3deg); }
+                100%   { transform:translate(0,0) rotate(0deg); }
+            }
+
+            @keyframes dm-front-pour-forearm {
+                0%,10% { transform:translate(0,0) rotate(0deg); }
+                26%    { transform:translate(7px,-5px) rotate(10deg); }
+                38%,50%{ transform:translate(12px,-8px) rotate(16deg); }
+                60%    { transform:translate(3px,3px) rotate(4deg); }
                 100%   { transform:translate(0,0) rotate(0deg); }
             }
 
             @keyframes dm-front-pour-bottle {
-                0%,8%  { opacity:0; transform:translate(3px,25px) rotate(4deg) scale(.82); }
+                0%,8%  { opacity:0; transform:rotate(0deg) scale(.82); }
                 15%    { opacity:1; }
-                26%    { opacity:1; transform:translate(34px,-4px) rotate(8deg) scale(.95); }
-                38%,50%{ opacity:1; transform:translate(48px,-8px) rotate(54deg) scale(.95); }
-                60%    { opacity:1; transform:translate(0,16px) rotate(2deg) scale(.92); }
-                100%   { opacity:1; transform:translate(-2px,20px) rotate(0deg) scale(.92); }
+                26%    { opacity:1; transform:rotate(8deg) scale(.95); }
+                38%,50%{ opacity:1; transform:rotate(58deg) scale(.95); }
+                60%    { opacity:1; transform:rotate(5deg) scale(.92); }
+                100%   { opacity:1; transform:rotate(0deg) scale(.92); }
             }
 
             @keyframes dm-front-glass-arm {
@@ -743,9 +760,9 @@ install_snow() {
 
             @keyframes dm-front-glass-forearm {
                 0%,14% { transform:translate(0,0) rotate(0deg); }
-                28%,58%{ transform:translate(-38px,5px) rotate(-7deg); }
-                68%    { transform:translate(-50px,-22px) rotate(-12deg); }
-                82%    { transform:translate(-69px,-52px) rotate(-18deg); }
+                28%,58%{ transform:translate(-30px,2px) rotate(-6deg); }
+                68%    { transform:translate(-43px,-20px) rotate(-11deg); }
+                82%    { transform:translate(-61px,-47px) rotate(-16deg); }
                 100%   { transform:translate(0,0) rotate(0deg); }
             }
 
@@ -1076,47 +1093,53 @@ HTML
                                  Q158 147 130 147 Q102 147 86 133 Z"
                               fill="url(#dm-fur)"/>
 
-                        <!-- Left shoulder starts from the coat, clearly outside/below the beard. -->
+                        <!-- Bottle arm: sleeve -> forearm -> white cuff -> hand -> bottle. -->
                         <g class="dm-arm-left">
-                            <path d="M73 165 Q49 171 37 204 Q31 221 46 226
-                                     Q59 229 66 214 L91 181 Z"
+                            <path d="M72 166 Q55 171 46 188 Q39 201 43 213
+                                     Q47 221 56 218 Q62 216 66 207 L84 181 Z"
                                   fill="url(#dm-coat)"/>
-                            <path d="M36 204 Q27 216 37 228 Q47 236 57 226 L59 214 Z"
-                                  fill="url(#dm-fur)"/>
+                            <g class="dm-forearm-left">
+                                <path d="M55 204 Q64 197 73 202 L94 218
+                                         Q101 225 96 233 Q90 240 82 235 L60 218 Z"
+                                      fill="url(#dm-coat)"/>
+                                <path d="M84 216 Q94 216 101 224 Q104 231 98 237
+                                         Q92 243 84 237 L78 228 Z"
+                                      fill="url(#dm-fur)"/>
+                                <ellipse cx="99" cy="237" rx="8" ry="7" fill="#f0c19e"/>
+                                <g class="dm-front-bottle">
+                                    <path d="M93 190
+                                             Q99 187 105 190
+                                             L105 206
+                                             Q106 212 111 219
+                                             Q117 228 117 245
+                                             Q117 261 110 269
+                                             Q99 276 88 269
+                                             Q81 261 81 245
+                                             Q81 228 87 219
+                                             Q92 212 93 206 Z"
+                                          fill="#1f6b46" stroke="#174d35" stroke-width="2"/>
+                                    <path d="M93 190 H105 V206 H93 Z" fill="#d2af56"/>
+                                    <path d="M92 194 H106" stroke="#f4e3a8" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M87 224 Q99 218 111 224 L111 242
+                                             Q99 248 87 242 Z"
+                                          fill="#efe3b5" stroke="#d7c58c" stroke-width="1.5"/>
+                                </g>
+                            </g>
                         </g>
 
-                        <path d="M80 207 Q95 198 110 207 L109 226 Q95 217 82 227 Z"
-                              fill="#8e101a" stroke="#6f0b14" stroke-width="2"/>
-
-                        <g class="dm-front-bottle">
-                            <path d="M92 198
-                                     Q98 195 104 198
-                                     L104 214
-                                     Q105 220 110 227
-                                     Q116 236 116 252
-                                     Q116 268 109 276
-                                     Q98 283 87 276
-                                     Q80 268 80 252
-                                     Q80 236 86 227
-                                     Q91 220 92 214 Z"
-                                  fill="#1f6b46" stroke="#174d35" stroke-width="2"/>
-                            <path d="M92 198 H104 V214 H92 Z" fill="#d2af56"/>
-                            <path d="M91 202 H105" stroke="#f4e3a8" stroke-width="2" stroke-linecap="round"/>
-                            <path d="M86 231 Q98 225 110 231 L110 248 Q98 254 86 248 Z"
-                                  fill="#efe3b5" stroke="#d7c58c" stroke-width="1.5"/>
-                        </g>
-
-                        <!-- Right shoulder also starts outside the beard. -->
+                        <!-- Glass arm uses the same anatomy: sleeve -> forearm -> cuff -> hand -> glass. -->
                         <g class="dm-arm-right">
-                            <path d="M187 165 Q207 173 213 193 Q218 207 207 214
-                                     Q196 219 188 205 L169 181 Z"
+                            <path d="M187 166 Q204 171 210 188 Q214 199 208 207
+                                     Q201 215 192 208 L171 181 Z"
                                   fill="url(#dm-coat)"/>
                             <g class="dm-forearm-right">
-                                <path d="M203 199 Q221 205 225 220 Q229 232 218 237
-                                         Q207 241 201 229 L191 208 Z"
+                                <path d="M201 198 Q214 200 220 211 Q226 220 222 229
+                                         Q217 238 208 233 L193 212 Z"
                                       fill="url(#dm-coat)"/>
-                                <path d="M215 218 Q227 222 224 234 Q220 244 207 238 L203 228 Z"
+                                <path d="M211 217 Q223 220 225 230 Q226 236 220 241
+                                         Q213 244 206 238 L202 228 Z"
                                       fill="url(#dm-fur)"/>
+                                <ellipse cx="220" cy="239" rx="7" ry="6" fill="#f0c19e"/>
                                 <g class="dm-glass">
                                     <path d="M210 188 H234 L230 210 Q222 223 214 210 Z"
                                           fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="2"/>
@@ -1173,10 +1196,13 @@ HTML
                         </g>
 
                         <g class="dm-profile-arm-back">
-                            <path d="M111 174 Q96 181 92 205 Q90 217 100 222 Q110 225 116 213 L128 181 Z"
-                                  fill="#97131e"/>
-                            <path d="M94 199 Q88 210 97 219 Q106 226 114 218 L115 208 Z"
+                            <path d="M116 162 Q102 171 98 190 Q95 202 99 211
+                                     Q103 219 112 218 Q119 217 121 209 L130 174 Z"
+                                  fill="url(#dm-profile-coat)"/>
+                            <path d="M100 207 Q108 205 116 210 L118 221
+                                     Q109 226 101 220 Z"
                                   fill="url(#dm-profile-fur)"/>
+                            <ellipse cx="111" cy="224" rx="8" ry="7" fill="#f0c19e"/>
                         </g>
 
                         <path d="M110 145 Q130 132 152 136 Q171 141 180 159
@@ -1226,12 +1252,13 @@ HTML
                         </g>
 
                         <g class="dm-profile-arm-front">
-                            <path d="M175 171 Q190 177 198 192 Q204 204 198 214
-                                     Q191 222 182 213 L163 184 Z"
+                            <path d="M168 162 Q183 168 192 184 Q199 196 198 207
+                                     Q197 216 188 219 Q180 221 175 212 L160 178 Z"
                                   fill="url(#dm-profile-coat)"/>
-                            <path d="M194 198 Q205 203 209 214 Q213 224 205 231
-                                     Q196 236 188 226 L183 208 Z"
+                            <path d="M186 211 Q195 209 203 214 L205 225
+                                     Q196 231 188 224 Z"
                                   fill="url(#dm-profile-fur)"/>
+                            <ellipse cx="199" cy="228" rx="8" ry="7" fill="#f0c19e"/>
                         </g>
                     </svg>
                 </div>
