@@ -353,9 +353,12 @@ install_snow() {
                 transform-origin:50% 0%;
             }
 
-            #snow-remnawave .dm-profile-arm-front,
+            #snow-remnawave .dm-profile-arm-front {
+                transform-origin:12% 8%;
+            }
+
             #snow-remnawave .dm-profile-arm-back {
-                transform-origin:50% 8%;
+                transform-origin:86% 8%;
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing .dm-profile-leg-front {
@@ -662,11 +665,11 @@ install_snow() {
             }
 
             @keyframes dm-profile-walk-body {
-                0%   { transform:translateY(1px) rotate(-1.2deg); }
-                25%  { transform:translateY(-4px) rotate(-.3deg); }
-                50%  { transform:translateY(1px) rotate(1.3deg); }
-                75%  { transform:translateY(-4px) rotate(.3deg); }
-                100% { transform:translateY(1px) rotate(-1.2deg); }
+                0%   { transform:translateY(1px) rotate(-1deg); }
+                25%  { transform:translateY(-3px) rotate(-.2deg); }
+                50%  { transform:translateY(1px) rotate(1deg); }
+                75%  { transform:translateY(-3px) rotate(.2deg); }
+                100% { transform:translateY(1px) rotate(-1deg); }
             }
 
             @keyframes dm-profile-step-front {
@@ -686,19 +689,19 @@ install_snow() {
             }
 
             @keyframes dm-profile-arm-front-walk {
-                0%   { transform:rotate(9deg); }
-                25%  { transform:rotate(-7deg); }
-                50%  { transform:rotate(-10deg); }
-                75%  { transform:rotate(8deg); }
-                100% { transform:rotate(9deg); }
+                0%   { transform:rotate(4deg); }
+                25%  { transform:rotate(-3deg); }
+                50%  { transform:rotate(-5deg); }
+                75%  { transform:rotate(3deg); }
+                100% { transform:rotate(4deg); }
             }
 
             @keyframes dm-profile-arm-back-walk {
-                0%   { transform:rotate(-8deg); }
-                25%  { transform:rotate(7deg); }
-                50%  { transform:rotate(9deg); }
-                75%  { transform:rotate(-7deg); }
-                100% { transform:rotate(-8deg); }
+                0%   { transform:rotate(-4deg); }
+                25%  { transform:rotate(3deg); }
+                50%  { transform:rotate(5deg); }
+                75%  { transform:rotate(-3deg); }
+                100% { transform:rotate(-4deg); }
             }
 
             @keyframes dm-profile-out {
@@ -1196,13 +1199,19 @@ HTML
                         </g>
 
                         <g class="dm-profile-arm-back">
-                            <path d="M116 162 Q102 171 98 190 Q95 202 99 211
-                                     Q103 219 112 218 Q119 217 121 209 L130 174 Z"
+                            <path d="M119 164
+                                     C110 170 106 181 106 193
+                                     C106 204 110 212 116 214
+                                     C122 216 126 210 126 201
+                                     L128 174
+                                     C126 168 123 165 119 164 Z"
                                   fill="url(#dm-profile-coat)"/>
-                            <path d="M100 207 Q108 205 116 210 L118 221
-                                     Q109 226 101 220 Z"
+                            <path d="M109 205
+                                     C114 203 121 205 125 210
+                                     L124 220
+                                     C118 224 111 222 108 217 Z"
                                   fill="url(#dm-profile-fur)"/>
-                            <ellipse cx="111" cy="224" rx="8" ry="7" fill="#f0c19e"/>
+                            <ellipse cx="116" cy="223" rx="7" ry="6" fill="#f0c19e"/>
                         </g>
 
                         <path d="M110 145 Q130 132 152 136 Q171 141 180 159
@@ -1252,13 +1261,19 @@ HTML
                         </g>
 
                         <g class="dm-profile-arm-front">
-                            <path d="M168 162 Q183 168 192 184 Q199 196 198 207
-                                     Q197 216 188 219 Q180 221 175 212 L160 178 Z"
+                            <path d="M169 165
+                                     C180 169 187 179 190 191
+                                     C193 202 191 212 185 216
+                                     C178 220 173 214 172 204
+                                     L165 176
+                                     C164 170 166 166 169 165 Z"
                                   fill="url(#dm-profile-coat)"/>
-                            <path d="M186 211 Q195 209 203 214 L205 225
-                                     Q196 231 188 224 Z"
+                            <path d="M177 207
+                                     C184 205 191 208 195 214
+                                     L194 224
+                                     C188 228 181 226 177 220 Z"
                                   fill="url(#dm-profile-fur)"/>
-                            <ellipse cx="199" cy="228" rx="8" ry="7" fill="#f0c19e"/>
+                            <ellipse cx="188" cy="228" rx="7" ry="6" fill="#f0c19e"/>
                         </g>
                     </svg>
                 </div>
