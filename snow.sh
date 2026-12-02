@@ -1336,27 +1336,28 @@ HTML
                                      C166 92 141 92 118 101 Z"
                                   fill="url(#dm-profile-fur)"/>
 
-                            <!-- Face is slightly three-quarter, matching the shoulders instead of strict profile. -->
-                            <path d="M129 96
-                                     C138 87 151 84 164 87
-                                     C177 90 185 99 187 110
-                                     C193 113 196 117 196 122
-                                     C196 128 191 132 184 133
-                                     C180 145 172 153 161 157
-                                     C149 161 137 158 130 150
-                                     C123 142 122 108 129 96 Z"
+                            <!-- Calm three-quarter face aligned with the body; features stay centered on the skull. -->
+                            <path d="M130 96
+                                     C139 88 152 85 164 88
+                                     C176 91 183 100 185 111
+                                     C187 123 183 137 175 147
+                                     C168 156 157 160 146 157
+                                     C135 154 129 146 127 136
+                                     C125 125 126 106 130 96 Z"
                                   fill="#f0c19e"/>
-                            <circle cx="146" cy="116" r="6.5" fill="#e9837e" opacity=".42"/>
-                            <circle cx="172" cy="118" r="7" fill="#e9837e" opacity=".50"/>
-                            <path d="M140 107 Q146 103 152 107"
-                                  fill="none" stroke="#5b443b" stroke-width="3" stroke-linecap="round"/>
-                            <path d="M162 108 Q168 104 174 108"
-                                  fill="none" stroke="#5b443b" stroke-width="3" stroke-linecap="round"/>
-                            <path d="M140 114 Q146 117 152 114"
-                                  fill="none" stroke="#2d2826" stroke-width="3" stroke-linecap="round"/>
-                            <path d="M162 115 Q168 118 174 115"
-                                  fill="none" stroke="#2d2826" stroke-width="3" stroke-linecap="round"/>
-                            <ellipse cx="181" cy="120" rx="8" ry="6.5" fill="#d9786f"/>
+                            <circle cx="145" cy="118" r="5.5" fill="#e9837e" opacity=".28"/>
+                            <circle cx="169" cy="119" r="6" fill="#e9837e" opacity=".34"/>
+                            <path d="M139 108 Q145 105 151 108"
+                                  fill="none" stroke="#5b443b" stroke-width="2.7" stroke-linecap="round"/>
+                            <path d="M159 108 Q165 105 171 108"
+                                  fill="none" stroke="#5b443b" stroke-width="2.7" stroke-linecap="round"/>
+                            <path d="M140 115 Q145 117 150 115"
+                                  fill="none" stroke="#2d2826" stroke-width="2.8" stroke-linecap="round"/>
+                            <path d="M159 115 Q165 118 171 115"
+                                  fill="none" stroke="#2d2826" stroke-width="2.8" stroke-linecap="round"/>
+                            <ellipse cx="171" cy="121" rx="6.2" ry="7.2" fill="#d9786f"/>
+                            <path d="M157 133 Q164 137 172 133"
+                                  fill="none" stroke="#9e4e48" stroke-width="2.6" stroke-linecap="round"/>
 
                             <!-- Beard/neck overlap sits deeper into the shoulders to connect head and body. -->
                             <path d="M136 132
