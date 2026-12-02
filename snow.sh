@@ -1321,60 +1321,64 @@ HTML
                         </g>
 
                         <g class="dm-profile-head">
-                            <!-- Natural side hat: crown sits on the skull and folds back into one continuous tail. -->
-                            <path d="M194 88
-                                     C191 64 180 47 162 44
-                                     C148 42 137 47 129 58
-                                     C121 69 114 76 103 80
-                                     C94 83 86 85 79 88
-                                     C88 90 98 89 107 86
-                                     C117 83 124 81 130 82
-                                     C150 78 173 81 194 88 Z"
-                                  fill="url(#dm-profile-coat)"/>
-                            <circle cx="79" cy="88" r="14" fill="url(#dm-profile-fur)"/>
-                            <path d="M116 84
-                                     C139 77 166 78 194 86
-                                     L192 101
-                                     C166 95 142 96 119 103 Z"
-                                  fill="url(#dm-profile-fur)"/>
+                            <!-- Same Santa face language as the approved front pose, converted to a right-facing profile. -->
 
-                            <!-- True right-facing profile with one visible eye. -->
-                            <path d="M132 100
-                                     C141 92 153 89 165 92
-                                     C176 95 183 103 185 113
-                                     C188 115 191 118 193 122
-                                     C195 126 194 130 191 133
-                                     C189 135 186 136 183 136
-                                     C181 146 175 154 166 159
-                                     C156 164 145 162 137 155
-                                     C130 149 127 139 127 127
-                                     C127 115 128 106 132 100 Z"
+                            <!-- Reuse the approved front hat geometry, mirrored so the tail falls behind. -->
+                            <g transform="translate(280 0) scale(-1 1)">
+                                <path d="M82 81
+                                         C91 40 119 22 147 24
+                                         C169 26 190 39 205 58
+                                         C191 55 179 60 171 70
+                                         L181 78
+                                         C148 70 113 70 82 81 Z"
+                                      fill="url(#dm-profile-coat)"/>
+                                <path d="M188 38 Q201 41 210 55"
+                                      fill="none" stroke="#9f1822" stroke-width="5" stroke-linecap="round"/>
+                                <circle cx="210" cy="59" r="16" fill="url(#dm-profile-fur)"/>
+                                <path d="M82 78
+                                         Q130 67 181 77
+                                         Q185 84 180 98
+                                         Q132 88 87 101
+                                         Q81 91 82 78 Z"
+                                      fill="url(#dm-profile-fur)"/>
+                            </g>
+
+                            <!-- Profile face built from the same simple shapes/proportions as the approved front face. -->
+                            <path d="M132 95
+                                     Q141 85 160 85
+                                     Q178 85 185 96
+                                     L188 110
+                                     Q190 114 195 116
+                                     Q201 119 201 124
+                                     Q201 130 194 132
+                                     Q189 134 184 132
+                                     Q181 146 170 156
+                                     Q160 164 148 161
+                                     Q137 158 132 149
+                                     Q127 140 128 125
+                                     Q128 107 132 95 Z"
                                   fill="#f0c19e"/>
 
-                            <circle cx="170" cy="121" r="5.8" fill="#e9837e" opacity=".30"/>
-                            <path d="M162 111 Q168 107 174 111"
-                                  fill="none" stroke="#5b443b" stroke-width="2.7" stroke-linecap="round"/>
-                            <path d="M162 118 Q168 121 174 118"
-                                  fill="none" stroke="#2d2826" stroke-width="2.7" stroke-linecap="round"/>
+                            <!-- One visible cheek, one eye, and the same oval nose as the front face. -->
+                            <circle cx="170" cy="120" r="9" fill="#e9837e" opacity=".58"/>
+                            <ellipse cx="190" cy="121" rx="7" ry="9" fill="#d9786f"/>
+                            <path d="M160 111 Q167 106 174 111"
+                                  fill="none" stroke="#5b443b" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M160 116 Q167 119 174 116"
+                                  fill="none" stroke="#2d2826" stroke-width="3" stroke-linecap="round"/>
 
-                            <path d="M181 115
-                                     C188 116 193 119 195 124
-                                     C196 129 192 133 185 134
-                                     C181 134 178 132 177 129
-                                     C177 125 179 119 181 115 Z"
-                                  fill="#d9786f"/>
+                            <!-- Same restrained mouth style as the front face; beard overlaps it naturally. -->
+                            <path d="M180 136 Q184 138 188 136"
+                                  fill="none" stroke="#9e4e48" stroke-width="2.4" stroke-linecap="round"/>
 
-                            <!-- Moustache and beard are one connected mass from the jaw instead of a glued-on oval. -->
-                            <path d="M168 133
-                                     C175 130 183 132 189 137
-                                     C187 142 183 146 178 148
-                                     C181 154 181 161 180 169
-                                     C179 180 175 190 167 197
-                                     C160 203 151 205 143 201
-                                     C134 197 128 190 126 181
-                                     C124 173 126 164 130 157
-                                     C135 150 142 146 150 143
-                                     C157 140 163 138 168 133 Z"
+                            <!-- Simple teardrop beard derived from the approved front beard volume. -->
+                            <path d="M144 140
+                                     Q151 148 166 148
+                                     Q178 146 188 137
+                                     Q187 176 166 193
+                                     Q148 194 138 181
+                                     Q130 166 132 154
+                                     Q135 146 144 140 Z"
                                   fill="url(#dm-profile-fur)"/>
                         </g>
                     </svg>
