@@ -67,10 +67,6 @@ install_snow() {
                 z-index: 100;
             }
 
-            #snow-remnawave.snow-remnawave-intro-active {
-                pointer-events: auto;
-            }
-
             #snow-remnawave .snow-remnawave-flake {
                 position: absolute;
                 top: -8vh;
@@ -275,7 +271,7 @@ install_snow() {
                 opacity:0;
             }
 
-            /* Blocking Ded Moroz scene */
+            /* Non-blocking Ded Moroz scene: animation stays visual only, page remains interactive. */
             #snow-remnawave .snow-remnawave-intro {
                 position:absolute;
                 inset:0;
@@ -290,7 +286,7 @@ install_snow() {
             }
 
             #snow-remnawave .snow-remnawave-intro.is-playing {
-                pointer-events:auto;
+                pointer-events:none;
                 animation:snow-remnawave-intro-out .5s ease 11.65s forwards;
             }
 
@@ -1511,8 +1507,6 @@ HTML
                     makeFirework('38%','32%',10.79,['#9d8cff','#69d2ff','#ffffff']);
                     makeFirework('72%','31%',10.97,['#ffd75a','#ff6b6b','#ffffff']);
 
-                    container.classList.add('snow-remnawave-intro-active');
-
                     window.requestAnimationFrame(() => {
                         window.requestAnimationFrame(() => {
                             intro.classList.add('is-playing');
@@ -1521,7 +1515,6 @@ HTML
 
                     window.setTimeout(() => {
                         if (intro) intro.remove();
-                        container.classList.remove('snow-remnawave-intro-active');
                     }, 12250);
                 };
 
